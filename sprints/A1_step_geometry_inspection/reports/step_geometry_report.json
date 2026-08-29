@@ -1,0 +1,1541 @@
+{
+  "metadata": {
+    "timestamp": "STATIC_FOR_DETERMINISM",
+    "generator": "A1_step_geometry_inspection"
+  },
+  "input_file": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A0_toolchain\\examples\\RetroPad_DPad.step",
+  "FreeCAD_version": "1.1.3",
+  "object_summary": {
+    "document_objects": 1,
+    "object_name": "RetroPad_DPad",
+    "object_type": "Part::Feature",
+    "solids": 1,
+    "shells": 1,
+    "faces": 41,
+    "edges": 99,
+    "vertices": 62
+  },
+  "global_geometry": {
+    "volume_mm3": 7515.895648203015,
+    "surface_area_mm2": 2905.2833672149327,
+    "center_of_mass": [
+      -2.1951121546113404e-13,
+      9.810897555792191e-16,
+      6.689582037818086
+    ],
+    "bounding_box": {
+      "x_min": -16.029,
+      "x_max": 16.029,
+      "x_length": 32.058,
+      "y_min": -14.208,
+      "y_max": 14.208,
+      "y_length": 28.416,
+      "z_min": 0.0,
+      "z_max": 14.474000000000002,
+      "z_length": 14.474000000000002
+    }
+  },
+  "solids": 1,
+  "faces": [
+    {
+      "face_id": "Face1",
+      "surface_type": "Plane",
+      "area_mm2": 69.9265,
+      "center_of_mass": [
+        -9.70525,
+        -4.7105,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face2",
+      "surface_type": "Plane",
+      "area_mm2": 65.947,
+      "center_of_mass": [
+        -14.7,
+        8.326672684688673e-17,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 9.421,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face3",
+      "surface_type": "Plane",
+      "area_mm2": 14.127286381319433,
+      "center_of_mass": [
+        -9.205249999997667,
+        -4.210500000002449,
+        13.97399999999755
+      ],
+      "bounding_box": {
+        "x_length": 10.9895,
+        "y_length": 1.0000000000023328,
+        "z_length": 1.0000000000023324
+      }
+    },
+    {
+      "face_id": "Face4",
+      "surface_type": "Plane",
+      "area_mm2": 278.5298524595045,
+      "center_of_mass": [
+        2.220446049250313e-16,
+        -1.7675519072187138e-15,
+        6.474
+      ],
+      "bounding_box": {
+        "x_length": 32.058,
+        "y_length": 28.416,
+        "z_length": 0.0
+      }
+    },
+    {
+      "face_id": "Face5",
+      "surface_type": "Plane",
+      "area_mm2": 59.4265,
+      "center_of_mass": [
+        -4.7105,
+        -8.95525,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face6",
+      "surface_type": "Plane",
+      "area_mm2": 11.909092408747131,
+      "center_of_mass": [
+        -14.219791790364114,
+        -1.1663361766567772e-12,
+        13.954208209635885
+      ],
+      "bounding_box": {
+        "x_length": 1.0000000000046647,
+        "y_length": 9.421000000002334,
+        "z_length": 1.0000000000023324
+      }
+    },
+    {
+      "face_id": "Face7",
+      "surface_type": "Plane",
+      "area_mm2": 69.9265,
+      "center_of_mass": [
+        -9.70525,
+        4.7105,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face8",
+      "surface_type": "Plane",
+      "area_mm2": 329.33655899999997,
+      "center_of_mass": [
+        0.0,
+        1.8503717077085946e-16,
+        14.474
+      ],
+      "bounding_box": {
+        "x_length": 27.4,
+        "y_length": 24.4,
+        "z_length": 0.0
+      }
+    },
+    {
+      "face_id": "Face9",
+      "surface_type": "Plane",
+      "area_mm2": 12.005966037759787,
+      "center_of_mass": [
+        -4.210500000002471,
+        -8.455249999997667,
+        13.97399999999753
+      ],
+      "bounding_box": {
+        "x_length": 1.0000000000023328,
+        "y_length": 9.4895,
+        "z_length": 1.0000000000023324
+      }
+    },
+    {
+      "face_id": "Face10",
+      "surface_type": "Other",
+      "area_mm2": 425.3811649845856,
+      "center_of_mass": [
+        -1.0752151879955818e-07,
+        -5.961165665692301e-16,
+        4.237
+      ],
+      "bounding_box": {
+        "x_length": 32.058,
+        "y_length": 28.416,
+        "z_length": 4.474
+      }
+    },
+    {
+      "face_id": "Face11",
+      "surface_type": "Plane",
+      "area_mm2": 65.947,
+      "center_of_mass": [
+        8.326672684688673e-17,
+        -13.2,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 9.421,
+        "y_length": 0.0,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face12",
+      "surface_type": "Plane",
+      "area_mm2": 59.4265,
+      "center_of_mass": [
+        4.7105,
+        -8.95525,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face13",
+      "surface_type": "Plane",
+      "area_mm2": 69.9265,
+      "center_of_mass": [
+        9.70525,
+        -4.7105,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face14",
+      "surface_type": "Plane",
+      "area_mm2": 65.947,
+      "center_of_mass": [
+        14.7,
+        8.326672684688673e-17,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 9.421,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face15",
+      "surface_type": "Plane",
+      "area_mm2": 69.9265,
+      "center_of_mass": [
+        9.70525,
+        4.7105,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face16",
+      "surface_type": "Plane",
+      "area_mm2": 59.4265,
+      "center_of_mass": [
+        4.7105,
+        8.95525,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face17",
+      "surface_type": "Plane",
+      "area_mm2": 65.947,
+      "center_of_mass": [
+        8.326672684688673e-17,
+        13.2,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 9.421,
+        "y_length": 0.0,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face18",
+      "surface_type": "Plane",
+      "area_mm2": 59.4265,
+      "center_of_mass": [
+        -4.7105,
+        8.95525,
+        9.974
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 7.0
+      }
+    },
+    {
+      "face_id": "Face19",
+      "surface_type": "Plane",
+      "area_mm2": 14.127286381326032,
+      "center_of_mass": [
+        -9.20525,
+        4.2105,
+        13.974
+      ],
+      "bounding_box": {
+        "x_length": 10.9895,
+        "y_length": 1.0000000000000004,
+        "z_length": 1.0
+      }
+    },
+    {
+      "face_id": "Face20",
+      "surface_type": "Plane",
+      "area_mm2": 11.909092408747131,
+      "center_of_mass": [
+        -1.1663361766567772e-12,
+        -12.719791790364116,
+        13.954208209635885
+      ],
+      "bounding_box": {
+        "x_length": 9.421000000002334,
+        "y_length": 1.0000000000046647,
+        "z_length": 1.0000000000023324
+      }
+    },
+    {
+      "face_id": "Face21",
+      "surface_type": "Plane",
+      "area_mm2": 12.005966037766383,
+      "center_of_mass": [
+        -4.210500000000001,
+        8.45525,
+        13.974
+      ],
+      "bounding_box": {
+        "x_length": 1.0,
+        "y_length": 9.4895,
+        "z_length": 1.0
+      }
+    },
+    {
+      "face_id": "Face22",
+      "surface_type": "Plane",
+      "area_mm2": 12.00596603776639,
+      "center_of_mass": [
+        4.2105,
+        -8.45525,
+        13.974
+      ],
+      "bounding_box": {
+        "x_length": 1.0000000000000004,
+        "y_length": 9.4895,
+        "z_length": 1.0
+      }
+    },
+    {
+      "face_id": "Face23",
+      "surface_type": "Plane",
+      "area_mm2": 11.909092408743833,
+      "center_of_mass": [
+        -6.902874278846549e-16,
+        12.719791790365358,
+        13.954208209634642
+      ],
+      "bounding_box": {
+        "x_length": 9.421,
+        "y_length": 1.0,
+        "z_length": 1.0
+      }
+    },
+    {
+      "face_id": "Face24",
+      "surface_type": "Plane",
+      "area_mm2": 14.127286381326025,
+      "center_of_mass": [
+        9.20525,
+        -4.210500000000001,
+        13.973999999999998
+      ],
+      "bounding_box": {
+        "x_length": 10.9895,
+        "y_length": 1.0,
+        "z_length": 1.0000000000000018
+      }
+    },
+    {
+      "face_id": "Face25",
+      "surface_type": "Plane",
+      "area_mm2": 12.005966037766381,
+      "center_of_mass": [
+        4.2105,
+        8.45525,
+        13.974
+      ],
+      "bounding_box": {
+        "x_length": 1.0000000000000009,
+        "y_length": 9.4895,
+        "z_length": 1.0
+      }
+    },
+    {
+      "face_id": "Face26",
+      "surface_type": "Plane",
+      "area_mm2": 11.909092408743827,
+      "center_of_mass": [
+        14.219791790365356,
+        -3.9196799623829e-16,
+        13.954208209634643
+      ],
+      "bounding_box": {
+        "x_length": 1.0,
+        "y_length": 9.421,
+        "z_length": 1.0000000000000018
+      }
+    },
+    {
+      "face_id": "Face27",
+      "surface_type": "Plane",
+      "area_mm2": 14.127286381326025,
+      "center_of_mass": [
+        9.20525,
+        4.2105,
+        13.974
+      ],
+      "bounding_box": {
+        "x_length": 10.9895,
+        "y_length": 1.0000000000000009,
+        "z_length": 1.0
+      }
+    },
+    {
+      "face_id": "Face28",
+      "surface_type": "Plane",
+      "area_mm2": 278.5298524595045,
+      "center_of_mass": [
+        2.220446049250313e-16,
+        -1.7675519072187138e-15,
+        2.0
+      ],
+      "bounding_box": {
+        "x_length": 32.058,
+        "y_length": 28.416,
+        "z_length": 0.0
+      }
+    },
+    {
+      "face_id": "Face29",
+      "surface_type": "Plane",
+      "area_mm2": 19.979,
+      "center_of_mass": [
+        -9.70525,
+        -4.7105,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face30",
+      "surface_type": "Plane",
+      "area_mm2": 16.979,
+      "center_of_mass": [
+        -4.7105,
+        -8.95525,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face31",
+      "surface_type": "Plane",
+      "area_mm2": 18.842,
+      "center_of_mass": [
+        8.326672684688674e-17,
+        -13.2,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 9.421,
+        "y_length": 0.0,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face32",
+      "surface_type": "Plane",
+      "area_mm2": 16.979,
+      "center_of_mass": [
+        4.7105,
+        -8.95525,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face33",
+      "surface_type": "Plane",
+      "area_mm2": 19.979,
+      "center_of_mass": [
+        9.70525,
+        -4.7105,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face34",
+      "surface_type": "Plane",
+      "area_mm2": 18.842,
+      "center_of_mass": [
+        14.700000000000001,
+        8.326672684688674e-17,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 9.421,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face35",
+      "surface_type": "Plane",
+      "area_mm2": 19.979,
+      "center_of_mass": [
+        9.70525,
+        4.7105,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face36",
+      "surface_type": "Plane",
+      "area_mm2": 16.979,
+      "center_of_mass": [
+        4.7105,
+        8.95525,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face37",
+      "surface_type": "Plane",
+      "area_mm2": 18.842,
+      "center_of_mass": [
+        8.326672684688674e-17,
+        13.2,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 9.421,
+        "y_length": 0.0,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face38",
+      "surface_type": "Plane",
+      "area_mm2": 16.979,
+      "center_of_mass": [
+        -4.7105,
+        8.95525,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 8.4895,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face39",
+      "surface_type": "Plane",
+      "area_mm2": 19.979,
+      "center_of_mass": [
+        -9.70525,
+        4.7105,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 9.9895,
+        "y_length": 0.0,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face40",
+      "surface_type": "Plane",
+      "area_mm2": 18.842,
+      "center_of_mass": [
+        -14.700000000000001,
+        8.326672684688674e-17,
+        1.0
+      ],
+      "bounding_box": {
+        "x_length": 0.0,
+        "y_length": 9.421,
+        "z_length": 2.0
+      }
+    },
+    {
+      "face_id": "Face41",
+      "surface_type": "Plane",
+      "area_mm2": 436.936559,
+      "center_of_mass": [
+        4.0822045625298157e-16,
+        9.286018955255697e-16,
+        0.0
+      ],
+      "bounding_box": {
+        "x_length": 29.4,
+        "y_length": 26.4,
+        "z_length": 0.0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "Edge1",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge2",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge3",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge4",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge5",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge6",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge7",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge8",
+      "curve_type": "Line",
+      "length_mm": 1.732050807568877
+    },
+    {
+      "edge_id": "Edge9",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688767
+    },
+    {
+      "edge_id": "Edge10",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge11",
+      "curve_type": "Ellipse",
+      "length_mm": 95.0784899067604
+    },
+    {
+      "edge_id": "Edge12",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge13",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge14",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge15",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge16",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge17",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge18",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge19",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge20",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge21",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge22",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge23",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge24",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688774
+    },
+    {
+      "edge_id": "Edge25",
+      "curve_type": "Line",
+      "length_mm": 7.420999999999999
+    },
+    {
+      "edge_id": "Edge26",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge27",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge28",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge29",
+      "curve_type": "Line",
+      "length_mm": 7.420999999999999
+    },
+    {
+      "edge_id": "Edge30",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge31",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge32",
+      "curve_type": "Line",
+      "length_mm": 7.420999999999999
+    },
+    {
+      "edge_id": "Edge33",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge34",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge35",
+      "curve_type": "Line",
+      "length_mm": 7.420999999999999
+    },
+    {
+      "edge_id": "Edge36",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge37",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge38",
+      "curve_type": "Line",
+      "length_mm": 1.732050807568877
+    },
+    {
+      "edge_id": "Edge39",
+      "curve_type": "Line",
+      "length_mm": 4.474
+    },
+    {
+      "edge_id": "Edge40",
+      "curve_type": "Ellipse",
+      "length_mm": 95.0784899067604
+    },
+    {
+      "edge_id": "Edge41",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge42",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge43",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge44",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge45",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge46",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge47",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge48",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge49",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge50",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge51",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge52",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge53",
+      "curve_type": "Line",
+      "length_mm": 7.0
+    },
+    {
+      "edge_id": "Edge54",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge55",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge56",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688767
+    },
+    {
+      "edge_id": "Edge57",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688774
+    },
+    {
+      "edge_id": "Edge58",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688772
+    },
+    {
+      "edge_id": "Edge59",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688763
+    },
+    {
+      "edge_id": "Edge60",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688767
+    },
+    {
+      "edge_id": "Edge61",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688772
+    },
+    {
+      "edge_id": "Edge62",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688767
+    },
+    {
+      "edge_id": "Edge63",
+      "curve_type": "Line",
+      "length_mm": 1.7320508075688776
+    },
+    {
+      "edge_id": "Edge64",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge65",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge66",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge67",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge68",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge69",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge70",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge71",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge72",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge73",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge74",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge75",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge76",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge77",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge78",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge79",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge80",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge81",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge82",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge83",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge84",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge85",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge86",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge87",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge88",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge89",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge90",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge91",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge92",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge93",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge94",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    },
+    {
+      "edge_id": "Edge95",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge96",
+      "curve_type": "Line",
+      "length_mm": 8.4895
+    },
+    {
+      "edge_id": "Edge97",
+      "curve_type": "Line",
+      "length_mm": 2.0
+    },
+    {
+      "edge_id": "Edge98",
+      "curve_type": "Line",
+      "length_mm": 9.9895
+    },
+    {
+      "edge_id": "Edge99",
+      "curve_type": "Line",
+      "length_mm": 9.421
+    }
+  ],
+  "vertices": [
+    {
+      "vertex_id": "Vertex1",
+      "x": -14.7,
+      "y": -4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex2",
+      "x": -14.7,
+      "y": -4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex3",
+      "x": -4.7105,
+      "y": -4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex4",
+      "x": -4.7105,
+      "y": -4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex5",
+      "x": -14.7,
+      "y": 4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex6",
+      "x": -14.7,
+      "y": 4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex7",
+      "x": -13.7,
+      "y": -3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex8",
+      "x": -3.7105,
+      "y": -3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex9",
+      "x": 16.029,
+      "y": 0.0,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex10",
+      "x": -4.7105,
+      "y": 4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex11",
+      "x": -4.7105,
+      "y": 13.2,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex12",
+      "x": 4.7105,
+      "y": 13.2,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex13",
+      "x": 4.7105,
+      "y": 4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex14",
+      "x": 14.7,
+      "y": 4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex15",
+      "x": 14.7,
+      "y": -4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex16",
+      "x": 4.7105,
+      "y": -4.7105,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex17",
+      "x": 4.7105,
+      "y": -13.2,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex18",
+      "x": -4.7105,
+      "y": -13.2,
+      "z": 6.474
+    },
+    {
+      "vertex_id": "Vertex19",
+      "x": -4.7105,
+      "y": -13.2,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex20",
+      "x": -13.7,
+      "y": 3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex21",
+      "x": -4.7105,
+      "y": 4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex22",
+      "x": -3.7105,
+      "y": -12.2,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex23",
+      "x": 3.7105,
+      "y": -12.2,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex24",
+      "x": 3.7105,
+      "y": -3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex25",
+      "x": 13.7,
+      "y": -3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex26",
+      "x": 13.7,
+      "y": 3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex27",
+      "x": 3.7105,
+      "y": 3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex28",
+      "x": 3.7105,
+      "y": 12.2,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex29",
+      "x": -3.7105,
+      "y": 12.2,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex30",
+      "x": -3.7105,
+      "y": 3.7105,
+      "z": 14.474
+    },
+    {
+      "vertex_id": "Vertex31",
+      "x": 16.029,
+      "y": 0.0,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex32",
+      "x": 4.7105,
+      "y": -13.2,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex33",
+      "x": 4.7105,
+      "y": -4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex34",
+      "x": 14.7,
+      "y": -4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex35",
+      "x": 14.7,
+      "y": 4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex36",
+      "x": 4.7105,
+      "y": 4.7105,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex37",
+      "x": 4.7105,
+      "y": 13.2,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex38",
+      "x": -4.7105,
+      "y": 13.2,
+      "z": 13.474
+    },
+    {
+      "vertex_id": "Vertex39",
+      "x": -14.7,
+      "y": -4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex40",
+      "x": -4.7105,
+      "y": -4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex41",
+      "x": -14.7,
+      "y": 4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex42",
+      "x": -4.7105,
+      "y": 4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex43",
+      "x": -4.7105,
+      "y": 13.2,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex44",
+      "x": 4.7105,
+      "y": 13.2,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex45",
+      "x": 4.7105,
+      "y": 4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex46",
+      "x": 14.7,
+      "y": 4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex47",
+      "x": 14.7,
+      "y": -4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex48",
+      "x": 4.7105,
+      "y": -4.7105,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex49",
+      "x": 4.7105,
+      "y": -13.2,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex50",
+      "x": -4.7105,
+      "y": -13.2,
+      "z": 2.0
+    },
+    {
+      "vertex_id": "Vertex51",
+      "x": -14.7,
+      "y": -4.7105,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex52",
+      "x": -4.7105,
+      "y": -4.7105,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex53",
+      "x": -4.7105,
+      "y": -13.2,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex54",
+      "x": 4.7105,
+      "y": -13.2,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex55",
+      "x": 4.7105,
+      "y": -4.7105,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex56",
+      "x": 14.7,
+      "y": -4.7105,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex57",
+      "x": 14.7,
+      "y": 4.7105,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex58",
+      "x": 4.7105,
+      "y": 4.7105,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex59",
+      "x": 4.7105,
+      "y": 13.2,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex60",
+      "x": -4.7105,
+      "y": 13.2,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex61",
+      "x": -4.7105,
+      "y": 4.7105,
+      "z": 0.0
+    },
+    {
+      "vertex_id": "Vertex62",
+      "x": -14.7,
+      "y": 4.7105,
+      "z": 0.0
+    }
+  ],
+  "feature_candidates": [],
+  "relationships": [],
+  "validation_summary": {
+    "faces_successfully_inspected": 41,
+    "faces_with_inspection_errors": 0,
+    "surface_types": {
+      "Plane": 40,
+      "Other": 1
+    },
+    "curve_types": {
+      "Line": 97,
+      "Ellipse": 2
+    }
+  }
+}
