@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "spec_version": "1.0",
+    "drawing_id": "DWG-A4-001",
+    "part_id": "A4_Prototype_Reference_Plate",
+    "revision": "A",
+    "units": "mm",
+    "created_from": "A4_reference_drawing_spec",
+    "status": "APPROVED"
+  },
+  "part": {
+    "id": "A4_Prototype_Reference_Plate",
+    "source_step": "sprints/A4_reference_drawing_workflow/outputs/reference_part.step",
+    "process_assumption": "3-Axis CNC Milling",
+    "material_assumption": "Aluminum 6061-T6",
+    "known_features": [
+      {
+        "semantic_id": "HOLE-H1",
+        "source_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "source_record": "A3_Observations_Hole1"
+      }
+    ]
+  },
+  "views": [
+    {
+      "view_id": "FRONT",
+      "name": "Primary Profile",
+      "direction": [0, 0, 1],
+      "purpose": "Reveal primary profile, pocket, and hole positions",
+      "display_priority": 1,
+      "required": true,
+      "features_revealed": ["pocket_1", "HOLE-H1"]
+    },
+    {
+      "view_id": "BOTTOM",
+      "name": "Secondary Profile",
+      "direction": [0, -1, 0],
+      "purpose": "Reveal thickness and blind pocket depth",
+      "display_priority": 2,
+      "required": true,
+      "features_revealed": ["thickness", "pocket_depth"]
+    },
+    {
+      "view_id": "ISOMETRIC",
+      "name": "Isometric View",
+      "direction": [1, 1, 1],
+      "purpose": "Quick human visualization of the part",
+      "display_priority": 3,
+      "required": false,
+      "features_revealed": ["overall_shape"]
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "DIM-001",
+      "dimension_type": "overall_length",
+      "expected_value": 120.0,
+      "units": "mm",
+      "target_view": "FRONT",
+      "purpose": "Overall stock bounding",
+      "automation_status": "PROVEN_IN_A5",
+      "source_reference": {
+        "semantic": "OVERALL_BOUNDING_DIMENSION_X",
+        "implementation_reference": "Vertex_XMin_XMax_Pair"
+      }
+    },
+    {
+      "dimension_id": "DIM-002",
+      "dimension_type": "overall_width",
+      "expected_value": 80.0,
+      "units": "mm",
+      "target_view": "FRONT",
+      "purpose": "Overall stock bounding",
+      "automation_status": "PROVEN_IN_A5",
+      "source_reference": {
+        "semantic": "OVERALL_BOUNDING_DIMENSION_Y",
+        "implementation_reference": "Vertex_YMin_YMax_Pair"
+      }
+    },
+    {
+      "dimension_id": "DIM-003",
+      "dimension_type": "overall_thickness",
+      "expected_value": 20.0,
+      "units": "mm",
+      "target_view": "BOTTOM",
+      "purpose": "Overall stock thickness",
+      "automation_status": "PROVEN_IN_A5",
+      "source_reference": {
+        "semantic": "OVERALL_BOUNDING_DIMENSION_Z",
+        "implementation_reference": "Vertex_ZMin_ZMax_Pair"
+      }
+    },
+    {
+      "dimension_id": "DIM-004",
+      "dimension_type": "pocket_length",
+      "expected_value": 60.0,
+      "units": "mm",
+      "target_view": "FRONT",
+      "purpose": "Pocket bounding",
+      "automation_status": "NOT_AUTOMATED",
+      "source_reference": {
+        "semantic": "POCKET_BOUNDING_X",
+        "implementation_reference": "UNRESOLVED"
+      }
+    },
+    {
+      "dimension_id": "DIM-005",
+      "dimension_type": "pocket_width",
+      "expected_value": 40.0,
+      "units": "mm",
+      "target_view": "FRONT",
+      "purpose": "Pocket bounding",
+      "automation_status": "NOT_AUTOMATED",
+      "source_reference": {
+        "semantic": "POCKET_BOUNDING_Y",
+        "implementation_reference": "UNRESOLVED"
+      }
+    },
+    {
+      "dimension_id": "DIM-006",
+      "dimension_type": "pocket_depth",
+      "expected_value": 10.0,
+      "units": "mm",
+      "target_view": "BOTTOM",
+      "purpose": "Pocket blind depth",
+      "automation_status": "NOT_AUTOMATED",
+      "source_reference": {
+        "semantic": "POCKET_BOUNDING_Z",
+        "implementation_reference": "UNRESOLVED"
+      }
+    }
+  ],
+  "callouts": [
+    {
+      "callout_id": "CALL-001",
+      "feature_id": "HOLE-H1",
+      "callout_type": "hole_diameter",
+      "nominal_size": 10.0,
+      "target_view": "FRONT",
+      "displayed_text": "4x Ø10.0 THRU",
+      "automation_status": "PROVEN_IN_A5"
+    }
+  ],
+  "sections": [],
+  "notes": [
+    {
+      "note_id": "NOTE-01",
+      "text": "ALL DIMENSIONS IN MILLIMETERS UNLESS OTHERWISE SPECIFIED",
+      "category": "GENERAL",
+      "source": "PROTOTYPE_ASSUMPTION",
+      "automation_status": "RULE_BASED"
+    }
+  ],
+  "datums": [
+    {
+      "datum_id": "DATUM-A",
+      "target_feature": "Bottom face (Z=0)",
+      "nature": "PROTOTYPE_ENGINEERING_ASSUMPTION",
+      "purpose": "Primary resting plane for milling",
+      "final_engineer_confirmation_required": true
+    }
+  ],
+  "title_block": {
+    "drawing_number": "DWG-A4-001",
+    "part_name": "A4_Prototype_Reference_Plate",
+    "revision": "A",
+    "material": "Aluminum 6061-T6",
+    "process": "3-Axis CNC Milling",
+    "projection_method": "Third Angle",
+    "scale": "1:1",
+    "units": "mm"
+  },
+  "validation_requirements": {
+    "required_views": ["FRONT", "BOTTOM"],
+    "required_dimensions": ["DIM-001", "DIM-002", "DIM-003"],
+    "required_callouts": ["CALL-001"],
+    "required_title_block_fields": ["revision", "drawing_number", "part_name"]
+  }
+}
