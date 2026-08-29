@@ -20,4 +20,8 @@ The rules successfully rely on relative coordinate relationships rather than har
 
 ## 5. Engineering Limitations
 - Bounding boxes are NOT automatically stock dimensions. They are global extrema.
-- Parallel plane thicknesses are NOT automatically sheet metal thicknesses. They are geometric separations.
+- Parallel plane separations are NOT automatically sheet metal thicknesses. They are geometric separations.
+## 6. Geometric Facts vs Observations vs Decisions
+- **LEVEL 1 (Fact)**: CYLINDRICAL_DIAMETER_OBSERVATION (A cylinder exists with radius R).
+- **LEVEL 2 (Observation)**: THROUGH_HOLE_GEOMETRIC_OBSERVATION (The cylinder is bounded by two planes and is subtractive).
+- **LEVEL 3 (Decision)**: NOT PRESENT. We do NOT output drill sizes, tolerances, or datums.

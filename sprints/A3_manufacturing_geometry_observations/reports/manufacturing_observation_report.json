@@ -17,7 +17,7 @@
         "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             1.0,
@@ -32,7 +32,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -47,7 +47,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -65,6 +65,7 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 5.0,
+          "diameter_mm": 10.0,
           "source_faces": [
             "Face7"
           ]
@@ -76,12 +77,47 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 8.0,
+          "diameter_mm": 16.0,
           "source_faces": [
             "Face8"
           ]
         },
         "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
         "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face7"
+          ],
+          "radius_mm": 5.0,
+          "diameter_mm": 10.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face8"
+          ],
+          "radius_mm": 8.0,
+          "diameter_mm": 16.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
       }
     ],
     "planar_groups": [
@@ -181,7 +217,7 @@
         "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             1.110223024625e-16,
@@ -196,7 +232,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             1.0,
@@ -211,7 +247,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -229,6 +265,7 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 5.0,
+          "diameter_mm": 10.0,
           "source_faces": [
             "Face7"
           ]
@@ -240,12 +277,47 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 8.0,
+          "diameter_mm": 16.0,
           "source_faces": [
             "Face8"
           ]
         },
         "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
         "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face7"
+          ],
+          "radius_mm": 5.0,
+          "diameter_mm": 10.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face8"
+          ],
+          "radius_mm": 8.0,
+          "diameter_mm": 16.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
       }
     ],
     "planar_groups": [
@@ -345,7 +417,7 @@
         "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             1.0,
@@ -360,7 +432,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -375,7 +447,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -393,6 +465,7 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 5.0,
+          "diameter_mm": 10.0,
           "source_faces": [
             "Face7"
           ]
@@ -404,12 +477,47 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 8.0,
+          "diameter_mm": 16.0,
           "source_faces": [
             "Face8"
           ]
         },
         "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
         "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face7"
+          ],
+          "radius_mm": 5.0,
+          "diameter_mm": 10.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face8"
+          ],
+          "radius_mm": 8.0,
+          "diameter_mm": 16.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
       }
     ],
     "planar_groups": [
@@ -509,7 +617,7 @@
         "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.8047378541241177,
@@ -524,7 +632,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.3106172175260455,
@@ -539,7 +647,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.5058793634020741,
@@ -557,6 +665,7 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 5.0,
+          "diameter_mm": 10.0,
           "source_faces": [
             "Face7"
           ]
@@ -568,12 +677,47 @@
         "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
         "parameters": {
           "radius_mm": 8.0,
+          "diameter_mm": 16.0,
           "source_faces": [
             "Face8"
           ]
         },
         "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
         "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face7"
+          ],
+          "radius_mm": 5.0,
+          "diameter_mm": 10.0,
+          "axis_direction": [
+            0.505879363402074,
+            -0.31061721752604543,
+            0.8047378541241177
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face8"
+          ],
+          "radius_mm": 8.0,
+          "diameter_mm": 16.0,
+          "axis_direction": [
+            0.505879363402074,
+            -0.31061721752604543,
+            0.8047378541241177
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
       }
     ],
     "planar_groups": [
@@ -655,6 +799,383 @@
     ],
     "a2_candidates_processed": 2
   },
+  "Part_B.step": {
+    "metadata": {
+      "timestamp": "STATIC_FOR_DETERMINISM",
+      "generator": "A3_manufacturing_geometry_observations"
+    },
+    "part_geometry": [
+      {
+        "observation_type": "OVERALL_BOUNDING_DIMENSION",
+        "parameters": {
+          "x_length": 100.0,
+          "y_length": 50.0,
+          "z_length": 25.0,
+          "volume_mm3": 60602.875205865545
+        },
+        "evidence": "Computed directly from BRep bounding box and volume",
+        "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
+        "parameters": {
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "thicknesses_mm": [
+            100.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face1', 'Face6']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "thicknesses_mm": [
+            50.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face2', 'Face4']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "thicknesses_mm": [
+            10.0,
+            15.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face3', 'Face5', 'Face8']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "BOSS_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 15.0,
+          "diameter_mm": 30.0,
+          "source_faces": [
+            "Face7"
+          ],
+          "base_plane": "Face3",
+          "top_plane": "Face8"
+        },
+        "evidence": "Passed A2 topological requirements (additive, bounding planes).",
+        "limitations": "Does not define if it should be milled or turned."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face7"
+          ],
+          "radius_mm": 15.0,
+          "diameter_mm": 30.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      }
+    ],
+    "planar_groups": [
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "faces": [
+          "Face1",
+          "Face6"
+        ],
+        "positions": [
+          -0.0,
+          100.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -0.0,
+          100.0
+        ],
+        "separations": [
+          100.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "faces": [
+          "Face2",
+          "Face4"
+        ],
+        "positions": [
+          0.0,
+          50.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          0.0,
+          50.0
+        ],
+        "separations": [
+          50.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "faces": [
+          "Face3",
+          "Face5",
+          "Face8"
+        ],
+        "positions": [
+          10.0,
+          0.0,
+          25.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          0.0,
+          10.0,
+          25.0
+        ],
+        "separations": [
+          10.0,
+          15.0
+        ]
+      }
+    ],
+    "a2_candidates_processed": 1
+  },
+  "Part_C.step": {
+    "metadata": {
+      "timestamp": "STATIC_FOR_DETERMINISM",
+      "generator": "A3_manufacturing_geometry_observations"
+    },
+    "part_geometry": [
+      {
+        "observation_type": "OVERALL_BOUNDING_DIMENSION",
+        "parameters": {
+          "x_length": 40.0,
+          "y_length": 40.0,
+          "z_length": 100.0,
+          "volume_mm3": 73827.42735936014
+        },
+        "evidence": "Computed directly from BRep bounding box and volume",
+        "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "thicknesses_mm": [
+            50.0,
+            30.0,
+            20.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face2', 'Face3', 'Face5', 'Face7']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "BOSS_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 20.0,
+          "diameter_mm": 40.0,
+          "source_faces": [
+            "Face1"
+          ],
+          "base_plane": "Face3",
+          "top_plane": "Face2"
+        },
+        "evidence": "Passed A2 topological requirements (additive, bounding planes).",
+        "limitations": "Does not define if it should be milled or turned."
+      },
+      {
+        "observation_type": "BOSS_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 10.0,
+          "diameter_mm": 20.0,
+          "source_faces": [
+            "Face4"
+          ],
+          "base_plane": "Face2",
+          "top_plane": "Face5"
+        },
+        "evidence": "Passed A2 topological requirements (additive, bounding planes).",
+        "limitations": "Does not define if it should be milled or turned."
+      },
+      {
+        "observation_type": "BOSS_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 5.0,
+          "diameter_mm": 10.0,
+          "source_faces": [
+            "Face6"
+          ],
+          "base_plane": "Face5",
+          "top_plane": "Face7"
+        },
+        "evidence": "Passed A2 topological requirements (additive, bounding planes).",
+        "limitations": "Does not define if it should be milled or turned."
+      },
+      {
+        "observation_type": "STEPPED_DIAMETER_OBSERVATION",
+        "parameters": {
+          "radii_mm": [
+            20.0,
+            10.0,
+            5.0
+          ],
+          "source_faces": [
+            "Face1",
+            "Face4",
+            "Face6"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (coaxial additive cylinders).",
+        "limitations": "Does not classify as a turned part automatically."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face1"
+          ],
+          "radius_mm": 20.0,
+          "diameter_mm": 40.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face4"
+          ],
+          "radius_mm": 10.0,
+          "diameter_mm": 20.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      },
+      {
+        "observation_type": "CYLINDRICAL_DIAMETER_OBSERVATION",
+        "parameters": {
+          "source_faces": [
+            "Face6"
+          ],
+          "radius_mm": 5.0,
+          "diameter_mm": 10.0,
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Raw cylindrical surface found in BRep.",
+        "limitations": "May be a partial arc (fillet) rather than a full 360 degree cylinder."
+      },
+      {
+        "observation_type": "COAXIAL_GROUP",
+        "parameters": {
+          "source_faces": [
+            "Face1",
+            "Face4",
+            "Face6"
+          ],
+          "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "evidence": "Multiple cylindrical faces share colinear axis (tol 1e-4).",
+        "limitations": "Does not imply these form a single manufacturing feature."
+      }
+    ],
+    "planar_groups": [
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "faces": [
+          "Face2",
+          "Face3",
+          "Face5",
+          "Face7"
+        ],
+        "positions": [
+          50.0,
+          0.0,
+          80.0,
+          100.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          0.0,
+          50.0,
+          80.0,
+          100.0
+        ],
+        "separations": [
+          50.0,
+          30.0,
+          20.0
+        ]
+      }
+    ],
+    "a2_candidates_processed": 4
+  },
   "RetroPad_DPad.step": {
     "metadata": {
       "timestamp": "STATIC_FOR_DETERMINISM",
@@ -673,7 +1194,7 @@
         "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             -0.0,
@@ -690,7 +1211,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             1.0,
@@ -707,7 +1228,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -722,7 +1243,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -739,7 +1260,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.7071067811865476,
@@ -754,7 +1275,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.0,
@@ -769,7 +1290,7 @@
         "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
       },
       {
-        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "observation_type": "PARALLEL_PLANE_SEPARATION_OBSERVATION",
         "parameters": {
           "normal": [
             0.7071067811865476,
