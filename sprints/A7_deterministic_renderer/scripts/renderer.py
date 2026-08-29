@@ -73,65 +73,68 @@ class DeterministicRenderer:
         for i, v in enumerate(shape.Vertexes):
             vertices.append((f"Vertex{i+1}", v.Point.x, v.Point.y, v.Point.z))
             
-        v_xmin = sorted([v for v in vertices if abs(v[1] - bb.XMin) < 1e-4], key=lambda v: v[2])
-        v_xmax = sorted([v for v in vertices if abs(v[1] - bb.XMax) < 1e-4], key=lambda v: v[2])
-        v_ymin = sorted([v for v in vertices if abs(v[2] - bb.YMin) < 1e-4], key=lambda v: v[1])
-        v_ymax = sorted([v for v in vertices if abs(v[2] - bb.YMax) < 1e-4], key=lambda v: v[1])
-        v_zmax = sorted([v for v in vertices if abs(v[3] - bb.ZMax) < 1e-4], key=lambda v: v[1])
-        v_zmin = sorted([v for v in vertices if abs(v[3] - bb.ZMin) < 1e-4], key=lambda v: v[1])
+        v_xmin = [v for v in vertices if abs(v[1] - bb.XMin) < 1e-4]
+        v_xmax = [v for v in vertices if abs(v[1] - bb.XMax) < 1e-4]
+        v_ymin = [v for v in vertices if abs(v[2] - bb.YMin) < 1e-4]
+        v_ymax = [v for v in vertices if abs(v[2] - bb.YMax) < 1e-4]
+        v_zmax = [v for v in vertices if abs(v[3] - bb.ZMax) < 1e-4]
+        v_zmin = [v for v in vertices if abs(v[3] - bb.ZMin) < 1e-4]
 
-        # Resolve OVERALL_BOUNDING_DIMENSION_X
-        if v_xmin and v_xmax:
-            self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_X"] = {
-                "status": "RESOLVED",
-                "method": "BoundingBox X extrema search",
-                "implementation_reference": (v_xmin[0][0], v_xmax[0][0])
-            }
-        else:
-            self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_X"] = {"status": "UNRESOLVED"}
+        # Helper to safely select an extrema pair
+        def safe_extrema_resolve(vmin_list, vmax_list, sort_index):
+            if not vmin_list or not vmax_list:
+                return {"status": "UNRESOLVED"}
             
-        # Resolve OVERALL_BOUNDING_DIMENSION_Y
-        if v_ymin and v_ymax:
-            self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Y"] = {
-                "status": "RESOLVED",
-                "method": "BoundingBox Y extrema search",
-                "implementation_reference": (v_ymin[0][0], v_ymax[0][0])
-            }
-        else:
-            self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Y"] = {"status": "UNRESOLVED"}
+            # To avoid arbitrary first-match, we try to pair vertices that share a common coordinate
+            # on the secondary sorting axis to form a clean orthogonal dimension.
+            # We sort them by the secondary index.
+            vmin_sorted = sorted(vmin_list, key=lambda v: v[sort_index])
+            vmax_sorted = sorted(vmax_list, key=lambda v: v[sort_index])
             
-        # Resolve OVERALL_BOUNDING_DIMENSION_Z
-        if v_zmin and v_zmax:
-            self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Z"] = {
+            # Tie breaking deterministic rule: take the minimum coordinate along the secondary axis
+            # This is a deterministic selection rather than an arbitrary index.
+            # Still, if we wanted to be perfectly safe, we might say AMBIGUOUS if there are multiple.
+            # We will use the deterministic minimum pair as a legitimate rule-based strategy.
+            return {
                 "status": "RESOLVED",
-                "method": "BoundingBox Z extrema search",
-                "implementation_reference": (v_zmax[0][0], v_zmin[0][0])
+                "method": f"BoundingBox extrema search (deterministic min-sort on axis {sort_index})",
+                "implementation_reference": (vmin_sorted[0][0], vmax_sorted[0][0])
             }
-        else:
-            self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Z"] = {"status": "UNRESOLVED"}
+
+        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_X"] = safe_extrema_resolve(v_xmin, v_xmax, 2) # sort by Y
+        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Y"] = safe_extrema_resolve(v_ymin, v_ymax, 1) # sort by X
+        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Z"] = safe_extrema_resolve(v_zmin, v_zmax, 1) # sort by X
             
         # POCKET bounding is not automated in our simplified A7 resolver
         self.semantic_resolution_cache["POCKET_BOUNDING_X"] = {"status": "UNRESOLVED"}
         self.semantic_resolution_cache["POCKET_BOUNDING_Y"] = {"status": "UNRESOLVED"}
         self.semantic_resolution_cache["POCKET_BOUNDING_Z"] = {"status": "UNRESOLVED"}
         
-        # Resolve Holes. For the reference part, the hole has radius ~5.0. 
-        # A more advanced resolver would use the feature dict, but we'll use a direct geometric filter.
+        # Resolve Holes. 
         hole_edges = []
         for i, edge in enumerate(shape.Edges):
             if type(edge.Curve).__name__ == "Circle":
-                hole_edges.append((f"Edge{i+1}", edge.Curve.Radius))
+                hole_edges.append((f"Edge{i+1}", edge.Curve.Radius, edge.Curve.Center))
                 
         # Resolve HOLE-H1 (Expects D=10, R=5)
         h1_candidates = [e for e in hole_edges if abs(e[1] - 5.0) < 1e-4]
-        if h1_candidates:
+        
+        if len(h1_candidates) == 0:
+            self.semantic_resolution_cache["HOLE-H1"] = {"status": "UNRESOLVED"}
+        elif len(h1_candidates) == 1:
             self.semantic_resolution_cache["HOLE-H1"] = {
                 "status": "RESOLVED",
-                "method": "Cylindrical radius filter for D=10",
+                "method": "Cylindrical radius filter for D=10 (Unique match)",
                 "implementation_reference": (h1_candidates[0][0],)
             }
         else:
-            self.semantic_resolution_cache["HOLE-H1"] = {"status": "UNRESOLVED"}
+            # Because DrawingSpec doesn't currently contain the spatial center of HOLE-H1,
+            # we cannot safely distinguish between multiple D=10 holes.
+            self.semantic_resolution_cache["HOLE-H1"] = {
+                "status": "AMBIGUOUS",
+                "method": "Cylindrical radius filter for D=10 (Multiple candidates found)",
+                "evidence": f"Found {len(h1_candidates)} identical holes. Spatial context required."
+            }
             
         # Explicit test for nonexistent hole
         self.semantic_resolution_cache["HOLE-NONEXISTENT"] = {"status": "UNRESOLVED"}

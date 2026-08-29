@@ -50,8 +50,8 @@
       "status": "NOT_VERIFIED",
       "source": "OVERALL_BOUNDING_DIMENSION_Z",
       "implementation_reference": [
-        "Vertex2",
-        "Vertex1"
+        "Vertex1",
+        "Vertex2"
       ]
     },
     {
@@ -78,12 +78,9 @@
     {
       "requirement_id": "CALL-001",
       "expected": "4x \u00c3\u02dc10.0 THRU",
-      "observed": "Attached successfully",
-      "status": "NOT_VERIFIED",
-      "source": "HOLE-H1",
-      "implementation_reference": [
-        "Edge14"
-      ]
+      "observed": "Feature ref 'HOLE-H1' unresolved",
+      "status": "UNRESOLVED",
+      "source": "HOLE-H1"
     },
     {
       "requirement_id": "TB_revision",
