@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "spike_name": "A5_TechDraw_Dimensioning",
+    "description": "Explicit ground truth for A5 TechDraw dimensioning spike."
+  },
+  "dimensions": [
+    {
+      "dimension_id": "DIM-001",
+      "type": "overall_length",
+      "expected_value_mm": 120.0,
+      "source_geometry": "Bounding Box X-Length (Extrema Vertices)",
+      "target_view": "View_Front"
+    },
+    {
+      "dimension_id": "DIM-002",
+      "type": "overall_width",
+      "expected_value_mm": 80.0,
+      "source_geometry": "Bounding Box Y-Length (Extrema Vertices)",
+      "target_view": "View_Front"
+    },
+    {
+      "dimension_id": "DIM-003",
+      "type": "thickness",
+      "expected_value_mm": 20.0,
+      "source_geometry": "Bounding Box Z-Length (Extrema Vertices)",
+      "target_view": "View_Side"
+    },
+    {
+      "dimension_id": "DIM-004",
+      "type": "hole_diameter",
+      "expected_value_mm": 10.0,
+      "source_geometry": "Circular edge of H1 (radius 5.0)",
+      "target_view": "View_Front"
+    }
+  ]
+}
