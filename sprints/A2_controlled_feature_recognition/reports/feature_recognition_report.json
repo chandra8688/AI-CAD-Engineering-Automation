@@ -1,0 +1,235 @@
+{
+  "metadata": {
+    "timestamp": "STATIC_FOR_DETERMINISM",
+    "generator": "A2_controlled_feature_recognition"
+  },
+  "ground_truth": {
+    "Part_A.step": {
+      "description": "Plate with two through holes",
+      "expected_features": {
+        "THROUGH_HOLE_CANDIDATE": 2,
+        "BOSS_CANDIDATE": 0,
+        "STEPPED_CYLINDRICAL_REGION_CANDIDATE": 0
+      }
+    },
+    "Part_B.step": {
+      "description": "Plate with one cylindrical boss",
+      "expected_features": {
+        "THROUGH_HOLE_CANDIDATE": 0,
+        "BOSS_CANDIDATE": 1,
+        "STEPPED_CYLINDRICAL_REGION_CANDIDATE": 0
+      }
+    },
+    "Part_C.step": {
+      "description": "Stepped cylindrical part",
+      "expected_features": {
+        "THROUGH_HOLE_CANDIDATE": 0,
+        "BOSS_CANDIDATE": 0,
+        "STEPPED_CYLINDRICAL_REGION_CANDIDATE": 1
+      }
+    }
+  },
+  "results": {
+    "Part_A.step": {
+      "status": "PASS",
+      "input_model": "Part_A.step",
+      "geometric_summary": {
+        "solids": 1,
+        "faces": 8,
+        "edges": 18,
+        "vertices": 12,
+        "volume_mm3": 47203.98253830507,
+        "bounding_box": [
+          100.0,
+          50.0,
+          10.0
+        ]
+      },
+      "detected_features": [
+        {
+          "feature_type": "THROUGH_HOLE_CANDIDATE",
+          "source_faces": [
+            "Face7"
+          ],
+          "confidence_or_strength": "STRONG",
+          "geometric_evidence": {
+            "cylindrical_face": true,
+            "subtractive_normal": true,
+            "radius_mm": 5.0,
+            "intersecting_planar_faces": 2
+          },
+          "limitations": "Does not verify if planes are perfectly parallel or opposite, assumes standard boundary."
+        },
+        {
+          "feature_type": "THROUGH_HOLE_CANDIDATE",
+          "source_faces": [
+            "Face8"
+          ],
+          "confidence_or_strength": "STRONG",
+          "geometric_evidence": {
+            "cylindrical_face": true,
+            "subtractive_normal": true,
+            "radius_mm": 8.0,
+            "intersecting_planar_faces": 2
+          },
+          "limitations": "Does not verify if planes are perfectly parallel or opposite, assumes standard boundary."
+        }
+      ],
+      "unresolved_items": []
+    },
+    "Part_B.step": {
+      "status": "PASS",
+      "input_model": "Part_B.step",
+      "geometric_summary": {
+        "solids": 1,
+        "faces": 8,
+        "edges": 15,
+        "vertices": 10,
+        "volume_mm3": 60602.875205865545,
+        "bounding_box": [
+          100.0,
+          50.0,
+          25.0
+        ]
+      },
+      "detected_features": [
+        {
+          "feature_type": "BOSS_CANDIDATE",
+          "source_faces": [
+            "Face7"
+          ],
+          "confidence_or_strength": "MODERATE",
+          "geometric_evidence": {
+            "cylindrical_face": true,
+            "additive_normal": true,
+            "radius_mm": 15.0,
+            "base_plane": "Face3",
+            "top_plane": "Face8"
+          },
+          "limitations": "Relies on area difference to identify base vs top."
+        }
+      ],
+      "unresolved_items": []
+    },
+    "Part_C.step": {
+      "status": "PASS",
+      "input_model": "Part_C.step",
+      "geometric_summary": {
+        "solids": 1,
+        "faces": 7,
+        "edges": 9,
+        "vertices": 6,
+        "volume_mm3": 73827.42735936014,
+        "bounding_box": [
+          40.0,
+          40.0,
+          100.0
+        ]
+      },
+      "detected_features": [
+        {
+          "feature_type": "BOSS_CANDIDATE",
+          "source_faces": [
+            "Face1"
+          ],
+          "confidence_or_strength": "MODERATE",
+          "geometric_evidence": {
+            "cylindrical_face": true,
+            "additive_normal": true,
+            "radius_mm": 20.0,
+            "base_plane": "Face3",
+            "top_plane": "Face2"
+          },
+          "limitations": "Relies on area difference to identify base vs top."
+        },
+        {
+          "feature_type": "BOSS_CANDIDATE",
+          "source_faces": [
+            "Face4"
+          ],
+          "confidence_or_strength": "MODERATE",
+          "geometric_evidence": {
+            "cylindrical_face": true,
+            "additive_normal": true,
+            "radius_mm": 10.0,
+            "base_plane": "Face2",
+            "top_plane": "Face5"
+          },
+          "limitations": "Relies on area difference to identify base vs top."
+        },
+        {
+          "feature_type": "BOSS_CANDIDATE",
+          "source_faces": [
+            "Face6"
+          ],
+          "confidence_or_strength": "MODERATE",
+          "geometric_evidence": {
+            "cylindrical_face": true,
+            "additive_normal": true,
+            "radius_mm": 5.0,
+            "base_plane": "Face5",
+            "top_plane": "Face7"
+          },
+          "limitations": "Relies on area difference to identify base vs top."
+        },
+        {
+          "feature_type": "STEPPED_CYLINDRICAL_REGION_CANDIDATE",
+          "source_faces": [
+            "Face1",
+            "Face4",
+            "Face6"
+          ],
+          "confidence_or_strength": "STRONG",
+          "geometric_evidence": {
+            "coaxial_cylinders": 3,
+            "radii": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "additive_normals": true
+          },
+          "limitations": "Does not classify as a turned part, just a coaxial geometric region."
+        }
+      ],
+      "unresolved_items": []
+    },
+    "RetroPad_DPad.step": {
+      "status": "PASS",
+      "input_model": "RetroPad_DPad.step",
+      "geometric_summary": {
+        "solids": 1,
+        "faces": 41,
+        "edges": 99,
+        "vertices": 62,
+        "volume_mm3": 7515.895648203015,
+        "bounding_box": [
+          32.058,
+          28.416,
+          14.474000000000002
+        ]
+      },
+      "detected_features": [],
+      "unresolved_items": []
+    }
+  },
+  "recognition_summary": {
+    "metrics": {
+      "THROUGH_HOLE_CANDIDATE": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0
+      },
+      "BOSS_CANDIDATE": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0
+      },
+      "STEPPED_CYLINDRICAL_REGION_CANDIDATE": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      }
+    }
+  }
+}

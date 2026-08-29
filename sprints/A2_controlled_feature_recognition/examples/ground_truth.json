@@ -1,0 +1,26 @@
+{
+  "Part_A.step": {
+    "description": "Plate with two through holes",
+    "expected_features": {
+      "THROUGH_HOLE_CANDIDATE": 2,
+      "BOSS_CANDIDATE": 0,
+      "STEPPED_CYLINDRICAL_REGION_CANDIDATE": 0
+    }
+  },
+  "Part_B.step": {
+    "description": "Plate with one cylindrical boss",
+    "expected_features": {
+      "THROUGH_HOLE_CANDIDATE": 0,
+      "BOSS_CANDIDATE": 1,
+      "STEPPED_CYLINDRICAL_REGION_CANDIDATE": 0
+    }
+  },
+  "Part_C.step": {
+    "description": "Stepped cylindrical part",
+    "expected_features": {
+      "THROUGH_HOLE_CANDIDATE": 0,
+      "BOSS_CANDIDATE": 0,
+      "STEPPED_CYLINDRICAL_REGION_CANDIDATE": 1
+    }
+  }
+}
