@@ -1,0 +1,30 @@
+{
+  "sprint": "A0",
+  "title": "TechDraw-equivalent: OCP HLR Drawing Views",
+  "step_file": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\examples\\RetroPad_DPad.step",
+  "method": "OCP.HLRBRep_Algo + HLRBRep_HLRToShape (same as FreeCAD TechDraw internals)",
+  "views": {
+    "front": {
+      "status": "PASS",
+      "n_visible_polylines": 24,
+      "n_hidden_polylines": 47
+    },
+    "top": {
+      "status": "PASS",
+      "n_visible_polylines": 13,
+      "n_hidden_polylines": 61
+    },
+    "right": {
+      "status": "PASS",
+      "n_visible_polylines": 25,
+      "n_hidden_polylines": 47
+    },
+    "isometric": {
+      "status": "PASS",
+      "n_visible_polylines": 50,
+      "n_hidden_polylines": 59
+    }
+  },
+  "svg_output": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\outputs\\a0_drawing_views.svg",
+  "timestamp": "2026-08-29T09:19:08.737213Z"
+}

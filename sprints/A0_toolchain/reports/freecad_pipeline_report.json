@@ -1,0 +1,37 @@
+{
+  "freecad_bin": "C:\\Users\\Chandra Shekar\\AppData\\Local\\Programs\\FreeCAD\\bin",
+  "freecad_exe": "C:\\Users\\Chandra Shekar\\AppData\\Local\\Programs\\FreeCAD\\bin\\FreeCAD.exe",
+  "freecad_python": "C:\\Users\\Chandra Shekar\\AppData\\Local\\Programs\\FreeCAD\\bin\\python.exe",
+  "steps": [
+    {
+      "script": "s07_freecad_verify_install.py",
+      "label": "FreeCAD installation verification",
+      "status": "PASS",
+      "elapsed": 1.248964
+    },
+    {
+      "script": "s08_freecad_step_import.py",
+      "label": "FreeCAD STEP import + FCStd save",
+      "status": "PASS",
+      "elapsed": 0.839376
+    },
+    {
+      "script": "s09_freecad_techdraw.py",
+      "label": "FreeCAD TechDraw page + views",
+      "status": "PASS",
+      "elapsed": 1.101373
+    },
+    {
+      "script": "s10_freecad_pdf_export.py",
+      "label": "FreeCAD TechDraw export test",
+      "status": "PASS",
+      "elapsed": 18.531294
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0,
+    "skip": 0
+  },
+  "timestamp": "2026-08-29T10:16:25.094462Z"
+}

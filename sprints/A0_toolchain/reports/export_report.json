@@ -1,0 +1,69 @@
+{
+  "sprint": "A0",
+  "title": "Export Results",
+  "pdf": {
+    "status": "VERIFIED WORKING",
+    "method": "reportlab (headless, no Qt/GUI required)",
+    "path": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\outputs\\a0_engineering_drawing.pdf",
+    "size_bytes": 6634
+  },
+  "dxf": {
+    "status": "VERIFIED WORKING",
+    "method": "ezdxf R2010 DXF, modelspace geometry",
+    "path": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\outputs\\a0_engineering_drawing.dxf",
+    "size_bytes": 184169,
+    "layers": [
+      "VISIBLE",
+      "HIDDEN",
+      "TEXT"
+    ]
+  },
+  "dwg": {
+    "freecad_native_dwg": {
+      "status": "NOT TESTED",
+      "note": "FreeCAD not installed on this machine"
+    },
+    "ezdxf_native_dwg": {
+      "status": "NOT SUPPORTED",
+      "note": "ezdxf explicitly does not support DWG write (DWG is a proprietary binary format)"
+    },
+    "ocp_native_dwg": {
+      "status": "NOT SUPPORTED",
+      "note": "OCP/OCCT has no DWG writer. OCCT supports STEP, IGES, BRep; not DWG."
+    },
+    "conversion_paths": {
+      "oda_file_converter": {
+        "tool": "ODA File Converter (formerly Teigha File Converter)",
+        "url": "https://www.opendesign.com/guestfiles/oda_file_converter",
+        "type": "FREE / GUI-based",
+        "method": "CONVERSION: DXF \u2192 DWG",
+        "availability": "Available for Windows/Linux/macOS",
+        "installed": false,
+        "note": "Would need installation. Converts ezdxf-generated DXF to DWG."
+      },
+      "libreoffice_draw": {
+        "tool": "LibreOffice Draw / LibreCAD",
+        "type": "FREE / Open Source",
+        "method": "CONVERSION: DXF \u2192 DWG (limited fidelity)",
+        "availability": "Cross-platform",
+        "installed": false,
+        "note": "DWG support is limited; for production use, ODA is preferred."
+      },
+      "autodesk_teigha": {
+        "tool": "Teigha SDK (ODA SDK)",
+        "type": "Commercial",
+        "method": "PROGRAMMATIC: DXF/OCC \u2192 DWG via API",
+        "availability": "Requires license",
+        "note": "Would enable native DWG generation from Python."
+      }
+    },
+    "recommended_path": {
+      "sprint_a0": "UNRESOLVED \u2014 no DWG encoder installed",
+      "sprint_a1": "Install ODA File Converter for DXF\u2192DWG conversion",
+      "sprint_production": "Evaluate Teigha SDK license for programmatic DWG"
+    },
+    "dxf_file_for_conversion": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\outputs\\a0_engineering_drawing.dxf",
+    "classification": "CONVERSION (EXTERNAL TOOL REQUIRED)"
+  },
+  "timestamp": "2026-08-29T09:19:19.319474Z"
+}

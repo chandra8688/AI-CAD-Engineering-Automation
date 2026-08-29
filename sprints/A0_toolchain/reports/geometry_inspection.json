@@ -1,0 +1,68 @@
+{
+  "RetroPad_DPad.step": {
+    "status": "PASS",
+    "file": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\examples\\RetroPad_DPad.step",
+    "file_size_bytes": 122008,
+    "geometry": {
+      "n_solids": 1,
+      "n_shells": 1,
+      "n_faces": 41,
+      "n_edges": 198,
+      "n_vertices": 396,
+      "shape_type": "TopAbs_ShapeEnum.TopAbs_SOLID",
+      "volume_mm3": 7515.895648203015,
+      "surface_area_mm2": 2905.2833672149327,
+      "center_of_mass_mm": {
+        "x": -2.1951121546113404e-13,
+        "y": 9.810897555792191e-16,
+        "z": 6.689582037818086
+      },
+      "bounding_box_mm": {
+        "xmin": -16.0290001,
+        "ymin": -14.2080001,
+        "zmin": -1e-07,
+        "xmax": 16.0290001,
+        "ymax": 14.2080001,
+        "zmax": 14.474000100000001,
+        "dx": 32.0580002,
+        "dy": 28.4160002,
+        "dz": 14.4740002
+      },
+      "occt_shape_valid": true
+    },
+    "timestamp": "2026-08-29T09:17:29.141574Z"
+  },
+  "simple_cylinder.step": {
+    "status": "PASS",
+    "file": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\examples\\simple_cylinder.step",
+    "file_size_bytes": 5607,
+    "geometry": {
+      "n_solids": 1,
+      "n_shells": 1,
+      "n_faces": 3,
+      "n_edges": 6,
+      "n_vertices": 12,
+      "shape_type": "TopAbs_ShapeEnum.TopAbs_SOLID",
+      "volume_mm3": 157079.63267948967,
+      "surface_area_mm2": 16493.361431347246,
+      "center_of_mass_mm": {
+        "x": -1.4822459136312393e-15,
+        "y": -1.0070420811696994e-15,
+        "z": -7.411229568156196e-16
+      },
+      "bounding_box_mm": {
+        "xmin": -25.0000001,
+        "ymin": -25.0000001,
+        "zmin": -40.0000001,
+        "xmax": 25.0000001,
+        "ymax": 25.0000001,
+        "zmax": 40.0000001,
+        "dx": 50.0000002,
+        "dy": 50.0000002,
+        "dz": 80.0000002
+      },
+      "occt_shape_valid": true
+    },
+    "timestamp": "2026-08-29T09:17:29.152220Z"
+  }
+}

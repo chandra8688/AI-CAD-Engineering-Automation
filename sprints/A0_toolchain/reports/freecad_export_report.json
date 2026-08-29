@@ -1,0 +1,23 @@
+{
+  "sprint": "A0_correction",
+  "title": "FreeCAD TechDraw Export Results",
+  "freecad_version": "1.1.3",
+  "fcstd_input": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\outputs\\a0_freecad_techdraw.FCStd",
+  "results": {
+    "svg_via_page_result": {
+      "status": "NOT AVAILABLE"
+    },
+    "pdf_gui_method": {
+      "status": "GUI AVAILABLE \u2014 manual export required"
+    },
+    "dxf_techdraw": {
+      "status": "PASS",
+      "size_bytes": 24868,
+      "path": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\outputs\\a0_freecad_techdraw_export.dxf",
+      "method": "TechDraw.writeDXFPage()"
+    }
+  },
+  "pdf_classification": "FAILS HEADLESS \u2014 requires FreeCAD GUI",
+  "note": "FreeCAD TechDraw PDF export requires Qt display (FreeCAD GUI). Headless PDF is available via the separate ReportLab/OCP path. DXF export via TechDraw.writeDXFPage() was tested.",
+  "timestamp": "2026-08-29T10:16:44.319291Z"
+}

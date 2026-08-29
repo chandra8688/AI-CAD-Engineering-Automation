@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env.bak/
+venv.bak/
+
+# Project-specific output formats to ALLOW
+!*.FCStd
+!*.FCBak
+!*.step
+!*.stp
+!*.dxf
+!*.pdf
+!*.svg
+!*.json
+!*.md

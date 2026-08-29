@@ -1,0 +1,118 @@
+{
+  "sprint": "A0",
+  "title": "Geometry Validation Report",
+  "summary": {
+    "total": 2,
+    "pass": 2,
+    "fail": 0
+  },
+  "results": {
+    "RetroPad_DPad": {
+      "label": "RetroPad_DPad",
+      "file": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\examples\\RetroPad_DPad.step",
+      "overall": "PASS",
+      "checks": {
+        "A_file_exists": {
+          "description": "STEP file exists on filesystem",
+          "result": "PASS",
+          "detail": "122,008 bytes"
+        },
+        "B_step_readable": {
+          "description": "STEP file is parseable by OCC reader",
+          "result": "PASS",
+          "detail": "status=IFSelect_ReturnStatus.IFSelect_RetDone"
+        },
+        "C_shape_non_null": {
+          "description": "Transferred shape is non-null",
+          "result": "PASS",
+          "detail": null
+        },
+        "D_at_least_one_solid": {
+          "description": "Shape contains \u22651 solid",
+          "result": "PASS",
+          "detail": "1 solids"
+        },
+        "E_positive_volume": {
+          "description": "Volume > 0 (solid body expected)",
+          "result": "PASS",
+          "detail": "7515.8956 mm\u00b3"
+        },
+        "F_occt_shape_valid": {
+          "description": "BRepCheck_Analyzer reports shape valid",
+          "result": "PASS",
+          "detail": "IsValid()=True"
+        },
+        "G_bbox_positive": {
+          "description": "Bounding box dims > 0 in all axes",
+          "result": "PASS",
+          "detail": "32.058 \u00d7 28.416 \u00d7 14.474 mm"
+        },
+        "H_face_count": {
+          "description": "Shape has \u22651 face",
+          "result": "PASS",
+          "detail": "41 faces"
+        },
+        "I_edge_count": {
+          "description": "Shape has \u22651 edge",
+          "result": "PASS",
+          "detail": "198 edges"
+        }
+      },
+      "timestamp": "2026-08-29T09:17:40.605025Z"
+    },
+    "simple_cylinder": {
+      "label": "simple_cylinder",
+      "file": "C:\\Users\\Chandra Shekar\\Downloads\\Agentic tool\\sprints\\A0_toolchain\\scripts\\..\\examples\\simple_cylinder.step",
+      "overall": "PASS",
+      "checks": {
+        "A_file_exists": {
+          "description": "STEP file exists on filesystem",
+          "result": "PASS",
+          "detail": "5,607 bytes"
+        },
+        "B_step_readable": {
+          "description": "STEP file is parseable by OCC reader",
+          "result": "PASS",
+          "detail": "status=IFSelect_ReturnStatus.IFSelect_RetDone"
+        },
+        "C_shape_non_null": {
+          "description": "Transferred shape is non-null",
+          "result": "PASS",
+          "detail": null
+        },
+        "D_at_least_one_solid": {
+          "description": "Shape contains \u22651 solid",
+          "result": "PASS",
+          "detail": "1 solids"
+        },
+        "E_positive_volume": {
+          "description": "Volume > 0 (solid body expected)",
+          "result": "PASS",
+          "detail": "157079.6327 mm\u00b3"
+        },
+        "F_occt_shape_valid": {
+          "description": "BRepCheck_Analyzer reports shape valid",
+          "result": "PASS",
+          "detail": "IsValid()=True"
+        },
+        "G_bbox_positive": {
+          "description": "Bounding box dims > 0 in all axes",
+          "result": "PASS",
+          "detail": "50.000 \u00d7 50.000 \u00d7 80.000 mm"
+        },
+        "H_face_count": {
+          "description": "Shape has \u22651 face",
+          "result": "PASS",
+          "detail": "3 faces"
+        },
+        "I_edge_count": {
+          "description": "Shape has \u22651 edge",
+          "result": "PASS",
+          "detail": "6 edges"
+        }
+      },
+      "timestamp": "2026-08-29T09:17:40.610552Z"
+    }
+  },
+  "timestamp": "2026-08-29T09:17:40.610552Z"
+}

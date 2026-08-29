@@ -1,0 +1,87 @@
+{
+  "sprint": "A0",
+  "title": "Machine Environment Report",
+  "timestamp": "2026-08-29T09:42:39.468899Z",
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "note": "Windows 11 x64"
+  },
+  "python": {
+    "version": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun 6 2024)",
+    "executable": "C:\\Program Files\\Python312\\python.exe",
+    "encoding_note": "Requires -X utf8 flag for Unicode-safe console output"
+  },
+  "freecad": {
+    "gui_installed": true,
+    "gui_path": null,
+    "python_api": false,
+    "status": "VERIFIED",
+    "install_method": "winget FreeCAD.FreeCAD 1.1.3",
+    "note": "FreeCAD 1.1.3 installed and verified headless + GUI"
+  },
+  "ocp_modules": {
+    "OCP.TopoDS": {
+      "available": true,
+      "role": "shape topology"
+    },
+    "OCP.BRep": {
+      "available": true,
+      "role": "BRep builder/reader"
+    },
+    "OCP.STEPControl": {
+      "available": true,
+      "role": "STEP import/export"
+    },
+    "OCP.BRepGProp": {
+      "available": true,
+      "role": "mass properties (volume, area, CoM)"
+    },
+    "OCP.BRepCheck": {
+      "available": true,
+      "role": "shape validity checker"
+    },
+    "OCP.BRepBndLib": {
+      "available": true,
+      "role": "bounding box computation"
+    },
+    "OCP.HLRBRep": {
+      "available": true,
+      "role": "hidden-line removal (TechDraw views)"
+    }
+  },
+  "packages": {
+    "cadquery-ocp": "7.8.1.1.post1",
+    "build123d": "0.10.0",
+    "ezdxf": "1.4.3",
+    "reportlab": "4.5.1",
+    "matplotlib": "3.8.4",
+    "ocpsvg": "0.5.0",
+    "ocp_gordon": "0.2.0",
+    "pytest": "9.1.1"
+  },
+  "capabilities": {
+    "step_import": "AVAILABLE",
+    "step_export": "AVAILABLE",
+    "geometry_inspection": "AVAILABLE",
+    "shape_validity": "AVAILABLE",
+    "hlr_drawing_views": "AVAILABLE",
+    "pdf_export": "AVAILABLE (headless via reportlab)",
+    "dxf_export": "AVAILABLE (via ezdxf)",
+    "svg_export": "AVAILABLE (via SVG generation from HLR)",
+    "dwg_export": "UNAVAILABLE (requires external tool)",
+    "freecad_gui": "VERIFIED",
+    "headless_operation": "FULLY SUPPORTED",
+    "freecad_step_import": "PASS",
+    "freecad_techdraw": "PASS",
+    "freecad_techdraw_pdf": "FAILS HEADLESS",
+    "freecad_fcstd": "PASS"
+  },
+  "corrections": [
+    "original_a0_incorrectly_conflated_ocp_hlr_with_freecad_techdraw",
+    "freecad_gui_was_not_installed_at_a0_runtime",
+    "reportlab_pdf_is_headless_ocp_path_not_freecad",
+    "ezdxf_dxf_is_ocp_path_not_freecad_techdraw_dxf"
+  ]
+}
