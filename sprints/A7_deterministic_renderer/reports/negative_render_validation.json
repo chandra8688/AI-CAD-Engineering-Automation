@@ -1,0 +1,117 @@
+{
+  "render_validation": [
+    {
+      "requirement_id": "VIEW_FRONT",
+      "expected": "Direction (0, 0, 1)",
+      "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_BOTTOM",
+      "expected": "Direction (0, -1, 0)",
+      "observed": "View created with direction Vector (0.0, -1.0, 0.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_ISOMETRIC",
+      "expected": "Direction (1, 1, 1)",
+      "observed": "View created with direction Vector (1.0, 1.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "DIM-001",
+      "expected": 120.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_X",
+      "implementation_reference": [
+        "Vertex1",
+        "Vertex10"
+      ]
+    },
+    {
+      "requirement_id": "DIM-002",
+      "expected": 80.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_Y",
+      "implementation_reference": [
+        "Vertex5",
+        "Vertex7"
+      ]
+    },
+    {
+      "requirement_id": "DIM-003",
+      "expected": 20.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_Z",
+      "implementation_reference": [
+        "Vertex2",
+        "Vertex1"
+      ]
+    },
+    {
+      "requirement_id": "DIM-004",
+      "expected": 60.0,
+      "observed": "Semantic ref 'POCKET_BOUNDING_X' unresolved",
+      "status": "UNRESOLVED",
+      "source": "POCKET_BOUNDING_X"
+    },
+    {
+      "requirement_id": "DIM-005",
+      "expected": 40.0,
+      "observed": "Semantic ref 'POCKET_BOUNDING_Y' unresolved",
+      "status": "UNRESOLVED",
+      "source": "POCKET_BOUNDING_Y"
+    },
+    {
+      "requirement_id": "DIM-006",
+      "expected": 10.0,
+      "observed": "Semantic ref 'POCKET_BOUNDING_Z' unresolved",
+      "status": "UNRESOLVED",
+      "source": "POCKET_BOUNDING_Z"
+    },
+    {
+      "requirement_id": "CALL-001",
+      "expected": "4x \u00c3\u02dc10.0 THRU",
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "HOLE-H1",
+      "implementation_reference": [
+        "Edge14"
+      ]
+    },
+    {
+      "requirement_id": "CALL-999",
+      "expected": "Nonexistent Hole",
+      "observed": "Feature ref 'HOLE-NONEXISTENT' unresolved",
+      "status": "UNRESOLVED",
+      "source": "HOLE-NONEXISTENT"
+    },
+    {
+      "requirement_id": "TB_revision",
+      "expected": "Present",
+      "observed": "A",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_drawing_number",
+      "expected": "Present",
+      "observed": "DWG-A4-001",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_part_name",
+      "expected": "Present",
+      "observed": "A4_Prototype_Reference_Plate",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    }
+  ]
+}
