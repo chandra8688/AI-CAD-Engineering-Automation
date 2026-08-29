@@ -1,0 +1,1030 @@
+{
+  "Part_A_Base.step": {
+    "metadata": {
+      "timestamp": "STATIC_FOR_DETERMINISM",
+      "generator": "A3_manufacturing_geometry_observations"
+    },
+    "part_geometry": [
+      {
+        "observation_type": "OVERALL_BOUNDING_DIMENSION",
+        "parameters": {
+          "x_length": 100.0,
+          "y_length": 50.0,
+          "z_length": 10.0,
+          "volume_mm3": 47203.98253830507
+        },
+        "evidence": "Computed directly from BRep bounding box and volume",
+        "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "thicknesses_mm": [
+            100.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face1', 'Face6']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "thicknesses_mm": [
+            50.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face2', 'Face4']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "thicknesses_mm": [
+            10.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face3', 'Face5']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 5.0,
+          "source_faces": [
+            "Face7"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 8.0,
+          "source_faces": [
+            "Face8"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      }
+    ],
+    "planar_groups": [
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "faces": [
+          "Face1",
+          "Face6"
+        ],
+        "positions": [
+          -0.0,
+          100.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -0.0,
+          100.0
+        ],
+        "separations": [
+          100.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "faces": [
+          "Face2",
+          "Face4"
+        ],
+        "positions": [
+          0.0,
+          50.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          0.0,
+          50.0
+        ],
+        "separations": [
+          50.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "faces": [
+          "Face3",
+          "Face5"
+        ],
+        "positions": [
+          10.0,
+          0.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          0.0,
+          10.0
+        ],
+        "separations": [
+          10.0
+        ]
+      }
+    ],
+    "a2_candidates_processed": 2
+  },
+  "Part_A_Rotated_Z90.step": {
+    "metadata": {
+      "timestamp": "STATIC_FOR_DETERMINISM",
+      "generator": "A3_manufacturing_geometry_observations"
+    },
+    "part_geometry": [
+      {
+        "observation_type": "OVERALL_BOUNDING_DIMENSION",
+        "parameters": {
+          "x_length": 50.000000000000014,
+          "y_length": 100.0,
+          "z_length": 10.0,
+          "volume_mm3": 47203.98253830509
+        },
+        "evidence": "Computed directly from BRep bounding box and volume",
+        "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            1.110223024625e-16,
+            1.0,
+            -0.0
+          ],
+          "thicknesses_mm": [
+            100.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face1', 'Face6']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            1.0,
+            -1.110223024625e-16,
+            -0.0
+          ],
+          "thicknesses_mm": [
+            50.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face2', 'Face4']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "thicknesses_mm": [
+            10.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face3', 'Face5']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 5.0,
+          "source_faces": [
+            "Face7"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 8.0,
+          "source_faces": [
+            "Face8"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      }
+    ],
+    "planar_groups": [
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          1.110223024625e-16,
+          1.0,
+          -0.0
+        ],
+        "faces": [
+          "Face1",
+          "Face6"
+        ],
+        "positions": [
+          -0.0,
+          100.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -0.0,
+          100.0
+        ],
+        "separations": [
+          100.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          1.0,
+          -1.110223024625e-16,
+          -0.0
+        ],
+        "faces": [
+          "Face2",
+          "Face4"
+        ],
+        "positions": [
+          0.0,
+          -50.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -50.0,
+          0.0
+        ],
+        "separations": [
+          50.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "faces": [
+          "Face3",
+          "Face5"
+        ],
+        "positions": [
+          10.0,
+          -0.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -0.0,
+          10.0
+        ],
+        "separations": [
+          10.0
+        ]
+      }
+    ],
+    "a2_candidates_processed": 2
+  },
+  "Part_A_Translated.step": {
+    "metadata": {
+      "timestamp": "STATIC_FOR_DETERMINISM",
+      "generator": "A3_manufacturing_geometry_observations"
+    },
+    "part_geometry": [
+      {
+        "observation_type": "OVERALL_BOUNDING_DIMENSION",
+        "parameters": {
+          "x_length": 100.0,
+          "y_length": 50.0,
+          "z_length": 10.0,
+          "volume_mm3": 47203.98253830508
+        },
+        "evidence": "Computed directly from BRep bounding box and volume",
+        "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "thicknesses_mm": [
+            100.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face1', 'Face6']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "thicknesses_mm": [
+            50.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face2', 'Face4']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "thicknesses_mm": [
+            10.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face3', 'Face5']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 5.0,
+          "source_faces": [
+            "Face7"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 8.0,
+          "source_faces": [
+            "Face8"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      }
+    ],
+    "planar_groups": [
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "faces": [
+          "Face1",
+          "Face6"
+        ],
+        "positions": [
+          100.0,
+          200.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          100.0,
+          200.0
+        ],
+        "separations": [
+          100.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "faces": [
+          "Face2",
+          "Face4"
+        ],
+        "positions": [
+          100.0,
+          150.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          100.0,
+          150.0
+        ],
+        "separations": [
+          50.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "faces": [
+          "Face3",
+          "Face5"
+        ],
+        "positions": [
+          110.0,
+          100.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          100.0,
+          110.0
+        ],
+        "separations": [
+          10.0
+        ]
+      }
+    ],
+    "a2_candidates_processed": 2
+  },
+  "Part_A_Rotated_3D.step": {
+    "metadata": {
+      "timestamp": "STATIC_FOR_DETERMINISM",
+      "generator": "A3_manufacturing_geometry_observations"
+    },
+    "part_geometry": [
+      {
+        "observation_type": "OVERALL_BOUNDING_DIMENSION",
+        "parameters": {
+          "x_length": 101.06343992275721,
+          "y_length": 93.93100122168497,
+          "z_length": 64.40306846395073,
+          "volume_mm3": 47203.982538302625
+        },
+        "evidence": "Computed directly from BRep bounding box and volume",
+        "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.8047378541241177,
+            0.5058793634020742,
+            -0.31061721752604554
+          ],
+          "thicknesses_mm": [
+            99.99999999999817
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face1', 'Face6']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.3106172175260455,
+            -0.8047378541241177,
+            -0.505879363402074
+          ],
+          "thicknesses_mm": [
+            49.99999999999909
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face2', 'Face4']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.5058793634020741,
+            -0.3106172175260455,
+            0.8047378541241177
+          ],
+          "thicknesses_mm": [
+            10.00000000000024
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face3', 'Face5']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 5.0,
+          "source_faces": [
+            "Face7"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      },
+      {
+        "observation_type": "THROUGH_HOLE_GEOMETRIC_OBSERVATION",
+        "parameters": {
+          "radius_mm": 8.0,
+          "source_faces": [
+            "Face8"
+          ]
+        },
+        "evidence": "Passed A2 topological requirements (subtractive, 2 planar bounding faces).",
+        "limitations": "Does not define tolerance, fit, or necessary drilling process."
+      }
+    ],
+    "planar_groups": [
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.8047378541241177,
+          0.5058793634020742,
+          -0.31061721752604554
+        ],
+        "faces": [
+          "Face1",
+          "Face6"
+        ],
+        "positions": [
+          8.881784197001252e-16,
+          99.99999999999817
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          8.881784197001252e-16,
+          99.99999999999817
+        ],
+        "separations": [
+          99.99999999999817
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.3106172175260455,
+          -0.8047378541241177,
+          -0.505879363402074
+        ],
+        "faces": [
+          "Face2",
+          "Face4"
+        ],
+        "positions": [
+          4.440892098500626e-15,
+          -49.99999999999908
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -49.99999999999908,
+          4.440892098500626e-15
+        ],
+        "separations": [
+          49.99999999999909
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.5058793634020741,
+          -0.3106172175260455,
+          0.8047378541241177
+        ],
+        "faces": [
+          "Face3",
+          "Face5"
+        ],
+        "positions": [
+          10.000000000000242,
+          1.7763568394002505e-15
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          1.7763568394002505e-15,
+          10.000000000000242
+        ],
+        "separations": [
+          10.00000000000024
+        ]
+      }
+    ],
+    "a2_candidates_processed": 2
+  },
+  "RetroPad_DPad.step": {
+    "metadata": {
+      "timestamp": "STATIC_FOR_DETERMINISM",
+      "generator": "A3_manufacturing_geometry_observations"
+    },
+    "part_geometry": [
+      {
+        "observation_type": "OVERALL_BOUNDING_DIMENSION",
+        "parameters": {
+          "x_length": 32.058,
+          "y_length": 28.416,
+          "z_length": 14.474000000000002,
+          "volume_mm3": 7515.895648203015
+        },
+        "evidence": "Computed directly from BRep bounding box and volume",
+        "limitations": "Bounding box is dependent on coordinate system alignment, NOT necessarily minimal enclosing stock."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "thicknesses_mm": [
+            8.4895,
+            9.421,
+            8.4895
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face1', 'Face7', 'Face11', 'Face13', 'Face15', 'Face17', 'Face29', 'Face31', 'Face33', 'Face35', 'Face37', 'Face39']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "thicknesses_mm": [
+            9.9895,
+            9.421,
+            9.9895
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face2', 'Face5', 'Face12', 'Face14', 'Face16', 'Face18', 'Face30', 'Face32', 'Face34', 'Face36', 'Face38', 'Face40']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            0.7071067811865476,
+            -0.7071067811865476
+          ],
+          "thicknesses_mm": [
+            6.002983018883192
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face3', 'Face20', 'Face24']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "thicknesses_mm": [
+            2.0,
+            4.474,
+            8.0
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face4', 'Face8', 'Face28', 'Face41']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.7071067811865476,
+            -0.0,
+            -0.7071067811865476
+          ],
+          "thicknesses_mm": [
+            7.063643190663015
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face6', 'Face9', 'Face21']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ],
+          "thicknesses_mm": [
+            6.002983018883194
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face19', 'Face23', 'Face27']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      },
+      {
+        "observation_type": "MAJOR_THICKNESS_OBSERVATION",
+        "parameters": {
+          "normal": [
+            0.7071067811865476,
+            0.0,
+            0.7071067811865476
+          ],
+          "thicknesses_mm": [
+            7.063643190663017
+          ]
+        },
+        "evidence": "Derived from distance between parallel planes: ['Face22', 'Face25', 'Face26']",
+        "limitations": "May be a local feature thickness, not necessarily overall stock thickness."
+      }
+    ],
+    "planar_groups": [
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          -0.0,
+          1.0,
+          0.0
+        ],
+        "faces": [
+          "Face1",
+          "Face7",
+          "Face11",
+          "Face13",
+          "Face15",
+          "Face17",
+          "Face29",
+          "Face31",
+          "Face33",
+          "Face35",
+          "Face37",
+          "Face39"
+        ],
+        "positions": [
+          -4.7105,
+          4.7105,
+          -13.2,
+          -4.7105,
+          4.7105,
+          13.2,
+          -4.7105,
+          -13.2,
+          -4.7105,
+          4.7105,
+          13.2,
+          4.7105
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -13.2,
+          -4.7105,
+          4.7105,
+          13.2
+        ],
+        "separations": [
+          8.4895,
+          9.421,
+          8.4895
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          1.0,
+          -0.0,
+          -0.0
+        ],
+        "faces": [
+          "Face2",
+          "Face5",
+          "Face12",
+          "Face14",
+          "Face16",
+          "Face18",
+          "Face30",
+          "Face32",
+          "Face34",
+          "Face36",
+          "Face38",
+          "Face40"
+        ],
+        "positions": [
+          -14.7,
+          -4.7105,
+          4.7105,
+          14.7,
+          4.7105,
+          -4.7105,
+          -4.7105,
+          4.7105,
+          14.7,
+          4.7105,
+          -4.7105,
+          -14.7
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -14.7,
+          -4.7105,
+          4.7105,
+          14.7
+        ],
+        "separations": [
+          9.9895,
+          9.421,
+          9.9895
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "faces": [
+          "Face3",
+          "Face20",
+          "Face24"
+        ],
+        "positions": [
+          -12.858383262486775,
+          -18.861366281369968,
+          -12.858383262486774
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -18.861366281369968,
+          -12.858383262486775
+        ],
+        "separations": [
+          6.002983018883192
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "faces": [
+          "Face4",
+          "Face8",
+          "Face28",
+          "Face41"
+        ],
+        "positions": [
+          6.474,
+          14.474,
+          2.0,
+          0.0
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          0.0,
+          2.0,
+          6.474,
+          14.474
+        ],
+        "separations": [
+          2.0,
+          4.474,
+          8.0
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.7071067811865476,
+          -0.0,
+          -0.7071067811865476
+        ],
+        "faces": [
+          "Face6",
+          "Face9",
+          "Face21"
+        ],
+        "positions": [
+          -19.92202645314979,
+          -12.858383262486775,
+          -12.858383262486774
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          -19.92202645314979,
+          -12.858383262486775
+        ],
+        "separations": [
+          7.063643190663015
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "faces": [
+          "Face19",
+          "Face23",
+          "Face27"
+        ],
+        "positions": [
+          12.858383262486774,
+          18.861366281369968,
+          12.858383262486774
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          12.858383262486774,
+          18.861366281369968
+        ],
+        "separations": [
+          6.002983018883194
+        ]
+      },
+      {
+        "observation_type": "PARALLEL_PLANE_GROUP",
+        "axis_normal": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476
+        ],
+        "faces": [
+          "Face22",
+          "Face25",
+          "Face26"
+        ],
+        "positions": [
+          12.858383262486774,
+          12.858383262486774,
+          19.92202645314979
+        ],
+        "evidence": "Faces share colinear normal vectors",
+        "limitations": "Does not imply these planes are primary datums.",
+        "unique_positions": [
+          12.858383262486774,
+          19.92202645314979
+        ],
+        "separations": [
+          7.063643190663017
+        ]
+      }
+    ],
+    "a2_candidates_processed": 0
+  }
+}
