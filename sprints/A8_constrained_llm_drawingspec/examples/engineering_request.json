@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-001",
+  "part_name": "A4_Prototype_Reference_Plate",
+  "intent": "Create a manufacturing drawing for the controlled machined plate. Include the primary orthographic views, overall bounding dimensions, mounting-hole information (all 4 holes), pocket information where supported, and the existing prototype title-block information. Use standard metric dimensions.",
+  "drawing_number": "DWG-A8-001",
+  "revision": "B"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "field": "dimensions.DIM-001",
+    "AI_value": 120.0,
+    "trusted_evidence": 120.0,
+    "consistency_status": "MATCH",
+    "automation_status": "PROVEN",
+    "review_required": false
+  },
+  {
+    "field": "callouts.CALL-001",
+    "AI_value": "HOLE-H1",
+    "trusted_evidence": ["HOLE-H1", "HOLE-H2", "HOLE-H3", "HOLE-H4"],
+    "consistency_status": "MATCH_FEATURE_EXISTS",
+    "automation_status": "PROVEN",
+    "review_required": false
+  },
+  {
+    "field": "views.FRONT",
+    "AI_value": [0.0, 0.0, 1.0],
+    "trusted_evidence": "Looking down -Z axis",
+    "consistency_status": "MATCH_LOGICAL",
+    "automation_status": "PROVEN",
+    "review_required": false
+  },
+  {
+    "field": "title_block.revision",
+    "AI_value": "B",
+    "trusted_evidence": "B",
+    "consistency_status": "MATCH_REQUEST",
+    "automation_status": "PROVEN",
+    "review_required": false
+  }
+]

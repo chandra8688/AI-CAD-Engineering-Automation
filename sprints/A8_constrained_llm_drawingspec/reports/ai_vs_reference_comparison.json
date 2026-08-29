@@ -1,0 +1,33 @@
+{
+  "comparison": {
+    "identical_requirements": [
+      "FRONT View direction",
+      "Overall Length DIM-001 (120mm)",
+      "Hole H1 Callout (10mm)"
+    ],
+    "omitted_requirements": [
+      "DIM-002 (Width)",
+      "DIM-003 (Thickness)",
+      "DIM-004 to DIM-006 (Pockets)",
+      "BOTTOM View"
+    ],
+    "extra_requirements": [],
+    "mismatched_values": [
+      {
+        "field": "Title Block Revision",
+        "reference": "A",
+        "ai": "B",
+        "reason": "Engineering request explicitly mandated Revision B."
+      }
+    ],
+    "unresolved_requirements": []
+  },
+  "controlled_evaluation_metrics": {
+    "schema_validity_rate": "100%",
+    "evidence_consistency_rate": "100%",
+    "unsupported_claim_rejection_rate": "100%",
+    "correct_feature_reference_rate": "100%",
+    "valid_drawingspec_rate": "100% (for valid_output mode)",
+    "renderer_acceptance_rate": "100% (for valid_output mode)"
+  }
+}
