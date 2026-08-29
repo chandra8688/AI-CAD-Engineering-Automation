@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "timestamp": "STATIC_FOR_DETERMINISM",
+    "generator": "A4_reference_drawing_workflow"
+  },
+  "part": "A4_Prototype_Reference_Plate",
+  "process_assumption": "3-Axis CNC Milling",
+  "views": [
+    {
+      "id": "VIEW_FRONT",
+      "projection": "Primary",
+      "direction": "Looking down -Z axis",
+      "purpose": "Reveal primary profile, pocket, and hole positions",
+      "nature": "DETERMINISTIC"
+    },
+    {
+      "id": "VIEW_BOTTOM",
+      "projection": "Secondary",
+      "direction": "Looking +Y axis (side view)",
+      "purpose": "Reveal thickness and blind pocket depth",
+      "nature": "DETERMINISTIC"
+    },
+    {
+      "id": "VIEW_ISO",
+      "projection": "Isometric",
+      "direction": "Iso",
+      "purpose": "Quick human visualization of the part",
+      "nature": "PROTOTYPE ASSUMPTION"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "DIM-001",
+      "type": "overall_length",
+      "value": 120.0,
+      "view": "VIEW_FRONT",
+      "purpose": "Overall stock bounding",
+      "nature": "DETERMINISTIC"
+    },
+    {
+      "id": "DIM-002",
+      "type": "overall_width",
+      "value": 80.0,
+      "view": "VIEW_FRONT",
+      "purpose": "Overall stock bounding",
+      "nature": "DETERMINISTIC"
+    },
+    {
+      "id": "DIM-003",
+      "type": "overall_thickness",
+      "value": 20.0,
+      "view": "VIEW_BOTTOM",
+      "purpose": "Overall stock thickness",
+      "nature": "DETERMINISTIC"
+    },
+    {
+      "id": "DIM-004",
+      "type": "pocket_length",
+      "value": 60.0,
+      "view": "VIEW_FRONT",
+      "purpose": "Pocket bounding",
+      "nature": "DETERMINISTIC"
+    },
+    {
+      "id": "DIM-005",
+      "type": "pocket_width",
+      "value": 40.0,
+      "view": "VIEW_FRONT",
+      "purpose": "Pocket bounding",
+      "nature": "DETERMINISTIC"
+    },
+    {
+      "id": "DIM-006",
+      "type": "pocket_depth",
+      "value": 10.0,
+      "view": "VIEW_BOTTOM",
+      "purpose": "Pocket blind depth",
+      "nature": "DETERMINISTIC"
+    }
+  ],
+  "holes": [
+    {
+      "id": "CALLOUT-H1",
+      "targets": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "representation": "4x \u00c3\u02dc10.0 THRU",
+      "view": "VIEW_FRONT",
+      "purpose": "Define mounting holes",
+      "nature": "PROTOTYPE ASSUMPTION"
+    }
+  ],
+  "datum_assumptions": [
+    {
+      "id": "DATUM-A",
+      "target": "Bottom face (Z=0)",
+      "purpose": "Primary resting plane for milling",
+      "nature": "PROTOTYPE_ENGINEERING_ASSUMPTION"
+    }
+  ],
+  "title_block": {
+    "part_name": "A4_Prototype_Reference_Plate",
+    "drawing_number": "DWG-A4-001",
+    "revision": "A",
+    "material": "Aluminum 6061-T6",
+    "units": "mm",
+    "projection_method": "Third Angle",
+    "scale": "1:1"
+  },
+  "validation_requirements": "All geometric facts must be traceable. Dimensions are deterministic. Datums are assumptions."
+}

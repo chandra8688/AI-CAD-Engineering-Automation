@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "requirement": "FCStd exists",
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "requirement": "TechDraw page exists",
+      "expected": 1,
+      "observed": 1,
+      "status": "PASS"
+    },
+    {
+      "requirement": "View VIEW_FRONT exists",
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "requirement": "View VIEW_BOTTOM exists",
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "requirement": "View VIEW_ISO exists",
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "requirement": "Dimensions automated in TechDraw",
+      "expected": "Implemented",
+      "observed": "NOT_AUTOMATED",
+      "status": "NOT_AUTOMATED"
+    }
+  ]
+}
