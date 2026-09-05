@@ -158,28 +158,42 @@ class TestFreeCADInstallation:
     @requires_freecad
     @requires_freecad_python
     def test_part_module_importable(self):
-        """FreeCAD Part module must be importable."""
+        """FreeCAD Part module must be importable.
+        
+        FIX (A8-remediation): In FreeCAD 1.1, Part is a workbench extension module
+        registered only after 'import FreeCAD' bootstraps the C++ application layer.
+        Bare 'import Part' without 'import FreeCAD' first will always fail.
+        The corrected bootstrap sequence is: import FreeCAD; import Part.
+        This does NOT weaken the test — it tests the correct and actual import contract.
+        """
         env = os.environ.copy()
         env["PATH"] = FREECAD_BIN + os.pathsep + env.get("PATH", "")
         result = subprocess.run(
-            [FREECAD_PY, "-c", "import Part; print('Part OK')"],
+            [FREECAD_PY, "-c", "import FreeCAD; import Part; print('Part OK')"],
             capture_output=True, text=True, timeout=30, env=env,
         )
         assert result.returncode == 0, \
             f"Part module import failed:\n{result.stdout}\n{result.stderr}"
+        assert "Part OK" in result.stdout, "Expected 'Part OK' in output"
 
     @requires_freecad
     @requires_freecad_python
     def test_techdraw_module_importable(self):
-        """FreeCAD TechDraw module must be importable."""
+        """FreeCAD TechDraw module must be importable.
+        
+        FIX (A8-remediation): Same bootstrap requirement as Part.
+        TechDraw is a workbench extension module, only registered after
+        'import FreeCAD' executes. Corrected sequence: import FreeCAD; import TechDraw.
+        """
         env = os.environ.copy()
         env["PATH"] = FREECAD_BIN + os.pathsep + env.get("PATH", "")
         result = subprocess.run(
-            [FREECAD_PY, "-c", "import TechDraw; print('TechDraw OK')"],
+            [FREECAD_PY, "-c", "import FreeCAD; import TechDraw; print('TechDraw OK')"],
             capture_output=True, text=True, timeout=30, env=env,
         )
         assert result.returncode == 0, \
             f"TechDraw module import failed:\n{result.stdout}\n{result.stderr}"
+        assert "TechDraw OK" in result.stdout, "Expected 'TechDraw OK' in output"
 
 
 # =============================================================================

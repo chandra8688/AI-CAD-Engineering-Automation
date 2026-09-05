@@ -3,6 +3,29 @@ import sys
 import json
 import unittest
 
+# pytest is only required when running under system Python (for marker support).
+# Under FreeCAD's bundled Python 3.11, pytest may not be installed.
+# We guard the import and provide a no-op fallback for the @pytest.mark.freecad
+# decorator so unittest can still discover and run these tests directly.
+try:
+    import pytest
+    _freecad_mark = pytest.mark.freecad
+except ImportError:
+    # Running under FreeCAD Python 3.11 — no pytest available.
+    # Provide a no-op class decorator.
+    class _NoopMark:
+        def __call__(self, cls):
+            return cls
+        def __getattr__(self, name):
+            return _NoopMark()
+    class _MarkNamespace:
+        def __getattr__(self, name):
+            return _NoopMark()
+    class _pytest_stub:
+        mark = _MarkNamespace()
+    pytest = _pytest_stub()
+    _freecad_mark = pytest.mark.freecad
+
 # Try to import FreeCAD, if it fails, try to set up the path
 try:
     import FreeCAD
@@ -31,6 +54,7 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(current_dir, "..", "scripts"))
 from renderer import DeterministicRenderer
 
+@_freecad_mark
 class TestResolverRobustness(unittest.TestCase):
     
     def setUp(self):

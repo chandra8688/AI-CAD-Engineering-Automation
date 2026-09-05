@@ -1,6 +1,24 @@
 import os
 import sys
 
+# Guard pytest import: not available under FreeCAD bundled Python 3.11
+try:
+    import pytest
+    _freecad_mark = pytest.mark.freecad
+except ImportError:
+    class _NoopDecorator:
+        def __call__(self, fn):
+            return fn
+        def __getattr__(self, name):
+            return _NoopDecorator()
+    class _NoopMark:
+        def __getattr__(self, name):
+            return _NoopDecorator()
+    class _pytest_stub:
+        mark = _NoopMark()
+    pytest = _pytest_stub()
+    _freecad_mark = lambda fn: fn
+
 FREECAD_BIN_CANDIDATES = [
     r"C:\Program Files\FreeCAD 1.1\bin",
     r"C:\Program Files\FreeCAD 1.0\bin",
@@ -26,7 +44,9 @@ def setup_freecad_path():
                 pass
     return False
 
+@_freecad_mark
 def test_dimensions():
+    """Requires FreeCAD Python 3.11 — run via FreeCAD bundled interpreter."""
     if not setup_freecad_path():
         print("FAIL: FreeCAD path not found")
         sys.exit(1)
