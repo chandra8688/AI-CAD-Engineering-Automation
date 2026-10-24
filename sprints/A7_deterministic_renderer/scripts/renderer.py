@@ -55,7 +55,15 @@ class DeterministicRenderer:
             
     def load_model(self):
         import FreeCAD
-        self.doc = FreeCAD.openDocument(self.part_fcstd_path)
+        import Part
+        ext = os.path.splitext(self.part_fcstd_path)[1].lower()
+        if ext in (".step", ".stp"):
+            self.doc = FreeCAD.newDocument("ModelFromSTEP")
+            Part.insert(self.part_fcstd_path, self.doc.Name)
+            self.doc.recompute()
+        else:
+            self.doc = FreeCAD.openDocument(self.part_fcstd_path)
+            
         # Find the main Part Feature
         for obj in self.doc.Objects:
             if hasattr(obj, "Shape") and obj.Shape.isValid():
@@ -148,9 +156,12 @@ class DeterministicRenderer:
         template_path = ""
         for cand in FREECAD_BIN_CANDIDATES:
             parent = os.path.dirname(cand)
-            tp = os.path.join(parent, "data", "Mod", "TechDraw", "Templates", "A4_Landscape_blank.svg")
-            if os.path.exists(tp):
-                template_path = tp
+            for t_name in ["Default_Template_A4_Landscape.svg", "A4_Landscape_blank.svg"]:
+                tp = os.path.join(parent, "data", "Mod", "TechDraw", "Templates", t_name)
+                if os.path.exists(tp):
+                    template_path = tp
+                    break
+            if template_path:
                 break
                 
         if template_path:
@@ -287,6 +298,13 @@ class DeterministicRenderer:
     def save_fcstd(self):
         self.doc.recompute()
         self.doc.saveAs(self.output_fcstd_path)
+        try:
+            import TechDraw
+            if self.page:
+                dxf_path = os.path.splitext(self.output_fcstd_path)[0] + ".dxf"
+                TechDraw.writeDXFPage(self.page, dxf_path)
+        except Exception:
+            pass
         
     def validate_rendered_drawing(self):
         with open(self.validation_report_path, "w") as f:

@@ -127,29 +127,51 @@ Covered by `test_a0_freecad.py` under system Python; tests invoke FreeCAD via su
 
 ## What Is NOT Implemented
 
-- **No real LLM integration.** The pipeline uses `MockLLMProvider` only.
-- **No Gemini / OpenAI / Anthropic API calls.** No API keys. No fine-tuning.
-- **No general CAD understanding.** The validator checks only against the
+- **No active real LLM credentials configured.** The pipeline uses `MockLLMProvider` by default. `RealLLMProvider` is implemented as an extensible plug-in waiting for `GEMINI_API_KEY`.
+- **No general arbitrary CAD understanding.** The validator checks against the
   A4 reference part spec (`reference_part_spec.json`).
 - **No production-ready deployment.** This is a controlled research prototype.
 
 ---
 
+## MVP Demonstration Entry Point
+
+Run the end-to-end prototype pipeline with a single command:
+
+```bash
+# Run complete end-to-end MVP demonstration
+python run_mvp_demo.py
+
+# Demonstrate fail-closed rejection of invalid dimensions
+python run_mvp_demo.py --mode wrong_dimension
+
+# Demonstrate spatial-uniqueness rejection of ambiguous features
+python run_mvp_demo.py --mode ambiguous_hole
+```
+
+Outputs are automatically saved to `demo_outputs/`:
+- `mechanical_drawing.FCStd`: Native FreeCAD TechDraw document
+- `mechanical_drawing.dxf`: Vector 2D drawing export
+- `geometry_observations.json`: Direct OpenCASCADE BRep inspection facts
+- `mvp_demo_report.json` / `.md`: Detailed execution, validation, and resolution report
+
+---
+
 ## Next Planned Milestone: A8.1
 
-Integrate a real LLM provider (e.g., Gemini) into the existing constrained pipeline.
-The EvidenceValidator, DrawingSpec schema, and DeterministicRenderer are unchanged.
-The LLM replaces only the MockLLMProvider.
+Real LLM evaluation with live API credentials. `RealLLMProvider` is already implemented in `llm_provider.py`; exporting `GEMINI_API_KEY` enables live inference without architectural changes.
 
 ---
 
 ## Project Structure
 
 ```
+run_mvp_demo.py         — Unified End-to-End MVP Demonstration Entry Point
+demo_outputs/           — Generated drawing documents (.FCStd, .dxf) and reports
 sprints/
   A0_toolchain/          — FreeCAD + OCP toolchain setup and validation
-  A1_manufacturing_geometry/  — geometry inspection primitives
-  A2_process_classification/  — feature taxonomy
+  A1_step_geometry_inspection/ — geometry inspection primitives
+  A2_controlled_feature_recognition/ — feature taxonomy
   A3_manufacturing_geometry_observations/ — structured JSON evidence
   A4_reference_drawing_workflow/          — reference part spec (ground truth)
   A5_techdraw_dimensioning_spike/         — deterministic TechDraw automation
@@ -160,3 +182,4 @@ conftest.py             — pytest marker registration (freecad marker)
 mentor_meeting_project_overview.md  — mentor-facing project summary
 mentor_meeting_project_overview.pdf — PDF export of above
 ```
+

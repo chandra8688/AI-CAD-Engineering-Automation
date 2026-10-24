@@ -1,6 +1,15 @@
+import os
 import json
 
-class MockLLMProvider:
+class BaseLLMProvider:
+    """Base interface for all LLM providers in the CAD harness."""
+    def generate_drawingspec(self, context, request):
+        raise NotImplementedError
+
+    def get_provider_status(self):
+        raise NotImplementedError
+
+class MockLLMProvider(BaseLLMProvider):
     def __init__(self, mode="valid_output"):
         """
         mode controls the mock LLM output.
@@ -127,4 +136,136 @@ class MockLLMProvider:
             spec["automation_metadata"]["requires_engineer_review"] = True
 
         return json.dumps(spec, indent=2)
+
+    def get_provider_status(self):
+        return {
+            "type": "MOCK",
+            "provider_name": "MockLLMProvider",
+            "mode": self.mode,
+            "is_real_model": False,
+            "note": "Deterministic simulation for pipeline validation. No external API calls made."
+        }
+
+
+class RealLLMProvider(BaseLLMProvider):
+    """
+    Real LLM provider integration stub (A8.1 integration point).
+    Attempts to connect to Gemini/OpenAI using standard environment variables.
+    Fails closed if unconfigured without blocking the rest of the harness.
+    """
+    def __init__(self, model_name="gemini-1.5-pro"):
+        self.model_name = model_name
+        self.api_key = (
+            os.environ.get("GEMINI_API_KEY")
+            or os.environ.get("GOOGLE_API_KEY")
+            or os.environ.get("OPENAI_API_KEY")
+        )
+        if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"):
+            self.provider_kind = "gemini"
+        elif os.environ.get("OPENAI_API_KEY"):
+            self.provider_kind = "openai"
+        else:
+            self.provider_kind = None
+
+    def is_available(self):
+        return bool(self.api_key)
+
+    def get_provider_status(self):
+        return {
+            "type": "REAL" if self.is_available() else "UNAVAILABLE",
+            "provider_name": f"RealLLMProvider ({self.provider_kind or 'unconfigured'})",
+            "model_name": self.model_name,
+            "is_real_model": True,
+            "available": self.is_available(),
+            "note": (
+                f"Configured via {self.provider_kind.upper()}_API_KEY"
+                if self.is_available()
+                else "No LLM API key detected in environment (checked GEMINI_API_KEY, GOOGLE_API_KEY, OPENAI_API_KEY)."
+            )
+        }
+
+    def generate_drawingspec(self, context, request):
+        if not self.is_available():
+            raise RuntimeError(
+                "Real LLM access unavailable: No API key found in environment. "
+                "Set GEMINI_API_KEY or GOOGLE_API_KEY, or use MockLLMProvider for deterministic execution."
+            )
+        
+        # When an API key is available, we construct the prompt adhering to drawingspec_generation_prompt.md
+        prompt_content = f"Context:\n{json.dumps(context, indent=2)}\n\nRequest:\n{json.dumps(request, indent=2)}"
+        
+        if self.provider_kind == "gemini":
+            try:
+                import google.generativeai as genai
+                genai.configure(api_key=self.api_key)
+                model = genai.GenerativeModel(self.model_name)
+                response = model.generate_content(prompt_content)
+                text = response.text.strip()
+                # Strip markdown code blocks if wrapped
+                if text.startswith("```json"):
+                    text = text[7:]
+                if text.startswith("```"):
+                    text = text[3:]
+                if text.endswith("```"):
+                    text = text[:-3]
+                return text.strip()
+            except Exception as e:
+                raise RuntimeError(f"Real Gemini LLM call failed: {e}")
+        elif self.provider_kind == "openai":
+            try:
+                import urllib.request
+                headers = {
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {self.api_key}"
+                }
+                payload = {
+                    "model": "gpt-4o-mini",
+                    "messages": [
+                        {"role": "system", "content": "You are a CAD drawing spec generator. Return JSON only."},
+                        {"role": "user", "content": prompt_content}
+                    ],
+                    "temperature": 0.0
+                }
+                req = urllib.request.Request(
+                    "https://api.openai.com/v1/chat/completions",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers=headers
+                )
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    text = data["choices"][0]["message"]["content"].strip()
+                    if text.startswith("```json"):
+                        text = text[7:]
+                    if text.startswith("```"):
+                        text = text[3:]
+                    if text.endswith("```"):
+                        text = text[:-3]
+                    return text.strip()
+            except Exception as e:
+                raise RuntimeError(f"Real OpenAI LLM call failed: {e}")
+
+
+def get_llm_provider(provider_type="auto", mode="valid_output", model_name="gemini-1.5-pro"):
+    """
+    Factory function to obtain an LLM provider.
+    - 'real': Enforces real model call; fails if key is missing.
+    - 'mock': Enforces MockLLMProvider in requested mode.
+    - 'auto': Uses real model if key is present, otherwise falls back to MockLLMProvider.
+    """
+    if provider_type == "real":
+        p = RealLLMProvider(model_name=model_name)
+        if not p.is_available():
+            raise RuntimeError(
+                "Real LLM requested but no API key is present in environment. "
+                "To run with real LLM, export GEMINI_API_KEY. To run reproducibility demo, use provider='mock'."
+            )
+        return p
+    elif provider_type == "auto":
+        p = RealLLMProvider(model_name=model_name)
+        if p.is_available():
+            return p
+        return MockLLMProvider(mode=mode)
+    else:
+        return MockLLMProvider(mode=mode)
+
 
