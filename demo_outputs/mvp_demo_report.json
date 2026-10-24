@@ -1,6 +1,6 @@
 {
   "execution_status": "SUCCESS",
-  "timestamp": "2026-10-25T03:37:07.338905",
+  "timestamp": "2026-10-25T04:01:55.254968",
   "step_input": {
     "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A4_reference_drawing_workflow\\outputs\\reference_part.step",
     "filename": "reference_part.step",
@@ -58,14 +58,14 @@
   },
   "rendered_artifacts": {
     "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs\\mechanical_drawing.FCStd",
-    "fcstd_size_bytes": 6015,
+    "fcstd_size_bytes": 6740,
     "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs\\mechanical_drawing.dxf",
-    "dxf_size_bytes": 9970,
+    "dxf_size_bytes": 9859,
     "pdf_status": "NOT SUPPORTED HEADLESS \u2014 FreeCAD TechDraw PDF requires Qt display (GUI context)"
   },
   "render_validation": [
     {
-      "requirement_id": "VIEW_FRONT",
+      "requirement_id": "VIEW_TOP",
       "expected": "Direction (0.0, 0.0, 1.0)",
       "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
       "status": "PASS",
@@ -78,7 +78,7 @@
       "status": "NOT_VERIFIED",
       "source": "OVERALL_BOUNDING_DIMENSION_X",
       "implementation_reference": [
-        "Vertex1",
+        "Vertex2",
         "Vertex8"
       ]
     },

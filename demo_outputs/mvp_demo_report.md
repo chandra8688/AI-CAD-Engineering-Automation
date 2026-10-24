@@ -1,7 +1,7 @@
 # AI-CAD Engineering Automation — MVP Demonstration Report
 
 **Execution Status:** `SUCCESS`  
-**Timestamp:** `2026-10-25T03:37:07.338905`  
+**Timestamp:** `2026-10-25T04:01:55.254968`  
 **LLM Provider Status:** `MOCK` (MockLLMProvider)
 
 ---
@@ -48,14 +48,14 @@ All LLM proposals are verified against CAD ground truth before rendering:
 ---
 
 ## 5. Rendered Drawing Artifacts
-- **Native FreeCAD Drawing:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.FCStd`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.FCStd) (`6,015 bytes`)
-- **DXF Vector Export:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.dxf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.dxf) (`9,970 bytes`)
+- **Native FreeCAD Drawing:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.FCStd`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.FCStd) (`6,740 bytes`)
+- **DXF Vector Export:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.dxf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.dxf) (`9,859 bytes`)
 - **PDF Export Status:** `NOT SUPPORTED HEADLESS — FreeCAD TechDraw PDF requires Qt display (GUI context)`
 
 ### TechDraw Semantic Resolution & Attachment:
 | Requirement / Item | Target Source | Expected | Observed | Status |
 |---|---|---|---|---|
-| `VIEW_FRONT` | `A6 DrawingSpec` | Direction (0.0, 0.0, 1.0) | View created with direction Vector (0.0, 0.0, 1.0) | `PASS` |
+| `VIEW_TOP` | `A6 DrawingSpec` | Direction (0.0, 0.0, 1.0) | View created with direction Vector (0.0, 0.0, 1.0) | `PASS` |
 | `DIM-001` | `OVERALL_BOUNDING_DIMENSION_X` | 120.0 | Attached successfully | `NOT_VERIFIED` |
 | `CALL-001` | `HOLE-H1` | 4x Ø10.0 THRU | Feature ref 'HOLE-H1' unresolved | `UNRESOLVED` |
 | `TB_revision` | `DrawingSpec` | Present | B | `PASS` |

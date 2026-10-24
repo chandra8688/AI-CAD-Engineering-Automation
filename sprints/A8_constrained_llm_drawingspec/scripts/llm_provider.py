@@ -46,7 +46,7 @@ class MockLLMProvider(BaseLLMProvider):
             },
             "views": [
                 {
-                    "view_id": "FRONT",
+                    "view_id": "TOP",
                     "view_type": "orthographic",
                     "direction": [0.0, 0.0, 1.0],
                     "required": True
@@ -56,7 +56,7 @@ class MockLLMProvider(BaseLLMProvider):
                 {
                     "dimension_id": "DIM-001",
                     "dimension_type": "linear",
-                    "target_view": "FRONT",
+                    "target_view": "TOP",
                     "source_reference": {
                         "type": "semantic",
                         "semantic": "OVERALL_BOUNDING_DIMENSION_X"
@@ -69,14 +69,14 @@ class MockLLMProvider(BaseLLMProvider):
                     "callout_id": "CALL-001",
                     "feature_id": "HOLE-H1",
                     "callout_type": "hole_diameter",
-                    "target_view": "FRONT",
+                    "target_view": "TOP",
                     "nominal_size": 10.0,
                     "displayed_text": "4x \u00d810.0 THRU",
                     "automation_status": "PROVEN_IN_A5"
                 }
             ],
             "validation_requirements": {
-                "required_views": ["FRONT"],
+                "required_views": ["TOP"],
                 "required_title_block_fields": ["revision", "drawing_number", "part_name"]
             },
             "automation_metadata": {

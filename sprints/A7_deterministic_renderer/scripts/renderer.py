@@ -88,30 +88,40 @@ class DeterministicRenderer:
         v_zmax = [v for v in vertices if abs(v[3] - bb.ZMax) < 1e-4]
         v_zmin = [v for v in vertices if abs(v[3] - bb.ZMin) < 1e-4]
 
-        # Helper to safely select an extrema pair
-        def safe_extrema_resolve(vmin_list, vmax_list, sort_index):
+        # Helper to safely select an extrema pair sharing orthogonal coordinates
+        def safe_orthogonal_extrema_resolve(vmin_list, vmax_list, axis1_idx, axis2_idx):
             if not vmin_list or not vmax_list:
                 return {"status": "UNRESOLVED"}
             
-            # To avoid arbitrary first-match, we try to pair vertices that share a common coordinate
-            # on the secondary sorting axis to form a clean orthogonal dimension.
-            # We sort them by the secondary index.
-            vmin_sorted = sorted(vmin_list, key=lambda v: v[sort_index])
-            vmax_sorted = sorted(vmax_list, key=lambda v: v[sort_index])
+            # Find candidate pairs that share both orthogonal coordinates
+            matched_pairs = []
+            for v1 in vmin_list:
+                for v2 in vmax_list:
+                    if abs(v1[axis1_idx] - v2[axis1_idx]) < 1e-4 and abs(v1[axis2_idx] - v2[axis2_idx]) < 1e-4:
+                        matched_pairs.append((v1, v2))
+                        
+            if matched_pairs:
+                # Deterministic selection: prefer the top-most visible face (max Z) then min secondary axis
+                matched_pairs.sort(key=lambda p: (-p[0][axis2_idx], p[0][axis1_idx]))
+                best_pair = matched_pairs[0]
+                return {
+                    "status": "RESOLVED",
+                    "method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+                    "implementation_reference": (best_pair[0][0], best_pair[1][0])
+                }
             
-            # Tie breaking deterministic rule: take the minimum coordinate along the secondary axis
-            # This is a deterministic selection rather than an arbitrary index.
-            # Still, if we wanted to be perfectly safe, we might say AMBIGUOUS if there are multiple.
-            # We will use the deterministic minimum pair as a legitimate rule-based strategy.
+            # Fallback to single secondary-axis sort if no exact collinear pair exists
+            vmin_sorted = sorted(vmin_list, key=lambda v: v[axis1_idx])
+            vmax_sorted = sorted(vmax_list, key=lambda v: v[axis1_idx])
             return {
                 "status": "RESOLVED",
-                "method": f"BoundingBox extrema search (deterministic min-sort on axis {sort_index})",
+                "method": f"BoundingBox extrema search (deterministic min-sort on axis {axis1_idx})",
                 "implementation_reference": (vmin_sorted[0][0], vmax_sorted[0][0])
             }
 
-        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_X"] = safe_extrema_resolve(v_xmin, v_xmax, 2) # sort by Y
-        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Y"] = safe_extrema_resolve(v_ymin, v_ymax, 1) # sort by X
-        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Z"] = safe_extrema_resolve(v_zmin, v_zmax, 1) # sort by X
+        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_X"] = safe_orthogonal_extrema_resolve(v_xmin, v_xmax, 2, 3) # match Y and Z
+        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Y"] = safe_orthogonal_extrema_resolve(v_ymin, v_ymax, 1, 3) # match X and Z
+        self.semantic_resolution_cache["OVERALL_BOUNDING_DIMENSION_Z"] = safe_orthogonal_extrema_resolve(v_zmin, v_zmax, 1, 2) # match X and Y
             
         # POCKET bounding is not automated in our simplified A7 resolver
         self.semantic_resolution_cache["POCKET_BOUNDING_X"] = {"status": "UNRESOLVED"}
@@ -151,18 +161,24 @@ class DeterministicRenderer:
         import TechDraw
         self.page = self.doc.addObject('TechDraw::DrawPage', 'Page')
         
-        # Setup template
+        # Setup template — check repository A4 template first
         template = self.doc.addObject('TechDraw::DrawSVGTemplate', 'Template')
         template_path = ""
-        for cand in FREECAD_BIN_CANDIDATES:
-            parent = os.path.dirname(cand)
-            for t_name in ["Default_Template_A4_Landscape.svg", "A4_Landscape_blank.svg"]:
-                tp = os.path.join(parent, "data", "Mod", "TechDraw", "Templates", t_name)
-                if os.path.exists(tp):
-                    template_path = tp
+        
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        repo_template = os.path.abspath(os.path.join(script_dir, "..", "templates", "A4_Landscape_MVP.svg"))
+        if os.path.exists(repo_template):
+            template_path = repo_template
+        else:
+            for cand in FREECAD_BIN_CANDIDATES:
+                parent = os.path.dirname(cand)
+                for t_name in ["Default_Template_A4_Landscape.svg", "A4_Landscape_blank.svg"]:
+                    tp = os.path.join(parent, "data", "Mod", "TechDraw", "Templates", t_name)
+                    if os.path.exists(tp):
+                        template_path = tp
+                        break
+                if template_path:
                     break
-            if template_path:
-                break
                 
         if template_path:
             template.Template = template_path
@@ -177,8 +193,17 @@ class DeterministicRenderer:
             view_obj = self.doc.addObject('TechDraw::DrawViewPart', f'View_{vid}')
             view_obj.Source = [self.part_feat]
             view_obj.Direction = direction
-            self.page.addView(view_obj)
+            view_obj.Label = f"View_{vid}"
+            view_obj.Caption = f"{vid} VIEW"
             
+            # Position view cleanly in the drawing area (A4 is 297 x 210 mm)
+            # Center of page is X=148.5, Y=105. Place view at X=120, Y=115 to
+            # leave comfortable margins for dimensions below and title block at bottom-right (X>=157, Y>=160).
+            view_obj.X = 120.0
+            view_obj.Y = 115.0
+            view_obj.Scale = 1.0
+            
+            self.page.addView(view_obj)
             self.views[vid] = view_obj
             
             self.validation_results.append({
@@ -217,7 +242,15 @@ class DeterministicRenderer:
             
             impl_refs = resolution["implementation_reference"]
             if len(impl_refs) == 2:
+                # Bind both 3D BRep features and 2D view references
+                dim_obj.References3D = [(self.part_feat, impl_refs[0]), (self.part_feat, impl_refs[1])]
                 dim_obj.References2D = [(view_obj, impl_refs[0]), (view_obj, impl_refs[1])]
+                
+                # Offset dimension placement outside part geometry and clear of title block
+                if semantic == "OVERALL_BOUNDING_DIMENSION_X":
+                    # Place below the part (view_obj.Y is 115, part bottom is 75; place at 60)
+                    dim_obj.X = float(view_obj.X)
+                    dim_obj.Y = float(view_obj.Y) - 55.0
             elif len(impl_refs) == 1:
                 dim_obj.References2D = [(view_obj, impl_refs[0])]
                 
@@ -274,9 +307,28 @@ class DeterministicRenderer:
             })
 
     def populate_title_block(self):
-        # We don't have a dynamic SVG editor for the template text fields right now,
-        # but we validate that the data exists and we log it.
         tb = self.spec.get("title_block", {})
+        meta = self.spec.get("metadata", {})
+        
+        # Populate editable SVG template fields if supported
+        if hasattr(self, "page") and self.page and hasattr(self.page, "Template") and self.page.Template:
+            tmpl = self.page.Template
+            if hasattr(tmpl, "setEditFieldContent"):
+                field_mappings = {
+                    "part_name": str(tb.get("part_name", meta.get("part_name", "A4_Prototype_Reference_Plate"))),
+                    "drawing_number": str(tb.get("drawing_number", "DWG-A8-001")),
+                    "revision": str(tb.get("revision", "B")),
+                    "units": str(meta.get("units", "mm")),
+                    "scale": str(meta.get("scale", "1:1")),
+                    "status": "PROTOTYPE"
+                }
+                for k, v in field_mappings.items():
+                    if v:
+                        try:
+                            tmpl.setEditFieldContent(k, v)
+                        except Exception:
+                            pass
+
         for req in self.spec.get("validation_requirements", {}).get("required_title_block_fields", []):
             if req in tb:
                 self.validation_results.append({

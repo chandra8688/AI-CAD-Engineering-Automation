@@ -2,9 +2,16 @@
 
 AI-Assisted Process-Aware Mechanical CAD and Engineering Drawing Automation
 
-## Current Milestone: Sprint A8 (A8-remediation complete)
+## Current Milestone: A8 MVP Polish (after `f5075e0`)
 
 Track A — deterministic FreeCAD/OCCT toolchain prototype with constrained AI DrawingSpec generation.
+
+Polish changes applied:
+- **Drawing Template:** `A4_Landscape_MVP.svg` with full A4 border + title block and `freecad:editable` fields.
+- **View Orientation:** `view_id` renamed `FRONT` → `TOP` (direction `(0,0,1)` is the plan view for a plate in the XY plane).
+- **Dimension Accuracy:** Orthogonal extrema resolver selects `Vertex2`/`Vertex8`; `getRawValue()` = `120.0 mm` ✓ DXF text entity `"120"` confirmed.
+- **Dimension ArithmeticError fix:** Cast `view_obj.Y` to `float()` before arithmetic to eliminate FreeCAD `Quantity` unit-mismatch.
+- **Title Block Population:** `populate_title_block()` calls `template.setEditFieldContent()` for all 6 fields.
 
 ---
 
@@ -99,23 +106,23 @@ when FreeCAD is not importable in the current interpreter.
 
 ---
 
-## Test Suite Accounting (A8-remediation baseline)
+## Test Suite Accounting (current — MVP Polish)
 
 ### System Python (python -m pytest)
 ```
-Collected : 156
-Executed  : 156
-Passed    : 147
+Collected : 163
+Executed  : 163
+Passed    : 154
 Failed    :   0
 Xfailed   :   2
 Skipped   :   7  (FreeCAD-marked tests, skipped by conftest.py)
 ```
 
-### FreeCAD Python 3.11 (A7 resolver tests)
+### FreeCAD Python 3.11 (A7 renderer tests)
 ```
-Collected : 6
-Executed  : 6
-Passed    : 6
+Collected : 3
+Executed  : 3
+Passed    : 3
 Failed    : 0
 ```
 

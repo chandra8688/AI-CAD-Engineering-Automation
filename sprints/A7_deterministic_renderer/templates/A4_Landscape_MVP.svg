@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="https://www.freecad.org/wiki/index.php?title=Svg_Namespace" width="297mm" height="210mm" viewBox="0 0 297 210" version="1.1">
+  <!-- Outer Drawing Border (A4 Landscape 297 x 210 mm) -->
+  <rect x="10" y="10" width="277" height="190" fill="none" stroke="#000000" stroke-width="0.7"/>
+  <rect x="15" y="15" width="267" height="180" fill="none" stroke="#000000" stroke-width="0.35"/>
+
+  <!-- Title Block Frame (Bottom-Right: 125mm wide x 35mm high) -->
+  <rect x="157" y="160" width="125" height="35" fill="none" stroke="#000000" stroke-width="0.5"/>
+  <line x1="157" y1="172" x2="282" y2="172" stroke="#000000" stroke-width="0.35"/>
+  <line x1="157" y1="184" x2="282" y2="184" stroke="#000000" stroke-width="0.35"/>
+  <line x1="235" y1="172" x2="235" y2="184" stroke="#000000" stroke-width="0.35"/>
+  <line x1="205" y1="184" x2="205" y2="195" stroke="#000000" stroke-width="0.35"/>
+  <line x1="245" y1="184" x2="245" y2="195" stroke="#000000" stroke-width="0.35"/>
+
+  <!-- Static Field Labels -->
+  <text x="159" y="164" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">PART NAME / TITLE</text>
+  <text x="159" y="175.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">DRAWING NUMBER</text>
+  <text x="237" y="175.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">REV</text>
+  <text x="159" y="187.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">UNITS</text>
+  <text x="207" y="187.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">SCALE</text>
+  <text x="247" y="187.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">STATUS</text>
+
+  <!-- FreeCAD Editable Fields (populated dynamically from DrawingSpec) -->
+  <text x="159" y="170" font-family="Arial, sans-serif" font-size="4.2" font-weight="bold" fill="#000000" freecad:editable="part_name"><tspan>A4_Prototype_Reference_Plate</tspan></text>
+  <text x="159" y="181.5" font-family="Arial, sans-serif" font-size="3.6" font-weight="bold" fill="#000000" freecad:editable="drawing_number"><tspan>DWG-A8-001</tspan></text>
+  <text x="237" y="181.5" font-family="Arial, sans-serif" font-size="3.6" font-weight="bold" fill="#000000" freecad:editable="revision"><tspan>B</tspan></text>
+  <text x="159" y="193" font-family="Arial, sans-serif" font-size="3.2" fill="#000000" freecad:editable="units"><tspan>mm</tspan></text>
+  <text x="207" y="193" font-family="Arial, sans-serif" font-size="3.2" fill="#000000" freecad:editable="scale"><tspan>1:1</tspan></text>
+  <text x="247" y="193" font-family="Arial, sans-serif" font-size="3.0" fill="#000000" freecad:editable="status"><tspan>PROTOTYPE</tspan></text>
+</svg>

@@ -1,7 +1,7 @@
 {
   "render_validation": [
     {
-      "requirement_id": "VIEW_FRONT",
+      "requirement_id": "VIEW_TOP",
       "expected": "Direction (0.0, 0.0, 1.0)",
       "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
       "status": "PASS",
@@ -14,7 +14,7 @@
       "status": "NOT_VERIFIED",
       "source": "OVERALL_BOUNDING_DIMENSION_X",
       "implementation_reference": [
-        "Vertex1",
+        "Vertex2",
         "Vertex8"
       ]
     },
