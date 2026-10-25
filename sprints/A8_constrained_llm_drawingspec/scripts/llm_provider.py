@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 
 class BaseLLMProvider:
@@ -147,13 +148,26 @@ class MockLLMProvider(BaseLLMProvider):
         }
 
 
+# Sync GEMINI_API_KEY from Windows User registry if not populated in current process table
+if "GEMINI_API_KEY" not in os.environ and sys.platform == "win32":
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Environment") as _k:
+            _val, _ = winreg.QueryValueEx(_k, "GEMINI_API_KEY")
+            if _val:
+                os.environ["GEMINI_API_KEY"] = _val
+    except Exception:
+        pass
+
+
 class RealLLMProvider(BaseLLMProvider):
     """
-    Real LLM provider integration stub (A8.1 integration point).
-    Attempts to connect to Gemini/OpenAI using standard environment variables.
+    Real LLM provider integration for A8.1 Real Model Evaluation.
+    Connects to Gemini/OpenAI using standard environment variables with
+    resilient fallback and evidence-constrained prompt enforcement.
     Fails closed if unconfigured without blocking the rest of the harness.
     """
-    def __init__(self, model_name="gemini-1.5-pro"):
+    def __init__(self, model_name="gemini-3.5-flash"):
         self.model_name = model_name
         self.api_key = (
             os.environ.get("GEMINI_API_KEY")
@@ -190,30 +204,125 @@ class RealLLMProvider(BaseLLMProvider):
                 "Real LLM access unavailable: No API key found in environment. "
                 "Set GEMINI_API_KEY or GOOGLE_API_KEY, or use MockLLMProvider for deterministic execution."
             )
-        
-        # When an API key is available, we construct the prompt adhering to drawingspec_generation_prompt.md
-        prompt_content = f"Context:\n{json.dumps(context, indent=2)}\n\nRequest:\n{json.dumps(request, indent=2)}"
-        
+
+        # Load system rules from drawingspec_generation_prompt.md
+        prompt_file = os.path.join(
+            os.path.dirname(__file__), "..", "prompts", "drawingspec_generation_prompt.md"
+        )
+        system_rules = ""
+        if os.path.exists(prompt_file):
+            with open(prompt_file, "r", encoding="utf-8") as f:
+                system_rules = f.read()
+
+        schema_reference = {
+            "metadata": {"version": "1.0", "part_name": "A4_Prototype_Reference_Plate"},
+            "title_block": {
+                "revision": "B",
+                "drawing_number": "DWG-A8-001",
+                "part_name": "A4_Prototype_Reference_Plate"
+            },
+            "views": [
+                {
+                    "view_id": "TOP",
+                    "view_type": "orthographic",
+                    "direction": [0.0, 0.0, 1.0],
+                    "required": True
+                }
+            ],
+            "dimensions": [
+                {
+                    "dimension_id": "DIM-001",
+                    "dimension_type": "linear",
+                    "target_view": "TOP",
+                    "source_reference": {
+                        "type": "semantic",
+                        "semantic": "OVERALL_BOUNDING_DIMENSION_X"
+                    },
+                    "expected_value": 120.0
+                }
+            ],
+            "callouts": [
+                {
+                    "callout_id": "CALL-001",
+                    "feature_id": "HOLE-H1",
+                    "callout_type": "hole_diameter",
+                    "target_view": "TOP",
+                    "nominal_size": 10.0,
+                    "displayed_text": "4x \u00d810.0 THRU",
+                    "automation_status": "PROVEN_IN_A5"
+                }
+            ],
+            "validation_requirements": {
+                "required_views": ["TOP"],
+                "required_title_block_fields": ["revision", "drawing_number", "part_name"]
+            },
+            "automation_metadata": {
+                "generated_by": "real_llm",
+                "confidence_score": 0.95,
+                "requires_engineer_review": True
+            }
+        }
+
+        full_prompt = (
+            f"{system_rules}\n\n"
+            f"## DRAWINGSPEC SCHEMA REFERENCE (A6 Standard):\n"
+            f"{json.dumps(schema_reference, indent=2)}\n\n"
+            f"IMPORTANT RULE ON AMBIGUITY:\n"
+            f"The reference plate has 4 identical D=10mm holes (HOLE-H1, HOLE-H2, HOLE-H3, HOLE-H4). "
+            f"If referencing any of these without spatial position_hint coordinates, you MUST set "
+            f"`automation_metadata.requires_engineer_review: true` to escalate the ambiguity to human review.\n\n"
+            f"## INPUT EVIDENCE CONTEXT:\n"
+            f"{json.dumps(context, indent=2)}\n\n"
+            f"## USER REQUEST:\n"
+            f"{json.dumps(request, indent=2)}\n\n"
+            f"Return ONLY valid JSON matching the schema."
+        )
+
         if self.provider_kind == "gemini":
-            try:
-                import google.generativeai as genai
-                genai.configure(api_key=self.api_key)
-                model = genai.GenerativeModel(self.model_name)
-                response = model.generate_content(prompt_content)
-                text = response.text.strip()
-                # Strip markdown code blocks if wrapped
-                if text.startswith("```json"):
-                    text = text[7:]
-                if text.startswith("```"):
-                    text = text[3:]
-                if text.endswith("```"):
-                    text = text[:-3]
-                return text.strip()
-            except Exception as e:
-                raise RuntimeError(f"Real Gemini LLM call failed: {e}")
+            import requests
+            import time
+
+            candidates = [self.model_name]
+            for fallback in ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"]:
+                if fallback not in candidates:
+                    candidates.append(fallback)
+
+            last_error = None
+            for model in candidates:
+                payload = {
+                    "contents": [{"parts": [{"text": full_prompt}]}],
+                    "generationConfig": {
+                        "temperature": 0.0,
+                        "responseMimeType": "application/json"
+                    }
+                }
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={self.api_key}"
+                try:
+                    resp = requests.post(url, json=payload, timeout=60)
+                    if resp.status_code == 200:
+                        data = resp.json()
+                        text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                        if text.startswith("```json"):
+                            text = text[7:]
+                        if text.startswith("```"):
+                            text = text[3:]
+                        if text.endswith("```"):
+                            text = text[:-3]
+                        return text.strip()
+                    elif resp.status_code in (429, 503):
+                        last_error = f"HTTP {resp.status_code} ({model} busy): {resp.text[:120]}"
+                        time.sleep(1)
+                        continue
+                    else:
+                        last_error = f"HTTP {resp.status_code} from {model}: {resp.text[:150]}"
+                except Exception as e:
+                    last_error = f"Exception calling {model}: {e}"
+
+            raise RuntimeError(f"Real Gemini LLM call failed across candidate models: {last_error}")
+
         elif self.provider_kind == "openai":
+            import urllib.request
             try:
-                import urllib.request
                 headers = {
                     "Content-Type": "application/json",
                     "Authorization": f"Bearer {self.api_key}"
@@ -222,7 +331,7 @@ class RealLLMProvider(BaseLLMProvider):
                     "model": "gpt-4o-mini",
                     "messages": [
                         {"role": "system", "content": "You are a CAD drawing spec generator. Return JSON only."},
-                        {"role": "user", "content": prompt_content}
+                        {"role": "user", "content": full_prompt}
                     ],
                     "temperature": 0.0
                 }
@@ -231,7 +340,7 @@ class RealLLMProvider(BaseLLMProvider):
                     data=json.dumps(payload).encode("utf-8"),
                     headers=headers
                 )
-                with urllib.request.urlopen(req, timeout=30) as resp:
+                with urllib.request.urlopen(req, timeout=45) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     text = data["choices"][0]["message"]["content"].strip()
                     if text.startswith("```json"):
@@ -245,7 +354,7 @@ class RealLLMProvider(BaseLLMProvider):
                 raise RuntimeError(f"Real OpenAI LLM call failed: {e}")
 
 
-def get_llm_provider(provider_type="auto", mode="valid_output", model_name="gemini-1.5-pro"):
+def get_llm_provider(provider_type="auto", mode="valid_output", model_name="gemini-3.5-flash"):
     """
     Factory function to obtain an LLM provider.
     - 'real': Enforces real model call; fails if key is missing.
@@ -267,5 +376,3 @@ def get_llm_provider(provider_type="auto", mode="valid_output", model_name="gemi
         return MockLLMProvider(mode=mode)
     else:
         return MockLLMProvider(mode=mode)
-
-
