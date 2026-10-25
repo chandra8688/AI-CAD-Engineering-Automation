@@ -9,6 +9,7 @@ class TestA7Renderer(unittest.TestCase):
     def setUp(self):
         self.base = os.path.dirname(os.path.abspath(__file__))
         self.examples_dir = os.path.join(self.base, "..", "examples")
+        os.makedirs(self.examples_dir, exist_ok=True)
         self.scripts_dir = os.path.join(self.base, "..", "scripts")
         self.outputs_dir = os.path.join(self.base, "..", "outputs")
         self.reports_dir = os.path.join(self.base, "..", "reports")

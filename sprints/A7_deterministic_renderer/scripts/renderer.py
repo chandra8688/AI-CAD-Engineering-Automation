@@ -42,6 +42,11 @@ class DeterministicRenderer:
         self.views = {} # semantic_id -> FreeCAD TechDraw View object
         self.semantic_resolution_cache = {} # semantic_id -> {"status": "", "implementation_reference": ""}
         
+        # TechDraw resets view.X/Y to page centre on the first recompute.
+        # Store desired positions here and re-apply them after that recompute.
+        self._view_desired_positions = {}  # vid -> (X, Y)
+        self._dim_desired_positions = {}   # dim_id -> (X, Y)
+
         self.validation_results = []
         
     def load_spec(self):
@@ -196,12 +201,24 @@ class DeterministicRenderer:
             view_obj.Label = f"View_{vid}"
             view_obj.Caption = f"{vid} VIEW"
             
-            # Position view cleanly in the drawing area (A4 is 297 x 210 mm)
-            # Center of page is X=148.5, Y=105. Place view at X=120, Y=115 to
-            # leave comfortable margins for dimensions below and title block at bottom-right (X>=157, Y>=160).
-            view_obj.X = 120.0
-            view_obj.Y = 115.0
+            # Position view in the left drawing area, clear of the title block.
+            # A4 Landscape page: 297 x 210 mm (TechDraw Y-up from bottom).
+            # Title block occupies X=157..282, Y=15..50 (bottom-right corner).
+            # Available drawing area (left of title block): X=15..157, centre = 86.
+            # Part is 120 x 80 mm at scale 1:1; centred at X=86 it spans X=26..146
+            # (11 mm clear of title block left edge at X=157).
+            # Y=130: part spans Y=90..170, leaving 40 mm of margin below (Y=90)
+            # for the dimension line at Y=70 and 20 mm above the title block top (Y=50).
+            #
+            # NOTE: FreeCAD TechDraw overrides these values to the page centre
+            # (148.5, 105) on the first recompute.  We store the desired values
+            # in self._view_desired_positions and re-apply them in save_fcstd()
+            # after that first recompute (the second assignment persists).
+            _vx, _vy = 86.0, 130.0
+            view_obj.X = _vx
+            view_obj.Y = _vy
             view_obj.Scale = 1.0
+            self._view_desired_positions[vid] = (_vx, _vy)
             
             self.page.addView(view_obj)
             self.views[vid] = view_obj
@@ -246,11 +263,17 @@ class DeterministicRenderer:
                 dim_obj.References3D = [(self.part_feat, impl_refs[0]), (self.part_feat, impl_refs[1])]
                 dim_obj.References2D = [(view_obj, impl_refs[0]), (view_obj, impl_refs[1])]
                 
-                # Offset dimension placement outside part geometry and clear of title block
+                # Place dimension label below the part, inside the drawing area.
+                # In FreeCAD TechDraw, dim_obj.X and dim_obj.Y are relative offsets to the
+                # parent view center. Setting X=0.0 centers the dimension text horizontally
+                # on the view (X=86.0), and Y=-60.0 places it 60 mm below view center
+                # (page Y=70.0, which is 20 mm below part bottom at Y=90 and 20 mm above
+                # title block top at Y=50).
                 if semantic == "OVERALL_BOUNDING_DIMENSION_X":
-                    # Place below the part (view_obj.Y is 115, part bottom is 75; place at 60)
-                    dim_obj.X = float(view_obj.X)
-                    dim_obj.Y = float(view_obj.Y) - 55.0
+                    _dx, _dy = 0.0, -60.0
+                    dim_obj.X = _dx
+                    dim_obj.Y = _dy
+                    self._dim_desired_positions[did] = (_dx, _dy)
             elif len(impl_refs) == 1:
                 dim_obj.References2D = [(view_obj, impl_refs[0])]
                 
@@ -348,10 +371,32 @@ class DeterministicRenderer:
                 })
 
     def save_fcstd(self):
+        import TechDraw
+
+        # First recompute — FreeCAD finalises the document and typically resets
+        # new DrawViewPart objects to the page centre (148.5, 105.0).
         self.doc.recompute()
+
+        # Re-apply desired view positions now that the first recompute has run.
+        # The second assignment is honoured by FreeCAD and persists on save.
+        for vid, (vx, vy) in self._view_desired_positions.items():
+            view_obj = self.views.get(vid)
+            if view_obj:
+                view_obj.X = vx
+                view_obj.Y = vy
+
+        # Re-apply dimension label positions relative to the now-correct view positions.
+        for did, (dx, dy) in self._dim_desired_positions.items():
+            dim_obj = self.doc.getObject(did)
+            if dim_obj:
+                dim_obj.X = dx
+                dim_obj.Y = dy
+
+        # Second recompute to apply the updated positions.
+        self.doc.recompute()
+
         self.doc.saveAs(self.output_fcstd_path)
         try:
-            import TechDraw
             if self.page:
                 dxf_path = os.path.splitext(self.output_fcstd_path)[0] + ".dxf"
                 TechDraw.writeDXFPage(self.page, dxf_path)
