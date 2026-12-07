@@ -1,0 +1,23 @@
+[
+  {
+    "round": 0,
+    "status": "REJECT",
+    "reason": "POSITION_HINT_INVALID: position_hint for HOLE-H1 must provide numeric center_x and center_y",
+    "spec_sha256": "dc4b270c141fddd671deb47ca6d4647f0f65e31a38ff645a553343b85e0c8850",
+    "succeeded_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "round": 1,
+    "status": "REJECT",
+    "reason": "Wrong dimension OVERALL_BOUNDING_DIMENSION_X: 120.0 != 120.0",
+    "spec_sha256": "149f8edf1106728016d676d9ae40edb569c5d406938f684f9aa92e3bd5c2a470",
+    "succeeded_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "round": 2,
+    "status": "PASS",
+    "reason": "Evidence consistent",
+    "spec_sha256": "bb85faaea51a1188eb3a58dfd28efc289c2373f30c74d657022b9cad51254031",
+    "succeeded_model": "gemini-3.5-flash-lite"
+  }
+]

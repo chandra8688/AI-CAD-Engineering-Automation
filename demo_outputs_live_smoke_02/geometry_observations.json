@@ -1,0 +1,38 @@
+{
+  "status": "SUCCESS",
+  "part_name": "reference_part",
+  "bounding_box": {
+    "length_x": 120.0,
+    "width_y": 80.0,
+    "thickness_z": 20.0
+  },
+  "volume_mm3": 160000.0,
+  "total_circular_edges": 16,
+  "unique_diameters": [
+    10.0,
+    20.0
+  ],
+  "holes_d10_count": 4,
+  "hole_sample_centers": [
+    [
+      15.0,
+      15.0,
+      20.0
+    ],
+    [
+      105.0,
+      15.0,
+      20.0
+    ],
+    [
+      15.0,
+      65.0,
+      20.0
+    ],
+    [
+      105.0,
+      65.0,
+      20.0
+    ]
+  ]
+}

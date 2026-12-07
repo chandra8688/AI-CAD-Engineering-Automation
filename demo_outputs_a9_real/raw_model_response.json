@@ -1,0 +1,37 @@
+{
+  "captured": true,
+  "unstripped_text_captured": true,
+  "unstripped_text": "{\n  \"metadata\": {\n    \"version\": \"1.0\",\n    \"part_name\": \"A9_Prototype_Stepped_Block\"\n  },\n  \"title_block\": {\n    \"revision\": \"A\",\n    \"drawing_number\": \"DWG-A9-001\",\n    \"part_name\": \"A9_Prototype_Stepped_Block\"\n  },\n  \"views\": [\n    {\n      \"view_id\": \"TOP\",\n      \"view_type\": \"orthographic\",\n      \"direction\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"required\": true\n    }\n  ],\n  \"dimensions\": [\n    {\n      \"dimension_id\": \"DIM-001\",\n      \"dimension_type\": \"linear\",\n      \"target_view\": \"TOP\",\n      \"source_reference\": {\n        \"type\": \"semantic\",\n        \"semantic\": \"OVERALL_BOUNDING_DIMENSION_X\"\n      },\n      \"expected_value\": 100.0\n    },\n    {\n      \"dimension_id\": \"DIM-002\",\n      \"dimension_type\": \"linear\",\n      \"target_view\": \"TOP\",\n      \"source_reference\": {\n        \"type\": \"semantic\",\n        \"semantic\": \"OVERALL_BOUNDING_DIMENSION_Y\"\n      },\n      \"expected_value\": 60.0\n    },\n    {\n      \"dimension_id\": \"DIM-003\",\n      \"dimension_type\": \"linear\",\n      \"target_view\": \"TOP\",\n      \"source_reference\": {\n        \"type\": \"semantic\",\n        \"semantic\": \"OVERALL_BOUNDING_DIMENSION_Z\"\n      },\n      \"expected_value\": 40.0\n    }\n  ],\n  \"callouts\": [\n    {\n      \"callout_id\": \"CALL-001\",\n      \"feature_id\": \"HOLE-H1\",\n      \"callout_type\": \"hole_diameter\",\n      \"target_view\": \"TOP\",\n      \"nominal_size\": 10.0,\n      \"displayed_text\": \"1x \\u00d810.0 THRU\",\n      \"automation_status\": \"PROVEN_IN_A5\"\n    }\n  ],\n  \"validation_requirements\": {\n    \"required_views\": [\n      \"TOP\"\n    ],\n    \"required_title_block_fields\": [\n      \"revision\",\n      \"drawing_number\",\n      \"part_name\"\n    ]\n  },\n  \"automation_metadata\": {\n    \"generated_by\": \"real_llm\",\n    \"confidence_score\": 0.95,\n    \"requires_engineer_review\": false\n  }\n}",
+  "response_envelope": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"metadata\": {\n    \"version\": \"1.0\",\n    \"part_name\": \"A9_Prototype_Stepped_Block\"\n  },\n  \"title_block\": {\n    \"revision\": \"A\",\n    \"drawing_number\": \"DWG-A9-001\",\n    \"part_name\": \"A9_Prototype_Stepped_Block\"\n  },\n  \"views\": [\n    {\n      \"view_id\": \"TOP\",\n      \"view_type\": \"orthographic\",\n      \"direction\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"required\": true\n    }\n  ],\n  \"dimensions\": [\n    {\n      \"dimension_id\": \"DIM-001\",\n      \"dimension_type\": \"linear\",\n      \"target_view\": \"TOP\",\n      \"source_reference\": {\n        \"type\": \"semantic\",\n        \"semantic\": \"OVERALL_BOUNDING_DIMENSION_X\"\n      },\n      \"expected_value\": 100.0\n    },\n    {\n      \"dimension_id\": \"DIM-002\",\n      \"dimension_type\": \"linear\",\n      \"target_view\": \"TOP\",\n      \"source_reference\": {\n        \"type\": \"semantic\",\n        \"semantic\": \"OVERALL_BOUNDING_DIMENSION_Y\"\n      },\n      \"expected_value\": 60.0\n    },\n    {\n      \"dimension_id\": \"DIM-003\",\n      \"dimension_type\": \"linear\",\n      \"target_view\": \"TOP\",\n      \"source_reference\": {\n        \"type\": \"semantic\",\n        \"semantic\": \"OVERALL_BOUNDING_DIMENSION_Z\"\n      },\n      \"expected_value\": 40.0\n    }\n  ],\n  \"callouts\": [\n    {\n      \"callout_id\": \"CALL-001\",\n      \"feature_id\": \"HOLE-H1\",\n      \"callout_type\": \"hole_diameter\",\n      \"target_view\": \"TOP\",\n      \"nominal_size\": 10.0,\n      \"displayed_text\": \"1x \\u00d810.0 THRU\",\n      \"automation_status\": \"PROVEN_IN_A5\"\n    }\n  ],\n  \"validation_requirements\": {\n    \"required_views\": [\n      \"TOP\"\n    ],\n    \"required_title_block_fields\": [\n      \"revision\",\n      \"drawing_number\",\n      \"part_name\"\n    ]\n  },\n  \"automation_metadata\": {\n    \"generated_by\": \"real_llm\",\n    \"confidence_score\": 0.95,\n    \"requires_engineer_review\": false\n  }\n}",
+              "thoughtSignature": "EmAKXgFpFH0TPX861ZTjprE7X1CxrWBP5eUDcI5NqXVoY+RoU064rw+ndg5+r74vnwvvrSS4SXX+hHbz7xRC0xDr7Ko3B7OBQtStfjO6iDN3exqrMSQ34BdAHIveCVzTlW0="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 2733,
+      "candidatesTokenCount": 665,
+      "totalTokenCount": 3398,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2733
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "NtPdasKCLMaI694PyIugyQY"
+  },
+  "notes": "Exact raw model response preserved before markdown code fence stripping or normalization."
+}

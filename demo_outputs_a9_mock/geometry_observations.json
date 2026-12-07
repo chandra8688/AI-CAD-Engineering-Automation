@@ -1,0 +1,16 @@
+{
+  "status": "SUCCESS",
+  "part_name": "stepped_block",
+  "bounding_box": {
+    "length_x": 100.0,
+    "width_y": 60.0,
+    "thickness_z": 40.0
+  },
+  "volume_mm3": 178429.2037,
+  "total_circular_edges": 2,
+  "unique_diameters": [
+    10.0
+  ],
+  "holes_d10_count": 1,
+  "hole_sample_centers": []
+}

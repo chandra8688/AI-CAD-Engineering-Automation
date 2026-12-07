@@ -1,0 +1,57 @@
+{
+  "execution_status": "VALIDATION_REJECTED",
+  "timestamp": "2026-10-25T15:30:05.291155",
+  "step_input": {
+    "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A9_generalization\\fixtures\\stepped_block.step",
+    "size_bytes": 10759,
+    "sha256": "6dfa315359023cc0933455fb6d61fcd4579bc8073a723263d56e7274b451b31c"
+  },
+  "geometry_observations": {
+    "status": "SUCCESS",
+    "part_name": "stepped_block",
+    "bounding_box": {
+      "length_x": 100.0,
+      "width_y": 60.0,
+      "thickness_z": 40.0
+    },
+    "volume_mm3": 178429.2037,
+    "total_circular_edges": 2,
+    "unique_diameters": [
+      10.0
+    ],
+    "holes_d10_count": 1,
+    "hole_sample_centers": []
+  },
+  "llm_provider": {
+    "type": "MOCK",
+    "provider_name": "MockLLMProvider",
+    "mode": "valid_output",
+    "is_real_model": false,
+    "note": "Deterministic simulation for pipeline validation. No external API calls made."
+  },
+  "llm_execution_trace": {
+    "provider_type": "MOCK",
+    "provider_name": "MockLLMProvider",
+    "requested_model": null,
+    "succeeded_model": "mock",
+    "attempts": [],
+    "total_latency_seconds": 0.0,
+    "prompt_sha256": null,
+    "request_sha256": "a8a14444b133d9c8be4ed29462e0e67111759e3032191b4991cb3d3a95560ff7",
+    "response_metadata": {
+      "model_version": "mock-simulation",
+      "response_id": null,
+      "finish_reason": "STOP",
+      "usage_metadata": null
+    },
+    "raw_envelope_captured": false,
+    "unstripped_text_captured": true,
+    "reproducibility_disclaimer": "Deterministic simulation mode. No external API calls made."
+  },
+  "validation_result": {
+    "status": "REJECT",
+    "reason": "Wrong dimension OVERALL_BOUNDING_DIMENSION_X: 120.0 != 100.0"
+  },
+  "rendered_artifact": null,
+  "render_validation": null
+}

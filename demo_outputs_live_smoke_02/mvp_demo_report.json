@@ -1,0 +1,230 @@
+{
+  "execution_status": "SUCCESS",
+  "timestamp": "2026-10-25T15:13:14.289771",
+  "step_input": {
+    "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A4_reference_drawing_workflow\\outputs\\reference_part.step",
+    "filename": "reference_part.step",
+    "size_bytes": 23134,
+    "sha256": "5c2983d12a84b6c2edbeab0e960bfde982cf6bdb65c1da8bcb35683b3aed3b1f"
+  },
+  "geometry_observations": {
+    "status": "SUCCESS",
+    "part_name": "reference_part",
+    "bounding_box": {
+      "length_x": 120.0,
+      "width_y": 80.0,
+      "thickness_z": 20.0
+    },
+    "volume_mm3": 160000.0,
+    "total_circular_edges": 16,
+    "unique_diameters": [
+      10.0,
+      20.0
+    ],
+    "holes_d10_count": 4,
+    "hole_sample_centers": [
+      [
+        15.0,
+        15.0,
+        20.0
+      ],
+      [
+        105.0,
+        15.0,
+        20.0
+      ],
+      [
+        15.0,
+        65.0,
+        20.0
+      ],
+      [
+        105.0,
+        65.0,
+        20.0
+      ]
+    ]
+  },
+  "llm_provider": {
+    "type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "model_name": "gemini-3.5-flash",
+    "is_real_model": true,
+    "available": true,
+    "note": "Configured via GEMINI_API_KEY"
+  },
+  "llm_execution_trace": {
+    "provider_type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "requested_model": "gemini-3.5-flash",
+    "succeeded_model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "gemini-3.5-flash",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "http_status": 429,
+        "status": "BUSY_429",
+        "latency_seconds": 1.3834,
+        "error_message": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing deta"
+      },
+      {
+        "attempt": 2,
+        "model": "gemini-3.6-flash",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+        "http_status": 429,
+        "status": "BUSY_429",
+        "latency_seconds": 1.4831,
+        "error_message": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing deta"
+      },
+      {
+        "attempt": 3,
+        "model": "gemini-3.5-flash-lite",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "http_status": 200,
+        "status": "SUCCESS",
+        "latency_seconds": 6.6767,
+        "error_message": null
+      }
+    ],
+    "total_latency_seconds": 11.5444,
+    "prompt_sha256": "53a6ad45dd52b9ab738612245380b7e322f116abb26be6fb8c7e5172cccff4b6",
+    "request_sha256": "3c94b31995ad82c999a53a8e6a63be172fc8dee336f5eaa6ce76b6760237831e",
+    "response_metadata": {
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "O8_dasC-EsCM694PpOubiAc",
+      "finish_reason": "STOP",
+      "usage_metadata": {
+        "promptTokenCount": 3030,
+        "candidatesTokenCount": 1062,
+        "totalTokenCount": 4092,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3030
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    "raw_envelope_captured": true,
+    "unstripped_text_captured": true,
+    "reproducibility_disclaimer": "Saved trace and hashes provide execution provenance but do not guarantee bitwise reproducibility across API versions or non-deterministic sampling."
+  },
+  "evidence_validation": {
+    "status": "PASS",
+    "reason": "Evidence consistent"
+  },
+  "rendered_artifacts": {
+    "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_live_smoke_02\\mechanical_drawing.FCStd",
+    "fcstd_size_bytes": 8697,
+    "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_live_smoke_02\\mechanical_drawing.dxf",
+    "dxf_size_bytes": 28799,
+    "pdf_status": "NOT SUPPORTED HEADLESS \u2014 FreeCAD TechDraw PDF requires Qt display (GUI context)"
+  },
+  "render_validation": [
+    {
+      "requirement_id": "VIEW_VIEW_FRONT",
+      "expected": "Direction (0.0, 0.0, -1.0)",
+      "observed": "View created with direction Vector (0.0, 0.0, -1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_VIEW_BOTTOM",
+      "expected": "Direction (0.0, 1.0, 0.0)",
+      "observed": "View created with direction Vector (0.0, 1.0, 0.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_VIEW_ISO",
+      "expected": "Direction (1.0, 1.0, 1.0)",
+      "observed": "View created with direction Vector (1.0, 1.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "DIM-001",
+      "expected": 120.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_X",
+      "implementation_reference": [
+        "Vertex2",
+        "Vertex8"
+      ]
+    },
+    {
+      "requirement_id": "DIM-002",
+      "expected": 80.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_Y",
+      "implementation_reference": [
+        "Vertex5",
+        "Vertex11"
+      ]
+    },
+    {
+      "requirement_id": "DIM-003",
+      "expected": 20.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_Z",
+      "implementation_reference": [
+        "Vertex20",
+        "Vertex11"
+      ]
+    },
+    {
+      "requirement_id": "DIM-004",
+      "expected": 60.0,
+      "observed": "Semantic ref 'POCKET_LENGTH_X' unresolved",
+      "status": "UNRESOLVED",
+      "source": "POCKET_LENGTH_X"
+    },
+    {
+      "requirement_id": "DIM-005",
+      "expected": 40.0,
+      "observed": "Semantic ref 'POCKET_WIDTH_Y' unresolved",
+      "status": "UNRESOLVED",
+      "source": "POCKET_WIDTH_Y"
+    },
+    {
+      "requirement_id": "DIM-006",
+      "expected": 10.0,
+      "observed": "Semantic ref 'POCKET_DEPTH_Z' unresolved",
+      "status": "UNRESOLVED",
+      "source": "POCKET_DEPTH_Z"
+    },
+    {
+      "requirement_id": "CALL-001",
+      "expected": "4x \u00d810.0 THRU",
+      "observed": "Feature ref 'HOLE-H1' unresolved",
+      "status": "UNRESOLVED",
+      "source": "HOLE-H1"
+    },
+    {
+      "requirement_id": "TB_revision",
+      "expected": "Present",
+      "observed": "B",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_drawing_number",
+      "expected": "Present",
+      "observed": "DWG-A8-001",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_part_name",
+      "expected": "Present",
+      "observed": "A4_Prototype_Reference_Plate",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    }
+  ]
+}

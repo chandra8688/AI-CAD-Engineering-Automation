@@ -1,0 +1,54 @@
+{
+  "status": "SUCCESS",
+  "part_name": "stepped_block",
+  "bounding_box": {
+    "length_x": 100.0,
+    "width_y": 60.0,
+    "thickness_z": 40.0
+  },
+  "bounding_box_origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "volume_mm3": 178429.2037,
+  "total_circular_edges": 2,
+  "unique_diameters": [
+    10.0
+  ],
+  "holes": [
+    {
+      "diameter": 10.0,
+      "center": [
+        25.0,
+        30.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        0.0,
+        20.0
+      ],
+      "edges": [
+        "Edge8",
+        "Edge13"
+      ]
+    }
+  ],
+  "bosses": [],
+  "hole_count_by_diameter": {
+    "10.0": 1
+  },
+  "holes_d10_count": 1,
+  "hole_sample_centers": [
+    [
+      25.0,
+      30.0,
+      20.0
+    ]
+  ]
+}

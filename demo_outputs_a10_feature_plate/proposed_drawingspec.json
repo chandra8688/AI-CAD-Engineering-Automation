@@ -1,0 +1,240 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "part_name": "A10_Prototype_Feature_Plate",
+    "units": "mm",
+    "material_assumption": "Aluminum 6061-T6",
+    "process_assumption": "3-Axis CNC Milling"
+  },
+  "title_block": {
+    "part_name": "A10_Prototype_Feature_Plate",
+    "drawing_number": "DWG-A10-001",
+    "revision": "A",
+    "units": "mm",
+    "status": "PROTOTYPE"
+  },
+  "views": [
+    {
+      "view_id": "TOP",
+      "view_type": "orthographic",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "required": true
+    },
+    {
+      "view_id": "FRONT",
+      "view_type": "orthographic",
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "required": true
+    },
+    {
+      "view_id": "ISO",
+      "view_type": "isometric",
+      "direction": [
+        1.0,
+        -1.0,
+        1.0
+      ],
+      "required": false
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "DIM-001",
+      "dimension_type": "overall_length",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "OVERALL_BOUNDING_DIMENSION_X"
+      },
+      "expected_value": 100.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-002",
+      "dimension_type": "overall_width",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "OVERALL_BOUNDING_DIMENSION_Y"
+      },
+      "expected_value": 60.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-003",
+      "dimension_type": "overall_thickness",
+      "target_view": "FRONT",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "OVERALL_BOUNDING_DIMENSION_Z"
+      },
+      "expected_value": 20.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-004",
+      "dimension_type": "boss_diameter",
+      "target_view": "FRONT",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "BOSS_DIAMETER",
+        "feature_id": "BOSS-B1"
+      },
+      "expected_value": 24.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-005",
+      "dimension_type": "boss_height_z",
+      "target_view": "FRONT",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "BOSS_HEIGHT_Z",
+        "feature_id": "BOSS-B1"
+      },
+      "expected_value": 10.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-006",
+      "dimension_type": "slot_center_distance",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "SLOT_CENTER_DISTANCE",
+        "feature_id": "SLOT-S1"
+      },
+      "expected_value": 16.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-007",
+      "dimension_type": "slot_width",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "SLOT_WIDTH",
+        "feature_id": "SLOT-S1"
+      },
+      "expected_value": 8.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-008",
+      "dimension_type": "slot_position_x",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "SLOT_POSITION_X",
+        "feature_id": "SLOT-S1",
+        "datum": "MIN"
+      },
+      "expected_value": 18.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-009",
+      "dimension_type": "hole_position_x",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "HOLE_POSITION_X",
+        "feature_id": "HOLE-H2",
+        "datum": "MAX"
+      },
+      "expected_value": 30.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-010",
+      "dimension_type": "hole_position_y",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "HOLE_POSITION_Y",
+        "feature_id": "HOLE-H1",
+        "datum": "MIN"
+      },
+      "expected_value": 10.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-011",
+      "dimension_type": "slot_position_y",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "SLOT_POSITION_Y",
+        "feature_id": "SLOT-S1",
+        "datum": "MIN"
+      },
+      "expected_value": 30.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-012",
+      "dimension_type": "hole_position_y",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "HOLE_POSITION_Y",
+        "feature_id": "HOLE-H2",
+        "datum": "MAX"
+      },
+      "expected_value": 10.0,
+      "units": "mm"
+    }
+  ],
+  "callouts": [
+    {
+      "callout_id": "CALL-001",
+      "feature_id": "HOLE-H1",
+      "callout_type": "hole_diameter",
+      "target_view": "TOP",
+      "nominal_size": 6.0,
+      "displayed_text": "2x \u00d86.0 THRU",
+      "applies_to": [
+        "HOLE-H1",
+        "HOLE-H2"
+      ],
+      "position_hint": {
+        "center_x": 70.0,
+        "center_y": 10.0
+      }
+    }
+  ],
+  "notes": [
+    {
+      "note_type": "corner_chamfer",
+      "feature_id": "corner_chamfers",
+      "size": 4.0,
+      "count": 4,
+      "displayed_text": "ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45\u00b0",
+      "note_id": "NOTE-001"
+    }
+  ],
+  "validation_requirements": {
+    "required_views": [
+      "TOP",
+      "FRONT"
+    ],
+    "required_title_block_fields": [
+      "revision",
+      "drawing_number",
+      "part_name"
+    ]
+  },
+  "automation_metadata": {
+    "generated_by": "mock_llm",
+    "confidence_score": 0.95,
+    "requires_engineer_review": true
+  }
+}

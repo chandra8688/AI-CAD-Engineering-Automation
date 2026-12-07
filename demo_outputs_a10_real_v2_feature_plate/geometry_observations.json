@@ -1,0 +1,93 @@
+{
+  "status": "SUCCESS",
+  "part_name": "feature_plate",
+  "bounding_box": {
+    "length_x": 100.0,
+    "width_y": 60.0,
+    "thickness_z": 20.0
+  },
+  "bounding_box_origin": [
+    -0.0,
+    -0.0,
+    0.0
+  ],
+  "volume_mm3": 61855.7519,
+  "total_circular_edges": 12,
+  "unique_diameters": [
+    6.0,
+    8.0,
+    24.0
+  ],
+  "holes": [
+    {
+      "diameter": 6.0,
+      "center": [
+        70.0,
+        10.0,
+        10.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        0.0,
+        10.0
+      ],
+      "edges": [
+        "Edge12",
+        "Edge29"
+      ]
+    },
+    {
+      "diameter": 6.0,
+      "center": [
+        70.0,
+        50.0,
+        10.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        0.0,
+        10.0
+      ],
+      "edges": [
+        "Edge19",
+        "Edge35"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "diameter": 24.0,
+      "center": [
+        70.0,
+        30.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        10.0,
+        20.0
+      ],
+      "edges": [
+        "Edge45",
+        "Edge18"
+      ]
+    }
+  ],
+  "hole_count_by_diameter": {
+    "6.0": 2
+  },
+  "holes_d10_count": 0,
+  "hole_sample_centers": []
+}

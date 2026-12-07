@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-A9-001",
+  "part_name": "A9_Prototype_Stepped_Block",
+  "intent": "Create a manufacturing drawing for the stepped block component. Include the primary orthographic views, overall bounding dimensions (length 100mm, width 60mm, thickness 40mm), mounting hole callout for HOLE-H1 (diameter 10mm), and prototype title block. Use standard metric dimensions.",
+  "drawing_number": "DWG-A9-001",
+  "revision": "A"
+}

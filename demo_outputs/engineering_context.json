@@ -2,7 +2,7 @@
   "metadata": {
     "source_step_file": "reference_part.step",
     "step_sha256": "5c2983d12a84b6c2edbeab0e960bfde982cf6bdb65c1da8bcb35683b3aed3b1f",
-    "timestamp": "2026-10-25T12:48:06.445106"
+    "timestamp": "2026-12-07T10:59:32.318987"
   },
   "engineering_request": {
     "request_id": "REQ-001",
@@ -19,12 +19,107 @@
       "width_y": 80.0,
       "thickness_z": 20.0
     },
+    "bounding_box_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
     "volume_mm3": 160000.0,
     "total_circular_edges": 16,
     "unique_diameters": [
       10.0,
       20.0
     ],
+    "holes": [
+      {
+        "diameter": 10.0,
+        "center": [
+          15.0,
+          15.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge14",
+          "Edge29"
+        ]
+      },
+      {
+        "diameter": 10.0,
+        "center": [
+          15.0,
+          65.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge16",
+          "Edge31"
+        ]
+      },
+      {
+        "diameter": 10.0,
+        "center": [
+          105.0,
+          15.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge15",
+          "Edge30"
+        ]
+      },
+      {
+        "diameter": 10.0,
+        "center": [
+          105.0,
+          65.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge21",
+          "Edge32"
+        ]
+      }
+    ],
+    "bosses": [],
+    "hole_count_by_diameter": {
+      "10.0": 4
+    },
     "holes_d10_count": 4,
     "hole_sample_centers": [
       [
@@ -33,13 +128,13 @@
         20.0
       ],
       [
-        105.0,
         15.0,
+        65.0,
         20.0
       ],
       [
+        105.0,
         15.0,
-        65.0,
         20.0
       ],
       [
@@ -192,7 +287,7 @@
             "H3",
             "H4"
           ],
-          "representation": "4x \u00c3\u02dc10.0 THRU",
+          "representation": "4x \u00d810.0 THRU",
           "view": "VIEW_FRONT",
           "purpose": "Define mounting holes",
           "nature": "PROTOTYPE ASSUMPTION"

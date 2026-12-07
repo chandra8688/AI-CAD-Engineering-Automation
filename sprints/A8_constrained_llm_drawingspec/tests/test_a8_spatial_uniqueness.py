@@ -68,15 +68,15 @@ def _build_custom_evidence(holes, tmp_dir, filename="custom_evidence.json"):
     return path
 
 
-def _spec_with_callout(feature_id, requires_engineer_review=False, position_hint=None):
+def _spec_with_callout(feature_id, requires_engineer_review=False, position_hint=None, nominal_size=10.0):
     """Return a minimal DrawingSpec JSON string with a single callout."""
     callout = {
         "callout_id": "CALL-001",
         "feature_id": feature_id,
         "callout_type": "hole_diameter",
         "target_view": "FRONT",
-        "nominal_size": 10.0,
-        "displayed_text": "Ø10.0 THRU",
+        "nominal_size": nominal_size,
+        "displayed_text": f"Ø{nominal_size:.1f} THRU",
     }
     if position_hint is not None:
         callout["position_hint"] = position_hint
@@ -277,12 +277,21 @@ class TestEvidenceValidatorWithCustomEvidence(unittest.TestCase):
         ev_path = _build_custom_evidence(holes, self.tmp_dir, "unique_hole_evidence.json")
         validator = EvidenceValidator(ev_path)
 
-        spec_json = _spec_with_callout("HOLE-U1", requires_engineer_review=False)
-        # Override nominal_size to match D=12 (does not affect validator logic
-        # since EvidenceValidator does not cross-check nominal_size against diameter)
+        spec_json = _spec_with_callout("HOLE-U1", requires_engineer_review=False, nominal_size=12.0)
         result = validator.validate(spec_json)
         self.assertEqual(result["status"], "PASS",
                          f"Unique hole should PASS without review: {result}")
+
+    def test_j2_callout_size_must_match_evidence_diameter(self):
+        """A callout whose nominal size disagrees with the evidence diameter is REJECTED."""
+        holes = [
+            {"id": "U1", "type": "through_hole", "diameter": 12.0, "center_x": 20.0, "center_y": 20.0}
+        ]
+        ev_path = _build_custom_evidence(holes, self.tmp_dir, "unique_hole_size_evidence.json")
+        validator = EvidenceValidator(ev_path)
+        result = validator.validate(_spec_with_callout("HOLE-U1", nominal_size=10.0))
+        self.assertEqual(result["status"], "REJECT", result)
+        self.assertIn("Wrong callout size", result["reason"])
 
     # ------------------------------------------------------------------
     # TEST K — Two holes same diameter → REJECT without review
@@ -299,7 +308,7 @@ class TestEvidenceValidatorWithCustomEvidence(unittest.TestCase):
         ev_path = _build_custom_evidence(holes, self.tmp_dir, "two_hole_evidence.json")
         validator = EvidenceValidator(ev_path)
 
-        spec_json = _spec_with_callout("HOLE-A1", requires_engineer_review=False)
+        spec_json = _spec_with_callout("HOLE-A1", requires_engineer_review=False, nominal_size=8.0)
         result = validator.validate(spec_json)
         self.assertEqual(result["status"], "REJECT",
                          f"Two identical holes should REJECT: {result}")
@@ -319,7 +328,7 @@ class TestEvidenceValidatorWithCustomEvidence(unittest.TestCase):
         ev_path = _build_custom_evidence(holes, self.tmp_dir, "two_hole_review_evidence.json")
         validator = EvidenceValidator(ev_path)
 
-        spec_json = _spec_with_callout("HOLE-B1", requires_engineer_review=True)
+        spec_json = _spec_with_callout("HOLE-B1", requires_engineer_review=True, nominal_size=8.0)
         result = validator.validate(spec_json)
         self.assertEqual(result["status"], "PASS",
                          f"Ambiguous hole with review flag should PASS: {result}")

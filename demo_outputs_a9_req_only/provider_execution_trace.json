@@ -1,0 +1,58 @@
+{
+  "provider_type": "REAL",
+  "provider_name": "RealLLMProvider (gemini)",
+  "requested_model": "gemini-3.5-flash",
+  "succeeded_model": "gemini-3.5-flash-lite",
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "gemini-3.5-flash",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+      "http_status": 429,
+      "status": "BUSY_429",
+      "latency_seconds": 1.3338,
+      "error_message": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing deta"
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.6-flash",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+      "http_status": 429,
+      "status": "BUSY_429",
+      "latency_seconds": 1.1184,
+      "error_message": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing deta"
+    },
+    {
+      "attempt": 3,
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "http_status": 200,
+      "status": "SUCCESS",
+      "latency_seconds": 3.8961,
+      "error_message": null
+    }
+  ],
+  "total_latency_seconds": 8.3497,
+  "prompt_sha256": "2f70f7909d92bdddff264d6725f938f731ce3af69653446cbda1cbbfa147d966",
+  "request_sha256": "a8a14444b133d9c8be4ed29462e0e67111759e3032191b4991cb3d3a95560ff7",
+  "response_metadata": {
+    "model_version": "gemini-3.5-flash-lite",
+    "response_id": "49LdaublOvOj694PqbruuQY",
+    "finish_reason": "STOP",
+    "usage_metadata": {
+      "promptTokenCount": 2967,
+      "candidatesTokenCount": 727,
+      "totalTokenCount": 3694,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2967
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "raw_envelope_captured": true,
+  "unstripped_text_captured": true,
+  "reproducibility_disclaimer": "Saved trace and hashes provide execution provenance but do not guarantee bitwise reproducibility across API versions or non-deterministic sampling."
+}

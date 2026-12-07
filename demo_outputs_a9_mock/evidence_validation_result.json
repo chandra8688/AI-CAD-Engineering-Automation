@@ -1,0 +1,4 @@
+{
+  "status": "REJECT",
+  "reason": "Wrong dimension OVERALL_BOUNDING_DIMENSION_X: 120.0 != 100.0"
+}

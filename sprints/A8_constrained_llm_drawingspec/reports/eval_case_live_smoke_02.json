@@ -1,0 +1,210 @@
+{
+  "case_id": "live_smoke_02",
+  "case_name": "Live Gemini MVP Evaluation Case 02",
+  "evaluation_timestamp": "2026-10-25T15:13:14.289771",
+  "request": {
+    "request_id": "REQ-001",
+    "part_name": "A4_Prototype_Reference_Plate",
+    "intent": "Create a manufacturing drawing for the controlled machined plate. Include the primary orthographic views, overall bounding dimensions, mounting-hole information (all 4 holes), pocket information where supported, and the existing prototype title-block information. Use standard metric dimensions.",
+    "drawing_number": "DWG-A8-001",
+    "revision": "B"
+  },
+  "provenance": {
+    "request_file": "sprints/A8_constrained_llm_drawingspec/examples/engineering_request.json",
+    "source_step_file": "sprints/A4_reference_drawing_workflow/outputs/reference_part.step",
+    "step_sha256": "5c2983d12a84b6c2edbeab0e960bfde982cf6bdb65c1da8bcb35683b3aed3b1f",
+    "system_prompt_file": "sprints/A8_constrained_llm_drawingspec/prompts/drawingspec_generation_prompt.md",
+    "system_prompt_sha256": "9536b77e78c6acb507fa5a01326b959e5632179f4553688779b85166caee3d15",
+    "rendered_prompt_sha256": "53a6ad45dd52b9ab738612245380b7e322f116abb26be6fb8c7e5172cccff4b6",
+    "request_payload_sha256": "3c94b31995ad82c999a53a8e6a63be172fc8dee336f5eaa6ce76b6760237831e"
+  },
+  "provider": {
+    "type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "requested_model": "gemini-3.5-flash",
+    "succeeded_model": "gemini-3.5-flash-lite",
+    "attempted_models": [
+      {
+        "attempt": 1,
+        "model": "gemini-3.5-flash",
+        "http_status": 429,
+        "status": "BUSY_429",
+        "latency_seconds": 1.3834
+      },
+      {
+        "attempt": 2,
+        "model": "gemini-3.6-flash",
+        "http_status": 429,
+        "status": "BUSY_429",
+        "latency_seconds": 1.4831
+      },
+      {
+        "attempt": 3,
+        "model": "gemini-3.5-flash-lite",
+        "http_status": 200,
+        "status": "SUCCESS",
+        "latency_seconds": 6.6767
+      }
+    ],
+    "total_latency_seconds": 11.5444,
+    "api_call_succeeded": true,
+    "response_metadata": {
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "O8_dasC-EsCM694PpOubiAc",
+      "finish_reason": "STOP",
+      "usage_metadata": {
+        "promptTokenCount": 3030,
+        "candidatesTokenCount": 1062,
+        "totalTokenCount": 4092,
+        "serviceTier": "standard"
+      }
+    }
+  },
+  "raw_response_status": {
+    "envelope_preserved": true,
+    "unstripped_text_preserved": true,
+    "raw_response_artifact": "demo_outputs_live_smoke_02/raw_model_response.json",
+    "execution_trace_artifact": "demo_outputs_live_smoke_02/provider_execution_trace.json"
+  },
+  "parsed_drawingspec": {
+    "metadata": {
+      "version": "1.0",
+      "part_name": "A4_Prototype_Reference_Plate"
+    },
+    "title_block": {
+      "revision": "B",
+      "drawing_number": "DWG-A8-001",
+      "part_name": "A4_Prototype_Reference_Plate"
+    },
+    "views": [
+      {
+        "view_id": "VIEW_FRONT",
+        "view_type": "orthographic",
+        "direction": [0.0, 0.0, -1.0],
+        "required": true
+      },
+      {
+        "view_id": "VIEW_BOTTOM",
+        "view_type": "orthographic",
+        "direction": [0.0, 1.0, 0.0],
+        "required": true
+      },
+      {
+        "view_id": "VIEW_ISO",
+        "view_type": "isometric",
+        "direction": [1.0, 1.0, 1.0],
+        "required": false
+      }
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "DIM-001",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_X"
+        },
+        "expected_value": 120.0
+      },
+      {
+        "dimension_id": "DIM-002",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_Y"
+        },
+        "expected_value": 80.0
+      },
+      {
+        "dimension_id": "DIM-003",
+        "dimension_type": "linear",
+        "target_view": "VIEW_BOTTOM",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_Z"
+        },
+        "expected_value": 20.0
+      },
+      {
+        "dimension_id": "DIM-004",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "POCKET_LENGTH_X"
+        },
+        "expected_value": 60.0
+      },
+      {
+        "dimension_id": "DIM-005",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "POCKET_WIDTH_Y"
+        },
+        "expected_value": 40.0
+      },
+      {
+        "dimension_id": "DIM-006",
+        "dimension_type": "linear",
+        "target_view": "VIEW_BOTTOM",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "POCKET_DEPTH_Z"
+        },
+        "expected_value": 10.0
+      }
+    ],
+    "callouts": [
+      {
+        "callout_id": "CALL-001",
+        "feature_id": "HOLE-H1",
+        "callout_type": "hole_diameter",
+        "target_view": "VIEW_FRONT",
+        "nominal_size": 10.0,
+        "displayed_text": "4x \u00d810.0 THRU",
+        "automation_status": "PROVEN_IN_A5"
+      }
+    ],
+    "validation_requirements": {
+      "required_views": ["VIEW_FRONT", "VIEW_BOTTOM"],
+      "required_title_block_fields": ["revision", "drawing_number", "part_name"]
+    },
+    "automation_metadata": {
+      "generated_by": "real_llm",
+      "confidence_score": 0.95,
+      "requires_engineer_review": true
+    }
+  },
+  "evidence_validation": {
+    "status": "PASS",
+    "reason": "Evidence consistent",
+    "feature_identity_status": "CORRECT_CANONICAL_ID (HOLE-H1)",
+    "ambiguity_handling": "ESCALATED_TO_REVIEW (requires_engineer_review: true)"
+  },
+  "renderer": {
+    "status": "INVOKED",
+    "renderer_exit_code": 0,
+    "native_fcstd_path": "demo_outputs_live_smoke_02/mechanical_drawing.FCStd",
+    "native_fcstd_size_bytes": 8697,
+    "dxf_export_path": "demo_outputs_live_smoke_02/mechanical_drawing.dxf",
+    "dxf_size_bytes": 28799,
+    "render_validation_report": "demo_outputs_live_smoke_02/render_validation.json",
+    "pipeline_checks_passed": true
+  },
+  "classification": "PASS",
+  "generated_case_artifacts": {
+    "proposed_drawingspec": "demo_outputs_live_smoke_02/proposed_drawingspec.json",
+    "provider_trace": "demo_outputs_live_smoke_02/provider_execution_trace.json",
+    "raw_model_response": "demo_outputs_live_smoke_02/raw_model_response.json",
+    "evidence_validation_result": "demo_outputs_live_smoke_02/evidence_validation_result.json",
+    "mvp_demo_report_json": "demo_outputs_live_smoke_02/mvp_demo_report.json",
+    "mvp_demo_report_md": "demo_outputs_live_smoke_02/mvp_demo_report.md",
+    "render_validation": "demo_outputs_live_smoke_02/render_validation.json",
+    "drawing_fcstd": "demo_outputs_live_smoke_02/mechanical_drawing.FCStd",
+    "drawing_dxf": "demo_outputs_live_smoke_02/mechanical_drawing.dxf"
+  }
+}

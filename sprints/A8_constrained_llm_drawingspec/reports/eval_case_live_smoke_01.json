@@ -1,0 +1,206 @@
+{
+  "case_id": "live_smoke_01",
+  "case_name": "Live Gemini MVP Smoke Test Baseline 01",
+  "evaluation_timestamp": "2026-10-25T14:01:32.990492",
+  "request": {
+    "request_id": "REQ-001",
+    "part_name": "A4_Prototype_Reference_Plate",
+    "intent": "Create a manufacturing drawing for the controlled machined plate. Include the primary orthographic views, overall bounding dimensions, mounting-hole information (all 4 holes), pocket information where supported, and the existing prototype title-block information. Use standard metric dimensions.",
+    "drawing_number": "DWG-A8-001",
+    "revision": "B"
+  },
+  "request_source": {
+    "file": "sprints/A8_constrained_llm_drawingspec/examples/engineering_request.json",
+    "sha256": "3237d6de8f37997224db6e71400799b40766259fb5374a8a61a30e0c73f70087"
+  },
+  "input_step": {
+    "path": "sprints/A4_reference_drawing_workflow/outputs/reference_part.step",
+    "size_bytes": 23134,
+    "sha256": "5c2983d12a84b6c2edbeab0e960bfde982cf6bdb65c1da8bcb35683b3aed3b1f"
+  },
+  "provider": {
+    "type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "configured_model": "gemini-3.5-flash",
+    "candidate_models": [
+      "gemini-3.5-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-flash-latest"
+    ],
+    "exact_model_identifier": "gemini-3.5-flash (configured nominal; exact candidate served not persisted by provider loop)",
+    "is_real_model": true,
+    "available": true,
+    "auth_source": "GEMINI_API_KEY environment variable",
+    "api_call_status": "SUCCESS"
+  },
+  "prompt": {
+    "system_prompt_file": "sprints/A8_constrained_llm_drawingspec/prompts/drawingspec_generation_prompt.md",
+    "system_prompt_git_blob": "aee68f0e8b59c32360253b504a5760ef1d7bca5b",
+    "system_prompt_sha256": "9536b77e78c6acb507fa5a01326b959e5632179f4553688779b85166caee3d15",
+    "llm_provider_script": "sprints/A8_constrained_llm_drawingspec/scripts/llm_provider.py",
+    "llm_provider_sha256": "c553d607544939527ebc5a13d7614399595b9244970bfe5171ce7f9729d82bf4",
+    "generation_config": {
+      "temperature": 0.0,
+      "responseMimeType": "application/json"
+    }
+  },
+  "raw_response": null,
+  "raw_response_preserved": false,
+  "raw_response_status_notes": "The exact raw HTTP response payload from the Gemini API (HTTP headers, usageMetadata/token counts, candidate safetyRatings, finishReason, and unstripped text) was not preserved. RealLLMProvider extracted `text.strip()`, removed markdown fences if present, and saved the result to demo_outputs/proposed_drawingspec.json. Per evaluation criteria, the raw response is not reconstructed or invented.",
+  "parsed_drawingspec": {
+    "metadata": {
+      "version": "1.0",
+      "part_name": "A4_Prototype_Reference_Plate"
+    },
+    "title_block": {
+      "revision": "B",
+      "drawing_number": "DWG-A8-001",
+      "part_name": "A4_Prototype_Reference_Plate"
+    },
+    "views": [
+      {
+        "view_id": "VIEW_FRONT",
+        "view_type": "orthographic",
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "required": true
+      },
+      {
+        "view_id": "VIEW_BOTTOM",
+        "view_type": "orthographic",
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "required": true
+      },
+      {
+        "view_id": "VIEW_ISO",
+        "view_type": "isometric",
+        "direction": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "required": false
+      }
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "DIM-001",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_X"
+        },
+        "expected_value": 120.0
+      },
+      {
+        "dimension_id": "DIM-002",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_Y"
+        },
+        "expected_value": 80.0
+      },
+      {
+        "dimension_id": "DIM-003",
+        "dimension_type": "linear",
+        "target_view": "VIEW_BOTTOM",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_Z"
+        },
+        "expected_value": 20.0
+      },
+      {
+        "dimension_id": "DIM-004",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "POCKET_LENGTH_X"
+        },
+        "expected_value": 60.0
+      },
+      {
+        "dimension_id": "DIM-005",
+        "dimension_type": "linear",
+        "target_view": "VIEW_FRONT",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "POCKET_WIDTH_Y"
+        },
+        "expected_value": 40.0
+      },
+      {
+        "dimension_id": "DIM-006",
+        "dimension_type": "linear",
+        "target_view": "VIEW_BOTTOM",
+        "source_reference": {
+          "type": "semantic",
+          "semantic": "POCKET_DEPTH_Z"
+        },
+        "expected_value": 10.0
+      }
+    ],
+    "callouts": [
+      {
+        "callout_id": "CALLOUT-H1",
+        "feature_id": "H1",
+        "callout_type": "hole_diameter",
+        "target_view": "VIEW_FRONT",
+        "nominal_size": 10.0,
+        "displayed_text": "4x \u00d810.0 THRU",
+        "automation_status": "PROVEN_IN_A5"
+      }
+    ],
+    "validation_requirements": {
+      "required_views": [
+        "VIEW_FRONT",
+        "VIEW_BOTTOM"
+      ],
+      "required_title_block_fields": [
+        "revision",
+        "drawing_number",
+        "part_name"
+      ]
+    },
+    "automation_metadata": {
+      "generated_by": "real_llm",
+      "confidence_score": 0.95,
+      "requires_engineer_review": true
+    }
+  },
+  "evidence_validation": {
+    "status": "REJECT",
+    "reason": "Nonexistent feature: H1",
+    "gate": "Gate 1: Feature existence check"
+  },
+  "renderer_status": "NOT_INVOKED",
+  "classification": "REJECTED",
+  "failure_category": "SEMANTIC_FEATURE_ID_MISMATCH",
+  "observed_rejection_reason": "Nonexistent feature: H1",
+  "execution_summary": {
+    "api_call_succeeded": true,
+    "validation_succeeded": false,
+    "renderer_invoked": false,
+    "safety_preserved": true,
+    "explanation": "The real Gemini API call completed successfully with HTTP 200 and produced syntactically valid DrawingSpec JSON. However, EvidenceValidator rejected the specification at Gate 1 because the model designated the hole feature as 'H1' rather than the canonical identifier 'HOLE-H1'. In accordance with fail-closed safety design, FreeCAD TechDraw rendering was not invoked."
+  },
+  "root_cause": {
+    "description": "Naming convention discrepancy between reference spec evidence and EvidenceValidator expectations.",
+    "evidence_definition": "In reference_part_spec.json, holes are defined in an array as { 'id': 'H1', ... } under geometry.features.holes.",
+    "validator_expectation": "EvidenceValidator builds lookup keys using f'HOLE-{h[\"id\"]}', expecting 'HOLE-H1'.",
+    "model_generation": "The LLM used feature_id: 'H1' from the raw evidence dictionary rather than prefixing it with 'HOLE-'.",
+    "gate_triggered": "Gate 1 (Feature existence check): 'H1' not in {'HOLE-H1', 'HOLE-H2', 'HOLE-H3', 'HOLE-H4'}."
+  }
+}

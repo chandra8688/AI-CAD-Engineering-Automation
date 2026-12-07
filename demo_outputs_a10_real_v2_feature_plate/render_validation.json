@@ -1,0 +1,424 @@
+{
+  "render_validation": [
+    {
+      "requirement_id": "VIEW_TOP",
+      "expected": "Direction (0.0, 0.0, 1.0)",
+      "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_FRONT",
+      "expected": "Direction (0.0, -1.0, 0.0)",
+      "observed": "View created with direction Vector (0.0, -1.0, 0.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_ISO",
+      "expected": "Direction (1.0, -1.0, 1.0)",
+      "observed": "View created with direction Vector (1.0, -1.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "DIM-001",
+      "expected": 100.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_X",
+      "implementation_reference": [
+        "Vertex1",
+        "Vertex7"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex4"
+      ],
+      "rendered_text": "100.00 mm",
+      "measured_value": 100.0,
+      "observed": "Attached successfully; measured 100.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-002",
+      "expected": 60.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Y",
+      "implementation_reference": [
+        "Vertex5",
+        "Vertex10"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex2",
+        "Vertex7"
+      ],
+      "rendered_text": "60.00 mm",
+      "measured_value": 60.0,
+      "observed": "Attached successfully; measured 60.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-003",
+      "expected": 20.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Z",
+      "implementation_reference": [
+        "Vertex4",
+        "Vertex32"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema search (deterministic min-sort on axis 1)",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex0",
+        "Vertex9"
+      ],
+      "rendered_text": "20.00 mm",
+      "measured_value": 20.0,
+      "observed": "Attached successfully; measured 20.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-004",
+      "expected": 18.0,
+      "source": "SLOT_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMin",
+        "Edge13"
+      ],
+      "resolution_method": "Part MIN X edge (bounding box) to locating point of SLOT-S1",
+      "feature_id": "SLOT-S1",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex13"
+      ],
+      "rendered_text": "18.00 mm",
+      "measured_value": 18.0,
+      "observed": "Attached successfully; measured 18.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-005",
+      "expected": 30.0,
+      "source": "SLOT_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMin",
+        "Edge13"
+      ],
+      "resolution_method": "Part MIN Y edge (bounding box) to locating point of SLOT-S1",
+      "feature_id": "SLOT-S1",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex2",
+        "Vertex13"
+      ],
+      "rendered_text": "30.00 mm",
+      "measured_value": 30.0,
+      "observed": "Attached successfully; measured 30.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-006",
+      "expected": 16.0,
+      "source": "SLOT_CENTER_DISTANCE",
+      "implementation_reference": [
+        "Edge13",
+        "Edge15"
+      ],
+      "resolution_method": "End-arc centres of SLOT-S1",
+      "feature_id": "SLOT-S1",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex13",
+        "Vertex16"
+      ],
+      "rendered_text": "16.00 mm",
+      "measured_value": 16.0,
+      "observed": "Attached successfully; measured 16.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-007",
+      "expected": 8.0,
+      "source": "SLOT_WIDTH",
+      "implementation_reference": [
+        "Edge13",
+        "Edge15"
+      ],
+      "resolution_method": "Straight flanks of SLOT-S1 at its end-arc centre nearer the part centre",
+      "feature_id": "SLOT-S1",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex17",
+        "Vertex14"
+      ],
+      "rendered_text": "8.00 mm",
+      "measured_value": 8.0,
+      "observed": "Attached successfully; measured 8.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-008",
+      "expected": 30.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMax",
+        "Edge19"
+      ],
+      "resolution_method": "Part MAX X edge (bounding box) to locating point of HOLE-H2",
+      "feature_id": "HOLE-H2",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex20",
+        "Vertex5"
+      ],
+      "rendered_text": "30.00 mm",
+      "measured_value": 30.0,
+      "observed": "Attached successfully; measured 30.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-009",
+      "expected": 10.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMin",
+        "Edge12"
+      ],
+      "resolution_method": "Part MIN Y edge (bounding box) to locating point of HOLE-H1",
+      "feature_id": "HOLE-H1",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex3",
+        "Vertex10"
+      ],
+      "rendered_text": "10.00 mm",
+      "measured_value": 10.0,
+      "observed": "Attached successfully; measured 10.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-010",
+      "expected": 10.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMax",
+        "Edge19"
+      ],
+      "resolution_method": "Part MAX Y edge (bounding box) to locating point of HOLE-H2",
+      "feature_id": "HOLE-H2",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex20",
+        "Vertex6"
+      ],
+      "rendered_text": "10.00 mm",
+      "measured_value": 10.0,
+      "observed": "Attached successfully; measured 10.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-011",
+      "expected": 24.0,
+      "source": "BOSS_DIAMETER",
+      "implementation_reference": [
+        "Edge45"
+      ],
+      "resolution_method": "Silhouette width of BOSS-B1 at its top face",
+      "feature_id": "BOSS-B1",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex8",
+        "Vertex9"
+      ],
+      "rendered_text": "\u230024.00 mm",
+      "measured_value": 24.0,
+      "observed": "Attached successfully; measured 24.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-012",
+      "expected": 10.0,
+      "source": "BOSS_HEIGHT_Z",
+      "implementation_reference": [
+        "Edge45"
+      ],
+      "resolution_method": "Base to top of BOSS-B1 along its wall",
+      "feature_id": "BOSS-B1",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex10",
+        "Vertex9"
+      ],
+      "note": "Boss height moved to the other wall, clear of the overall height dimension",
+      "rendered_text": "10.00 mm",
+      "measured_value": 10.0,
+      "observed": "Attached successfully; measured 10.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-001",
+      "expected": "2x \u00d86.0 THRU",
+      "source": "HOLE-H1",
+      "implementation_reference": [
+        "Edge12"
+      ],
+      "resolution_method": "Full-circle D=6.0 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge8"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_001",
+        "center": [
+          113.0,
+          124.3333
+        ],
+        "radius": 3.0,
+        "text_anchor": [
+          127.0,
+          94.333
+        ]
+      },
+      "rendered_text": "2x \u23006.00 mm THRU",
+      "measured_value": 6.0,
+      "observed": "Attached successfully; measured 6.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "LAYOUT_SHEET_CLEARANCE",
+      "expected": "All views and annotation text inside frame, clear of title block",
+      "observed": "All clear",
+      "status": "PASS",
+      "source": "Renderer layout QA"
+    },
+    {
+      "requirement_id": "NOTE-001",
+      "expected": 4.0,
+      "source": "corner_chamfer",
+      "feature_id": "corner_chamfers",
+      "displayed_text": "ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45\u00b0",
+      "measured_value": 4.0,
+      "measured_count": 4,
+      "resolution_method": "Corner faces touching two adjacent bounding-box sides",
+      "observed": "Measured 4 corner(s) of size 4 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "TB_revision",
+      "expected": "Present",
+      "observed": "A",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_drawing_number",
+      "expected": "Present",
+      "observed": "DWG-A10-001",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_part_name",
+      "expected": "Present",
+      "observed": "A10_Prototype_Feature_Plate",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    }
+  ],
+  "drawing_summary": {
+    "sheet": "A4 landscape (297 x 210 mm)",
+    "scale": "1:1",
+    "views": [
+      {
+        "view_id": "TOP",
+        "title": "TOP VIEW",
+        "x": 93.0,
+        "y": 144.333,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "plan",
+        "page_box": [
+          43.0,
+          114.333,
+          143.0,
+          174.333
+        ],
+        "title_anchor": [
+          93.0,
+          84.333
+        ]
+      },
+      {
+        "view_id": "FRONT",
+        "title": "FRONT VIEW",
+        "x": 93.0,
+        "y": 43.667,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "elevation",
+        "page_box": [
+          43.0,
+          33.667,
+          143.0,
+          53.667
+        ],
+        "title_anchor": [
+          93.0,
+          26.667
+        ]
+      },
+      {
+        "view_id": "ISO",
+        "title": "ISOMETRIC VIEW",
+        "x": 221.5,
+        "y": 137.5,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "pictorial",
+        "page_box": [
+          168.019,
+          112.751,
+          274.981,
+          162.249
+        ],
+        "title_anchor": [
+          221.5,
+          105.751
+        ]
+      }
+    ],
+    "annotation_status_counts": {
+      "VERIFIED": 14
+    },
+    "annotations_total": 14,
+    "annotations_verified": 14,
+    "all_annotations_verified": true,
+    "has_failures": false,
+    "section_lines": [],
+    "layout_issues": [],
+    "title_block": {
+      "part_name": "A10_Prototype_Feature_Plate",
+      "drawing_number": "DWG-A10-001",
+      "revision": "A",
+      "units": "mm",
+      "scale": "1:1",
+      "status": "PROTOTYPE"
+    },
+    "notes": [
+      "NOTES:",
+      "1. ALL DIMENSIONS IN mm.",
+      "2. THIRD ANGLE PROJECTION.",
+      "3. MATERIAL: Aluminum 6061-T6 (ASSUMED).",
+      "4. ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45\u00b0.",
+      "5. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+    ],
+    "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_feature_plate\\mechanical_drawing.dxf"
+  }
+}

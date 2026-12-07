@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "source_step_file": "stepped_block.step",
+    "step_sha256": "6dfa315359023cc0933455fb6d61fcd4579bc8073a723263d56e7274b451b31c",
+    "timestamp": "2026-12-07T11:12:51.918488"
+  },
+  "engineering_request": {
+    "request_id": "REQ-A9-001",
+    "part_name": "A9_Prototype_Stepped_Block",
+    "intent": "Create a manufacturing drawing for the stepped block component. Include the primary orthographic views, overall bounding dimensions (length 100mm, width 60mm, thickness 40mm), mounting hole callout for HOLE-H1 (diameter 10mm), and prototype title block. Use standard metric dimensions.",
+    "drawing_number": "DWG-A9-001",
+    "revision": "A"
+  },
+  "geometry_observations": {
+    "status": "SUCCESS",
+    "part_name": "stepped_block",
+    "bounding_box": {
+      "length_x": 100.0,
+      "width_y": 60.0,
+      "thickness_z": 40.0
+    },
+    "bounding_box_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "volume_mm3": 178429.2037,
+    "total_circular_edges": 2,
+    "unique_diameters": [
+      10.0
+    ],
+    "holes": [
+      {
+        "diameter": 10.0,
+        "center": [
+          25.0,
+          30.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge8",
+          "Edge13"
+        ]
+      }
+    ],
+    "bosses": [],
+    "hole_count_by_diameter": {
+      "10.0": 1
+    },
+    "holes_d10_count": 1,
+    "hole_sample_centers": [
+      [
+        25.0,
+        30.0,
+        20.0
+      ]
+    ]
+  },
+  "trusted_reference_spec": {
+    "metadata": {
+      "part_name": "A9_Prototype_Stepped_Block",
+      "material_assumption": "Aluminum 6061-T6",
+      "process_assumption": "3-Axis CNC Milling",
+      "description": "Stepped block with single through-hole for generalization testing (Sprint A9)."
+    },
+    "geometry": {
+      "overall": {
+        "length_x": 100.0,
+        "width_y": 60.0,
+        "thickness_z": 40.0
+      },
+      "features": {
+        "steps": [
+          {
+            "step_id": "STEP-1",
+            "type": "lower_step",
+            "length_x": 50.0,
+            "width_y": 60.0,
+            "height_z": 20.0
+          },
+          {
+            "step_id": "STEP-2",
+            "type": "upper_step",
+            "length_x": 50.0,
+            "width_y": 60.0,
+            "height_z": 40.0
+          }
+        ],
+        "holes": [
+          {
+            "id": "H1",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 25.0,
+            "center_y": 30.0,
+            "depth_z": 20.0
+          }
+        ]
+      }
+    },
+    "drawing_requirements": {
+      "views": [
+        {
+          "id": "VIEW_TOP",
+          "projection": "Primary",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "purpose": "Reveal stepped profile and hole position",
+          "nature": "DETERMINISTIC"
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "DIM-001",
+          "type": "overall_length",
+          "value": 100.0,
+          "view": "VIEW_TOP",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_X",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "DIM-002",
+          "type": "overall_width",
+          "value": 60.0,
+          "view": "VIEW_TOP",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_Y",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "DIM-003",
+          "type": "overall_thickness",
+          "value": 40.0,
+          "view": "VIEW_TOP",
+          "semantic": "OVERALL_BOUNDING_DIMENSION_Z",
+          "nature": "DETERMINISTIC"
+        }
+      ],
+      "hole_callouts": [
+        {
+          "id": "CALL-001",
+          "feature_id": "HOLE-H1",
+          "targets": [
+            "H1"
+          ],
+          "representation": "1x \u00d810.0 THRU",
+          "view": "VIEW_TOP",
+          "purpose": "Define mounting hole",
+          "nature": "PROTOTYPE ASSUMPTION"
+        }
+      ]
+    },
+    "cad_measured_ground_truth": {
+      "part_name": "A9_Prototype_Stepped_Block",
+      "bounding_box": {
+        "length_x": 100.0,
+        "width_y": 60.0,
+        "thickness_z": 40.0
+      },
+      "volume_mm3": 178429.2037,
+      "solids_count": 1,
+      "faces_count": 9,
+      "edges_count": 21,
+      "vertices_count": 14,
+      "circular_edges_count": 2,
+      "circular_edges": [
+        {
+          "edge_id": "Edge8",
+          "radius": 5.0,
+          "diameter": 10.0,
+          "center": [
+            25.0,
+            30.0,
+            20.0
+          ]
+        },
+        {
+          "edge_id": "Edge13",
+          "radius": 5.0,
+          "diameter": 10.0,
+          "center": [
+            25.0,
+            30.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  }
+}

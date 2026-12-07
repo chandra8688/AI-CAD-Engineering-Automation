@@ -6,12 +6,107 @@
     "width_y": 80.0,
     "thickness_z": 20.0
   },
+  "bounding_box_origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
   "volume_mm3": 160000.0,
   "total_circular_edges": 16,
   "unique_diameters": [
     10.0,
     20.0
   ],
+  "holes": [
+    {
+      "diameter": 10.0,
+      "center": [
+        15.0,
+        15.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        0.0,
+        20.0
+      ],
+      "edges": [
+        "Edge14",
+        "Edge29"
+      ]
+    },
+    {
+      "diameter": 10.0,
+      "center": [
+        15.0,
+        65.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        0.0,
+        20.0
+      ],
+      "edges": [
+        "Edge16",
+        "Edge31"
+      ]
+    },
+    {
+      "diameter": 10.0,
+      "center": [
+        105.0,
+        15.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        0.0,
+        20.0
+      ],
+      "edges": [
+        "Edge15",
+        "Edge30"
+      ]
+    },
+    {
+      "diameter": 10.0,
+      "center": [
+        105.0,
+        65.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axial_extent": [
+        0.0,
+        20.0
+      ],
+      "edges": [
+        "Edge21",
+        "Edge32"
+      ]
+    }
+  ],
+  "bosses": [],
+  "hole_count_by_diameter": {
+    "10.0": 4
+  },
   "holes_d10_count": 4,
   "hole_sample_centers": [
     [
@@ -20,13 +115,13 @@
       20.0
     ],
     [
-      105.0,
       15.0,
+      65.0,
       20.0
     ],
     [
+      105.0,
       15.0,
-      65.0,
       20.0
     ],
     [

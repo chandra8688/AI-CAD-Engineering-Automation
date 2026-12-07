@@ -1,7 +1,8 @@
 # AI-CAD Engineering Automation — MVP Demonstration Report
 
 **Execution Status:** `SUCCESS`  
-**Timestamp:** `2026-10-25T12:48:05.391752`  
+**Drawing Completeness:** `COMPLETE_VERIFIED`  
+**Timestamp:** `2026-12-07T10:59:31.620361`  
 **LLM Provider Status:** `MOCK` (MockLLMProvider)
 
 ---
@@ -18,7 +19,8 @@ Geometry was extracted directly from the STEP BRep model via FreeCAD OpenCASCADE
 - **Observed Bounding Box:** `120.0 mm (X) × 80.0 mm (Y) × 20.0 mm (Z)`
 - **Volume:** `160,000.00 mm³`
 - **Circular Edges Count:** `16`
-- **Mounting Holes (D=10mm):** `4 holes identified`
+- **Holes (full-circle groups):** `4x D=10.0 mm`
+- **Evidence ↔ STEP consistency:** `CONSISTENT` (8 checks)
 
 ---
 
@@ -29,6 +31,18 @@ Geometry was extracted directly from the STEP BRep model via FreeCAD OpenCASCADE
 - **Mode:** `valid_output`
 - **Provider Note:** Deterministic simulation for pipeline validation. No external API calls made.
 
+### Telemetry & Output Artifacts:
+- **Requested Model:** `N/A`
+- **Succeeded Model:** `mock`
+- **Total Latency:** `0.000s`
+- **Model Version:** `mock-simulation`
+- **Response ID:** `N/A`
+- **Finish Reason:** `STOP`
+- **Token Usage:** `N/A`
+- **Execution Trace Artifact:** `provider_execution_trace.json`
+- **Raw Response Envelope Artifact:** `raw_model_response.json`
+- **Reproducibility Note:** Deterministic simulation mode. No external API calls made.
+
 > **Honesty Declaration:** The LLM operated through the engineering CAD harness. It did not directly become the geometric source of truth.
 
 ---
@@ -37,34 +51,57 @@ Geometry was extracted directly from the STEP BRep model via FreeCAD OpenCASCADE
 - **Validation Status:** `PASS`
 - **Validation Reason:** Evidence consistent
 
-All LLM proposals are verified against CAD ground truth before rendering:
+All proposals are verified against CAD ground truth before rendering:
 1. JSON parse integrity
 2. Feature existence in evidence
-3. Spatial uniqueness check (flags ambiguous identical holes)
-4. Overall bounding dimensions check
-5. Tolerance guard
-6. Topology reference guard (rejects raw Edge/Face names)
+3. Spatial uniqueness (ambiguous identical holes) and position-hint correctness
+4. Callout size / instance-count consistency
+5. Dimension values (overall and pocket) against evidence
+6. Tolerance guard
+7. Topology reference guard (rejects raw Edge/Face/Vertex names)
+8. Unsupported semantic reference guard
+9. View reference integrity
 
 ---
 
 ## 5. Rendered Drawing Artifacts
-- **Native FreeCAD Drawing:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.FCStd`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.FCStd) (`6,740 bytes`)
-- **DXF Vector Export:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.dxf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.dxf) (`9,825 bytes`)
-- **PDF Export Status:** `NOT SUPPORTED HEADLESS — FreeCAD TechDraw PDF requires Qt display (GUI context)`
+- **Native FreeCAD Drawing:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.FCStd`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.FCStd) (`16,790 bytes`)
+- **DXF Vector Export:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.dxf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.dxf) (`59,776 bytes`)
+- **Sheet Preview SVG:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing_sheet.svg`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing_sheet.svg)
+- **Sheet PDF:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing_sheet.pdf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing_sheet.pdf)
+- **Sheet PNG:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing_sheet.png`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing_sheet.png)
+- **PDF Export Status:** `Sheet PDF generated from DXF + template: C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing_sheet.pdf`
+- **Sheet / Scale:** `A4 landscape (297 x 210 mm)` at `1:1`
+- **Views:** `TOP` (1:1), `FRONT` (1:1), `ISO` (1:2)
+- **Annotations verified numerically:** `12/12`
 
-### TechDraw Semantic Resolution & Attachment:
-| Requirement / Item | Target Source | Expected | Observed | Status |
-|---|---|---|---|---|
-| `VIEW_TOP` | `A6 DrawingSpec` | Direction (0.0, 0.0, 1.0) | View created with direction Vector (0.0, 0.0, 1.0) | `PASS` |
-| `DIM-001` | `OVERALL_BOUNDING_DIMENSION_X` | 120.0 | Attached successfully | `NOT_VERIFIED` |
-| `CALL-001` | `HOLE-H1` | 4x Ø10.0 THRU | Feature ref 'HOLE-H1' unresolved | `UNRESOLVED` |
-| `TB_revision` | `DrawingSpec` | Present | B | `PASS` |
-| `TB_drawing_number` | `DrawingSpec` | Present | DWG-A8-001 | `PASS` |
-| `TB_part_name` | `DrawingSpec` | Present | A4_Prototype_Reference_Plate | `PASS` |
+### TechDraw Semantic Resolution, Attachment & Numeric Verification:
+| Requirement / Item | Target Source | View | Expected | Measured | Status |
+|---|---|---|---|---|---|
+| `VIEW_TOP` | `A6 DrawingSpec` |  | Direction (0.0, 0.0, 1.0) | View created with direction Vector (0.0, 0.0, 1.0) | `PASS` |
+| `VIEW_ISO` | `A6 DrawingSpec` |  | Direction (1.0, -1.0, 1.0) | View created with direction Vector (1.0, -1.0, 1.0) | `PASS` |
+| `VIEW_FRONT` | `A6 DrawingSpec` |  | Direction (0.0, -1.0, 0.0) | View created with direction Vector (0.0, -1.0, 0.0) as SECTION A-A through (60.0, 40.0, 15.0) | `PASS` |
+| `DIM-001` | `OVERALL_BOUNDING_DIMENSION_X` | TOP | 120.0 | 120.000 | `VERIFIED` |
+| `DIM-002` | `OVERALL_BOUNDING_DIMENSION_Y` | TOP | 80.0 | 80.000 | `VERIFIED` |
+| `DIM-003` | `OVERALL_BOUNDING_DIMENSION_Z` | FRONT | 20.0 | 20.000 | `VERIFIED` |
+| `DIM-004` | `POCKET_BOUNDING_X` | TOP | 60.0 | 60.000 | `VERIFIED` |
+| `DIM-005` | `POCKET_BOUNDING_Y` | TOP | 40.0 | 40.000 | `VERIFIED` |
+| `DIM-006` | `POCKET_BOUNDING_Z` | FRONT | 10.0 | 10.000 | `VERIFIED` |
+| `DIM-007` | `HOLE_POSITION_X` | TOP | 15.0 | 15.000 | `VERIFIED` |
+| `DIM-008` | `HOLE_POSITION_X` | TOP | 15.0 | 15.000 | `VERIFIED` |
+| `DIM-009` | `HOLE_POSITION_Y` | TOP | 15.0 | 15.000 | `VERIFIED` |
+| `DIM-010` | `HOLE_POSITION_Y` | TOP | 15.0 | 15.000 | `VERIFIED` |
+| `CALL-001` | `HOLE-H1` | TOP | 4x Ø10.0 THRU | 10.000 | `VERIFIED` |
+| `LAYOUT_SHEET_CLEARANCE` | `Renderer layout QA` |  | All views and annotation text inside frame, clear of title block | All clear | `PASS` |
+| `NOTE-001` | `corner_fillet` |  | 10.0 | 10.000 | `VERIFIED` |
+| `TB_revision` | `DrawingSpec` |  | Present | B | `PASS` |
+| `TB_drawing_number` | `DrawingSpec` |  | Present | DWG-A8-001 | `PASS` |
+| `TB_part_name` | `DrawingSpec` |  | Present | A4_Prototype_Reference_Plate | `PASS` |
 
 ---
 
 ## 6. Technical Limitations & Next Steps
-1. **Headless PDF Export:** FreeCAD TechDraw PDF export requires Qt GUI display libraries. In headless CI/CLI environments, the native `.FCStd` document and `.dxf` vector exports are produced. Opening the `.FCStd` in FreeCAD GUI permits immediate PDF export.
-2. **Real LLM Integration:** `RealLLMProvider` is implemented as an extensible plug-in. Exporting `GEMINI_API_KEY` enables real-model generation; in this run, `MockLLMProvider` was used for reproducible, deterministic pipeline execution.
-3. **Pocket Dimensioning:** Pocket depth and width resolution is flagged as `UNRESOLVED` in TechDraw rather than silently guessed.
+1. **PDF Export:** Native TechDraw PDF export requires the FreeCAD GUI. This pipeline produces the native `.FCStd`, the `.dxf`, and a sheet PDF/SVG rebuilt from the DXF geometry plus the A4 template and title block.
+2. **LLM Provider:** `MockLLMProvider` generated this DrawingSpec deterministically from the trusted evidence (no external API call). Use `--provider real` with `GEMINI_API_KEY` for live inference.
+3. **Hidden geometry:** Dimensions whose reference geometry is hidden in every orthographic view (e.g. blind-pocket depth) are reported as `NOT_RENDERABLE`; a section view is required.
+4. **Engineering judgement:** Datums, tolerances and GD&T remain engineer decisions; AI-proposed tolerances are rejected unless escalated for review.

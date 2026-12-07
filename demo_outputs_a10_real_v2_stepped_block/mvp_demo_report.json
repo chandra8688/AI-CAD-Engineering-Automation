@@ -1,0 +1,504 @@
+{
+  "execution_status": "SUCCESS",
+  "drawing_completeness": "COMPLETE_VERIFIED",
+  "timestamp": "2026-12-07T13:04:04.392923",
+  "step_input": {
+    "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A9_generalization\\fixtures\\stepped_block.step",
+    "filename": "stepped_block.step",
+    "size_bytes": 10759,
+    "sha256": "6dfa315359023cc0933455fb6d61fcd4579bc8073a723263d56e7274b451b31c"
+  },
+  "geometry_observations": {
+    "status": "SUCCESS",
+    "part_name": "stepped_block",
+    "bounding_box": {
+      "length_x": 100.0,
+      "width_y": 60.0,
+      "thickness_z": 40.0
+    },
+    "bounding_box_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "volume_mm3": 178429.2037,
+    "total_circular_edges": 2,
+    "unique_diameters": [
+      10.0
+    ],
+    "holes": [
+      {
+        "diameter": 10.0,
+        "center": [
+          25.0,
+          30.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge8",
+          "Edge13"
+        ]
+      }
+    ],
+    "bosses": [],
+    "hole_count_by_diameter": {
+      "10.0": 1
+    },
+    "holes_d10_count": 1,
+    "hole_sample_centers": [
+      [
+        25.0,
+        30.0,
+        20.0
+      ]
+    ]
+  },
+  "evidence_consistency": {
+    "status": "CONSISTENT",
+    "checks": [
+      {
+        "check": "overall.length_x",
+        "evidence": 100.0,
+        "step": 100.0,
+        "ok": true
+      },
+      {
+        "check": "overall.width_y",
+        "evidence": 60.0,
+        "step": 60.0,
+        "ok": true
+      },
+      {
+        "check": "overall.thickness_z",
+        "evidence": 40.0,
+        "step": 40.0,
+        "ok": true
+      },
+      {
+        "check": "hole HOLE-H1",
+        "evidence": [
+          10.0,
+          25.0,
+          30.0
+        ],
+        "step_matches": 1,
+        "ok": true
+      },
+      {
+        "check": "hole count",
+        "evidence": 1,
+        "step": 1,
+        "ok": true
+      }
+    ],
+    "mismatches": []
+  },
+  "llm_provider": {
+    "type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "model_name": "gemini-3.5-flash",
+    "is_real_model": true,
+    "available": true,
+    "note": "Configured via GEMINI_API_KEY"
+  },
+  "llm_execution_trace": {
+    "provider_type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "requested_model": "gemini-3.5-flash",
+    "succeeded_model": "gemini-3.5-flash",
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "gemini-3.5-flash",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "http_status": 200,
+        "status": "SUCCESS",
+        "latency_seconds": 22.9267,
+        "error_message": null
+      }
+    ],
+    "total_latency_seconds": 22.927,
+    "prompt_sha256": "c370af52d2fea92217f892eaeb58fe5c7575de92086a1fb0b4cd899b502e04a8",
+    "request_sha256": "a8a14444b133d9c8be4ed29462e0e67111759e3032191b4991cb3d3a95560ff7",
+    "response_metadata": {
+      "model_version": "gemini-3.6-flash",
+      "response_id": "b2EWa43kAqe5g8UP_rWWkAE",
+      "finish_reason": "STOP",
+      "usage_metadata": {
+        "promptTokenCount": 4045,
+        "candidatesTokenCount": 1327,
+        "totalTokenCount": 8167,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4045
+          }
+        ],
+        "thoughtsTokenCount": 2795,
+        "serviceTier": "standard"
+      }
+    },
+    "raw_envelope_captured": true,
+    "unstripped_text_captured": true,
+    "reproducibility_disclaimer": "Saved trace and hashes provide execution provenance but do not guarantee bitwise reproducibility across API versions or non-deterministic sampling."
+  },
+  "validation_attempts": [
+    {
+      "round": 0,
+      "status": "PASS",
+      "reason": "Evidence consistent",
+      "spec_sha256": "1ccd01cbfb4dfbf6965176a085de8da776991733989cbafe9fdbbee2ae27beae",
+      "succeeded_model": "gemini-3.5-flash"
+    }
+  ],
+  "evidence_validation": {
+    "status": "PASS",
+    "reason": "Evidence consistent"
+  },
+  "rendered_artifacts": {
+    "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_stepped_block\\mechanical_drawing.FCStd",
+    "fcstd_size_bytes": 11901,
+    "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_stepped_block\\mechanical_drawing.dxf",
+    "dxf_size_bytes": 46970,
+    "sheet_preview": {
+      "status": "GENERATED",
+      "svg": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_stepped_block\\mechanical_drawing_sheet.svg",
+      "pdf": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_stepped_block\\mechanical_drawing_sheet.pdf",
+      "png": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_stepped_block\\mechanical_drawing_sheet.png",
+      "primitive_count": 79
+    },
+    "dxf_postprocess": {
+      "status": "REPAIRED",
+      "repaired": [
+        "CALL-001"
+      ],
+      "text_orientation": {
+        "status": "ORIENTED",
+        "dimensions": [
+          "100",
+          "60",
+          "40",
+          "25",
+          "30",
+          "50",
+          "20"
+        ]
+      }
+    },
+    "pdf_status": "Sheet PDF generated from DXF + template: C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_stepped_block\\mechanical_drawing_sheet.pdf"
+  },
+  "drawing_summary": {
+    "sheet": "A4 landscape (297 x 210 mm)",
+    "scale": "1:1",
+    "views": [
+      {
+        "view_id": "TOP",
+        "title": "TOP VIEW",
+        "x": 83.0,
+        "y": 146.333,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "plan",
+        "page_box": [
+          33.0,
+          116.333,
+          133.0,
+          176.333
+        ],
+        "title_anchor": [
+          83.0,
+          86.333
+        ]
+      },
+      {
+        "view_id": "FRONT",
+        "title": "FRONT VIEW",
+        "x": 83.0,
+        "y": 51.667,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "elevation",
+        "page_box": [
+          33.0,
+          31.667,
+          133.0,
+          71.667
+        ],
+        "title_anchor": [
+          83.0,
+          24.667
+        ]
+      },
+      {
+        "view_id": "ISO",
+        "title": "ISOMETRIC VIEW",
+        "x": 216.5,
+        "y": 137.5,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "pictorial",
+        "page_box": [
+          159.345,
+          102.145,
+          273.655,
+          172.855
+        ],
+        "title_anchor": [
+          216.5,
+          95.145
+        ]
+      }
+    ],
+    "annotation_status_counts": {
+      "VERIFIED": 8
+    },
+    "annotations_total": 8,
+    "annotations_verified": 8,
+    "all_annotations_verified": true,
+    "has_failures": false,
+    "section_lines": [],
+    "layout_issues": [],
+    "title_block": {
+      "part_name": "A9_Prototype_Stepped_Block",
+      "drawing_number": "DWG-A9-001",
+      "revision": "A",
+      "units": "mm",
+      "scale": "1:1",
+      "status": "PROTOTYPE"
+    },
+    "notes": [
+      "NOTES:",
+      "1. ALL DIMENSIONS IN mm.",
+      "2. THIRD ANGLE PROJECTION.",
+      "3. MATERIAL: Aluminum 6061-T6 (ASSUMED).",
+      "4. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+    ],
+    "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_v2_stepped_block\\mechanical_drawing.dxf"
+  },
+  "render_validation": [
+    {
+      "requirement_id": "VIEW_TOP",
+      "expected": "Direction (0.0, 0.0, 1.0)",
+      "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_FRONT",
+      "expected": "Direction (0.0, -1.0, 0.0)",
+      "observed": "View created with direction Vector (0.0, -1.0, 0.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_ISO",
+      "expected": "Direction (1.0, -1.0, 1.0)",
+      "observed": "View created with direction Vector (1.0, -1.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "DIM-001",
+      "expected": 100.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_X",
+      "implementation_reference": [
+        "Vertex1",
+        "Vertex13"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex7"
+      ],
+      "rendered_text": "100.00 mm",
+      "measured_value": 100.0,
+      "observed": "Attached successfully; measured 100.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-002",
+      "expected": 60.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Y",
+      "implementation_reference": [
+        "Vertex8",
+        "Vertex9"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex2",
+        "Vertex3"
+      ],
+      "rendered_text": "60.00 mm",
+      "measured_value": 60.0,
+      "observed": "Attached successfully; measured 60.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-003",
+      "expected": 40.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Z",
+      "implementation_reference": [
+        "Vertex14",
+        "Vertex12"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex5",
+        "Vertex4"
+      ],
+      "rendered_text": "40.00 mm",
+      "measured_value": 40.0,
+      "observed": "Attached successfully; measured 40.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-004",
+      "expected": 25.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMin",
+        "Edge8"
+      ],
+      "resolution_method": "Part MIN X edge (bounding box) to locating point of HOLE-H1",
+      "feature_id": "HOLE-H1",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex6"
+      ],
+      "rendered_text": "25.00 mm",
+      "measured_value": 25.0,
+      "observed": "Attached successfully; measured 25.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-005",
+      "expected": 30.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMin",
+        "Edge8"
+      ],
+      "resolution_method": "Part MIN Y edge (bounding box) to locating point of HOLE-H1",
+      "feature_id": "HOLE-H1",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex6"
+      ],
+      "rendered_text": "30.00 mm",
+      "measured_value": 30.0,
+      "observed": "Attached successfully; measured 30.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-006",
+      "expected": 50.0,
+      "source": "STEP_LENGTH_X",
+      "implementation_reference": [
+        "Face2"
+      ],
+      "resolution_method": "X extent of top face Face2 of STEP-1",
+      "feature_id": "STEP-1",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex2"
+      ],
+      "rendered_text": "50.00 mm",
+      "measured_value": 50.0,
+      "observed": "Attached successfully; measured 50.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-007",
+      "expected": 20.0,
+      "source": "STEP_HEIGHT_Z",
+      "implementation_reference": [
+        "Face2"
+      ],
+      "resolution_method": "Part bottom to top face Face2 of STEP-1",
+      "feature_id": "STEP-1",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex0",
+        "Vertex1"
+      ],
+      "rendered_text": "20.00 mm",
+      "measured_value": 20.0,
+      "observed": "Attached successfully; measured 20.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-001",
+      "expected": "1x \u00d810.0 THRU",
+      "source": "HOLE-H1",
+      "implementation_reference": [
+        "Edge8"
+      ],
+      "resolution_method": "Full-circle D=10.0 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge3"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_001",
+        "center": [
+          58.0,
+          146.3333
+        ],
+        "radius": 5.0,
+        "text_anchor": [
+          44.0,
+          96.333
+        ]
+      },
+      "rendered_text": "1x \u230010.00 mm THRU",
+      "measured_value": 10.0,
+      "observed": "Attached successfully; measured 10.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "LAYOUT_SHEET_CLEARANCE",
+      "expected": "All views and annotation text inside frame, clear of title block",
+      "observed": "All clear",
+      "status": "PASS",
+      "source": "Renderer layout QA"
+    },
+    {
+      "requirement_id": "TB_revision",
+      "expected": "Present",
+      "observed": "A",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_drawing_number",
+      "expected": "Present",
+      "observed": "DWG-A9-001",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_part_name",
+      "expected": "Present",
+      "observed": "A9_Prototype_Stepped_Block",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    }
+  ]
+}

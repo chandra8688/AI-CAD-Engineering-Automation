@@ -1,0 +1,66 @@
+{
+  "status": "CONSISTENT",
+  "checks": [
+    {
+      "check": "overall.length_x",
+      "evidence": 100.0,
+      "step": 100.0,
+      "ok": true
+    },
+    {
+      "check": "overall.width_y",
+      "evidence": 60.0,
+      "step": 60.0,
+      "ok": true
+    },
+    {
+      "check": "overall.thickness_z",
+      "evidence": 20.0,
+      "step": 20.0,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H1",
+      "evidence": [
+        6.0,
+        70.0,
+        10.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H2",
+      "evidence": [
+        6.0,
+        70.0,
+        50.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole count",
+      "evidence": 2,
+      "step": 2,
+      "ok": true
+    },
+    {
+      "check": "boss BOSS-B1",
+      "evidence": [
+        24.0,
+        70.0,
+        30.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "boss count",
+      "evidence": 1,
+      "step": 1,
+      "ok": true
+    }
+  ],
+  "mismatches": []
+}

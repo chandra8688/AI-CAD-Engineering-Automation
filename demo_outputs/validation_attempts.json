@@ -1,0 +1,9 @@
+[
+  {
+    "round": 0,
+    "status": "PASS",
+    "reason": "Evidence consistent",
+    "spec_sha256": "b1e436f0b919962cc893906db1fc3af750f48e39bd8d645e99b902f30a9d9fe6",
+    "succeeded_model": "mock"
+  }
+]

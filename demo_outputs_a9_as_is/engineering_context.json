@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "source_step_file": "stepped_block.step",
+    "step_sha256": "6dfa315359023cc0933455fb6d61fcd4579bc8073a723263d56e7274b451b31c",
+    "timestamp": "2026-10-25T15:28:09.989107"
+  },
+  "engineering_request": {
+    "request_id": "REQ-001",
+    "part_name": "A4_Prototype_Reference_Plate",
+    "intent": "Create a manufacturing drawing for the controlled machined plate. Include the primary orthographic views, overall bounding dimensions, mounting-hole information (all 4 holes), pocket information where supported, and the existing prototype title-block information. Use standard metric dimensions.",
+    "drawing_number": "DWG-A8-001",
+    "revision": "B"
+  },
+  "geometry_observations": {
+    "status": "SUCCESS",
+    "part_name": "stepped_block",
+    "bounding_box": {
+      "length_x": 100.0,
+      "width_y": 60.0,
+      "thickness_z": 40.0
+    },
+    "volume_mm3": 178429.2037,
+    "total_circular_edges": 2,
+    "unique_diameters": [
+      10.0
+    ],
+    "holes_d10_count": 1,
+    "hole_sample_centers": []
+  },
+  "trusted_reference_spec": {
+    "metadata": {
+      "part_name": "A4_Prototype_Reference_Plate",
+      "material_assumption": "Aluminum 6061-T6",
+      "process_assumption": "3-Axis CNC Milling",
+      "description": "Controlled prototype mechanical part for reference drawing workflow."
+    },
+    "geometry": {
+      "overall": {
+        "length_x": 120.0,
+        "width_y": 80.0,
+        "thickness_z": 20.0
+      },
+      "features": {
+        "corner_fillets": {
+          "type": "fillet",
+          "radius": 10.0,
+          "edges": "4 outer vertical edges"
+        },
+        "pocket_1": {
+          "type": "blind_pocket",
+          "length_x": 60.0,
+          "width_y": 40.0,
+          "depth_z": 10.0,
+          "center_x": 60.0,
+          "center_y": 40.0,
+          "corner_radius": 5.0
+        },
+        "holes": [
+          {
+            "id": "H1",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 15.0,
+            "center_y": 15.0
+          },
+          {
+            "id": "H2",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 105.0,
+            "center_y": 15.0
+          },
+          {
+            "id": "H3",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 15.0,
+            "center_y": 65.0
+          },
+          {
+            "id": "H4",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 105.0,
+            "center_y": 65.0
+          }
+        ]
+      }
+    },
+    "drawing_requirements": {
+      "views": [
+        {
+          "id": "VIEW_FRONT",
+          "projection": "Primary",
+          "direction": "Looking down -Z axis",
+          "purpose": "Reveal primary profile, pocket, and hole positions",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "VIEW_BOTTOM",
+          "projection": "Secondary",
+          "direction": "Looking +Y axis (side view)",
+          "purpose": "Reveal thickness and blind pocket depth",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "VIEW_ISO",
+          "projection": "Isometric",
+          "direction": "Iso",
+          "purpose": "Quick human visualization of the part",
+          "nature": "PROTOTYPE ASSUMPTION"
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "DIM-001",
+          "type": "overall_length",
+          "value": 120.0,
+          "view": "VIEW_FRONT",
+          "purpose": "Overall stock bounding",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "DIM-002",
+          "type": "overall_width",
+          "value": 80.0,
+          "view": "VIEW_FRONT",
+          "purpose": "Overall stock bounding",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "DIM-003",
+          "type": "overall_thickness",
+          "value": 20.0,
+          "view": "VIEW_BOTTOM",
+          "purpose": "Overall stock thickness",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "DIM-004",
+          "type": "pocket_length",
+          "value": 60.0,
+          "view": "VIEW_FRONT",
+          "purpose": "Pocket bounding",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "DIM-005",
+          "type": "pocket_width",
+          "value": 40.0,
+          "view": "VIEW_FRONT",
+          "purpose": "Pocket bounding",
+          "nature": "DETERMINISTIC"
+        },
+        {
+          "id": "DIM-006",
+          "type": "pocket_depth",
+          "value": 10.0,
+          "view": "VIEW_BOTTOM",
+          "purpose": "Pocket blind depth",
+          "nature": "DETERMINISTIC"
+        }
+      ],
+      "hole_callouts": [
+        {
+          "id": "CALLOUT-H1",
+          "targets": [
+            "H1",
+            "H2",
+            "H3",
+            "H4"
+          ],
+          "representation": "4x \u00c3\u02dc10.0 THRU",
+          "view": "VIEW_FRONT",
+          "purpose": "Define mounting holes",
+          "nature": "PROTOTYPE ASSUMPTION"
+        }
+      ],
+      "datum_assumptions": [
+        {
+          "id": "DATUM-A",
+          "target": "Bottom face (Z=0)",
+          "purpose": "Primary resting plane for milling",
+          "nature": "PROTOTYPE_ENGINEERING_ASSUMPTION"
+        }
+      ]
+    }
+  }
+}

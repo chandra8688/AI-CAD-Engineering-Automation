@@ -1,0 +1,19 @@
+{
+  "provider_type": "MOCK",
+  "provider_name": "MockLLMProvider",
+  "requested_model": null,
+  "succeeded_model": "mock",
+  "attempts": [],
+  "total_latency_seconds": 0.0,
+  "prompt_sha256": null,
+  "request_sha256": "1c8c0c171d566b92974957c7562df9b0c92d4edd9df4de677ec3b657398a874c",
+  "response_metadata": {
+    "model_version": "mock-simulation",
+    "response_id": null,
+    "finish_reason": "STOP",
+    "usage_metadata": null
+  },
+  "raw_envelope_captured": false,
+  "unstripped_text_captured": true,
+  "reproducibility_disclaimer": "Deterministic simulation mode. No external API calls made."
+}

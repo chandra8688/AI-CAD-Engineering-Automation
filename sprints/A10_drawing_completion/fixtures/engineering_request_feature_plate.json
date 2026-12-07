@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-A10-001",
+  "part_name": "A10_Prototype_Feature_Plate",
+  "intent": "Create a manufacturing drawing for the feature plate: orthographic views, overall dimensions, boss size/height/position, slot size and position, hole callout and positions, and the corner chamfer.",
+  "drawing_number": "DWG-A10-001",
+  "revision": "A"
+}

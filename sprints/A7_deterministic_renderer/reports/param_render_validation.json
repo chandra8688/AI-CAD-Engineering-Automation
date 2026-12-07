@@ -2,21 +2,21 @@
   "render_validation": [
     {
       "requirement_id": "VIEW_FRONT",
-      "expected": "Direction (0, 0, 1)",
+      "expected": "Direction (0.0, 0.0, 1.0)",
       "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
       "status": "PASS",
       "source": "A6 DrawingSpec"
     },
     {
       "requirement_id": "VIEW_BOTTOM",
-      "expected": "Direction (0, -1, 0)",
+      "expected": "Direction (0.0, -1.0, 0.0)",
       "observed": "View created with direction Vector (0.0, -1.0, 0.0)",
       "status": "PASS",
       "source": "A6 DrawingSpec"
     },
     {
       "requirement_id": "VIEW_ISOMETRIC",
-      "expected": "Direction (1, 1, 1)",
+      "expected": "Direction (1.0, 1.0, 1.0)",
       "observed": "View created with direction Vector (1.0, 1.0, 1.0)",
       "status": "PASS",
       "source": "A6 DrawingSpec"
@@ -24,63 +24,108 @@
     {
       "requirement_id": "DIM-001",
       "expected": 120.0,
-      "observed": "Attached successfully",
-      "status": "NOT_VERIFIED",
       "source": "OVERALL_BOUNDING_DIMENSION_X",
       "implementation_reference": [
-        "Vertex1",
+        "Vertex2",
         "Vertex10"
-      ]
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex0",
+        "Vertex9"
+      ],
+      "rendered_text": "150.00 mm",
+      "measured_value": 150.0,
+      "observed": "Attached; measured 150.000 mm != expected 120.0",
+      "status": "MISMATCH"
     },
     {
       "requirement_id": "DIM-002",
       "expected": 80.0,
-      "observed": "Attached successfully",
-      "status": "NOT_VERIFIED",
       "source": "OVERALL_BOUNDING_DIMENSION_Y",
       "implementation_reference": [
         "Vertex5",
         "Vertex7"
-      ]
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex2",
+        "Vertex4"
+      ],
+      "rendered_text": "80.00 mm",
+      "measured_value": 80.0,
+      "observed": "Attached successfully; measured 80.000 mm",
+      "status": "VERIFIED"
     },
     {
       "requirement_id": "DIM-003",
       "expected": 20.0,
-      "observed": "Attached successfully",
-      "status": "NOT_VERIFIED",
       "source": "OVERALL_BOUNDING_DIMENSION_Z",
       "implementation_reference": [
-        "Vertex1",
+        "Vertex20",
+        "Vertex7"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "BOTTOM",
+      "view_reference": [
+        "Vertex3",
         "Vertex2"
-      ]
+      ],
+      "rendered_text": "20.00 mm",
+      "measured_value": 20.0,
+      "observed": "Attached successfully; measured 20.000 mm",
+      "status": "VERIFIED"
     },
     {
       "requirement_id": "DIM-004",
       "expected": 60.0,
       "observed": "Semantic ref 'POCKET_BOUNDING_X' unresolved",
       "status": "UNRESOLVED",
-      "source": "POCKET_BOUNDING_X"
+      "source": "POCKET_BOUNDING_X",
+      "detail": "No single pocket described in trusted evidence"
     },
     {
       "requirement_id": "DIM-005",
       "expected": 40.0,
       "observed": "Semantic ref 'POCKET_BOUNDING_Y' unresolved",
       "status": "UNRESOLVED",
-      "source": "POCKET_BOUNDING_Y"
+      "source": "POCKET_BOUNDING_Y",
+      "detail": "No single pocket described in trusted evidence"
     },
     {
       "requirement_id": "DIM-006",
       "expected": 10.0,
       "observed": "Semantic ref 'POCKET_BOUNDING_Z' unresolved",
       "status": "UNRESOLVED",
-      "source": "POCKET_BOUNDING_Z"
+      "source": "POCKET_BOUNDING_Z",
+      "detail": "No single pocket described in trusted evidence"
     },
     {
       "requirement_id": "CALL-001",
-      "expected": "4x \u00c3\u02dc10.0 THRU",
+      "expected": "4x \u00d810.0 THRU",
       "observed": "Feature ref 'HOLE-H1' unresolved",
       "status": "UNRESOLVED",
-      "source": "HOLE-H1"
+      "source": "HOLE-H1",
+      "resolution_status": "AMBIGUOUS",
+      "detail": "Found 4 identical holes. Spatial context required."
+    },
+    {
+      "requirement_id": "LAYOUT_SHEET_CLEARANCE",
+      "expected": "All views and annotation text inside frame, clear of title block",
+      "observed": "View BOTTOM overlaps the title block: [19.0, 39.667, 169.0, 59.667]; DIM-003 text at (14.0, 49.667) is off-sheet or in the title block",
+      "status": "FAIL",
+      "source": "Renderer layout QA"
+    },
+    {
+      "requirement_id": "NOTE-01",
+      "expected": null,
+      "source": null,
+      "feature_id": null,
+      "displayed_text": null,
+      "observed": "Unsupported note type None",
+      "status": "UNRESOLVED"
     },
     {
       "requirement_id": "TB_revision",
@@ -103,5 +148,97 @@
       "status": "PASS",
       "source": "DrawingSpec"
     }
-  ]
+  ],
+  "drawing_summary": {
+    "sheet": "A4 landscape (297 x 210 mm)",
+    "scale": "1:1",
+    "views": [
+      {
+        "view_id": "FRONT",
+        "title": "FRONT VIEW",
+        "x": 94.0,
+        "y": 142.333,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "plan",
+        "page_box": [
+          19.0,
+          102.333,
+          169.0,
+          182.333
+        ],
+        "title_anchor": [
+          94.0,
+          87.333
+        ]
+      },
+      {
+        "view_id": "BOTTOM",
+        "title": "BOTTOM VIEW",
+        "x": 94.0,
+        "y": 49.667,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "elevation",
+        "page_box": [
+          19.0,
+          39.667,
+          169.0,
+          59.667
+        ],
+        "title_anchor": [
+          94.0,
+          32.667
+        ]
+      },
+      {
+        "view_id": "ISOMETRIC",
+        "title": "ISOMETRIC VIEW",
+        "x": 234.5,
+        "y": 137.5,
+        "scale": "1:2",
+        "scale_value": 0.5,
+        "kind": "pictorial",
+        "page_box": [
+          195.235,
+          119.822,
+          273.765,
+          155.178
+        ],
+        "title_anchor": [
+          234.5,
+          112.822
+        ]
+      }
+    ],
+    "annotation_status_counts": {
+      "MISMATCH": 1,
+      "VERIFIED": 2,
+      "UNRESOLVED": 5
+    },
+    "annotations_total": 8,
+    "annotations_verified": 2,
+    "all_annotations_verified": false,
+    "has_failures": true,
+    "section_lines": [],
+    "layout_issues": [
+      "View BOTTOM overlaps the title block: [19.0, 39.667, 169.0, 59.667]",
+      "DIM-003 text at (14.0, 49.667) is off-sheet or in the title block"
+    ],
+    "title_block": {
+      "part_name": "A4_Prototype_Reference_Plate",
+      "drawing_number": "DWG-A4-001",
+      "revision": "A",
+      "units": "mm",
+      "scale": "1:1",
+      "status": "PROTOTYPE"
+    },
+    "notes": [
+      "NOTES:",
+      "1. ALL DIMENSIONS IN mm.",
+      "2. THIRD ANGLE PROJECTION.",
+      "3. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+    ],
+    "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A7_deterministic_renderer\\tests\\..\\outputs\\a7_param_test.dxf"
+  }
 }

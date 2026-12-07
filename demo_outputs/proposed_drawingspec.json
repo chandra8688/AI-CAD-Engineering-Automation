@@ -1,12 +1,17 @@
 {
   "metadata": {
     "version": "1.0",
-    "part_name": "A4_Prototype_Reference_Plate"
+    "part_name": "A4_Prototype_Reference_Plate",
+    "units": "mm",
+    "material_assumption": "Aluminum 6061-T6",
+    "process_assumption": "3-Axis CNC Milling"
   },
   "title_block": {
-    "revision": "B",
+    "part_name": "A4_Prototype_Reference_Plate",
     "drawing_number": "DWG-A8-001",
-    "part_name": "A4_Prototype_Reference_Plate"
+    "revision": "B",
+    "units": "mm",
+    "status": "PROTOTYPE"
   },
   "views": [
     {
@@ -18,18 +23,146 @@
         1.0
       ],
       "required": true
+    },
+    {
+      "view_id": "FRONT",
+      "view_type": "orthographic",
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "required": true
+    },
+    {
+      "view_id": "ISO",
+      "view_type": "isometric",
+      "direction": [
+        1.0,
+        -1.0,
+        1.0
+      ],
+      "required": false
     }
   ],
   "dimensions": [
     {
       "dimension_id": "DIM-001",
-      "dimension_type": "linear",
+      "dimension_type": "overall_length",
       "target_view": "TOP",
       "source_reference": {
         "type": "semantic",
         "semantic": "OVERALL_BOUNDING_DIMENSION_X"
       },
-      "expected_value": 120.0
+      "expected_value": 120.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-002",
+      "dimension_type": "overall_width",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "OVERALL_BOUNDING_DIMENSION_Y"
+      },
+      "expected_value": 80.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-003",
+      "dimension_type": "overall_thickness",
+      "target_view": "FRONT",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "OVERALL_BOUNDING_DIMENSION_Z"
+      },
+      "expected_value": 20.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-004",
+      "dimension_type": "pocket_length",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "POCKET_BOUNDING_X"
+      },
+      "expected_value": 60.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-005",
+      "dimension_type": "pocket_width",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "POCKET_BOUNDING_Y"
+      },
+      "expected_value": 40.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-006",
+      "dimension_type": "pocket_depth",
+      "target_view": "FRONT",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "POCKET_BOUNDING_Z"
+      },
+      "expected_value": 10.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-007",
+      "dimension_type": "hole_position_x",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "HOLE_POSITION_X",
+        "feature_id": "HOLE-H3",
+        "datum": "MIN"
+      },
+      "expected_value": 15.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-008",
+      "dimension_type": "hole_position_x",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "HOLE_POSITION_X",
+        "feature_id": "HOLE-H4",
+        "datum": "MAX"
+      },
+      "expected_value": 15.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-009",
+      "dimension_type": "hole_position_y",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "HOLE_POSITION_Y",
+        "feature_id": "HOLE-H1",
+        "datum": "MIN"
+      },
+      "expected_value": 15.0,
+      "units": "mm"
+    },
+    {
+      "dimension_id": "DIM-010",
+      "dimension_type": "hole_position_y",
+      "target_view": "TOP",
+      "source_reference": {
+        "type": "semantic",
+        "semantic": "HOLE_POSITION_Y",
+        "feature_id": "HOLE-H3",
+        "datum": "MAX"
+      },
+      "expected_value": 15.0,
+      "units": "mm"
     }
   ],
   "callouts": [
@@ -40,12 +173,32 @@
       "target_view": "TOP",
       "nominal_size": 10.0,
       "displayed_text": "4x \u00d810.0 THRU",
-      "automation_status": "PROVEN_IN_A5"
+      "applies_to": [
+        "HOLE-H1",
+        "HOLE-H2",
+        "HOLE-H3",
+        "HOLE-H4"
+      ],
+      "position_hint": {
+        "center_x": 15.0,
+        "center_y": 15.0
+      }
+    }
+  ],
+  "notes": [
+    {
+      "note_type": "corner_fillet",
+      "feature_id": "corner_fillets",
+      "size": 10.0,
+      "count": 4,
+      "displayed_text": "ALL 4 OUTER VERTICAL CORNERS R10",
+      "note_id": "NOTE-001"
     }
   ],
   "validation_requirements": {
     "required_views": [
-      "TOP"
+      "TOP",
+      "FRONT"
     ],
     "required_title_block_fields": [
       "revision",

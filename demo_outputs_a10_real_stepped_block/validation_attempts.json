@@ -1,0 +1,9 @@
+[
+  {
+    "round": 0,
+    "status": "PASS",
+    "reason": "Evidence consistent",
+    "spec_sha256": "cc2058a6d332df6f3b3d867f60b909af2ebfce915ed5d534e0215e7106ee7823",
+    "succeeded_model": "gemini-3.5-flash-lite"
+  }
+]

@@ -51,7 +51,9 @@ class TestA7Renderer(unittest.TestCase):
         
         # Check dimensions
         dim1 = [r for r in results if r["requirement_id"] == "DIM-001"][0]
-        self.assertEqual(dim1["status"], "NOT_VERIFIED") # attached, but measure not verified headless
+        # A10: dimensions are bound to projected 2D geometry and measured numerically
+        self.assertEqual(dim1["status"], "VERIFIED")
+        self.assertAlmostEqual(dim1["measured_value"], 120.0, places=3)
         self.assertIn("implementation_reference", dim1)
         
         # Check safe fail for pockets
@@ -107,7 +109,10 @@ class TestA7Renderer(unittest.TestCase):
         # Implementation reference should still be found, even though vertices might have moved
         results = val["render_validation"]
         dim1 = [r for r in results if r["requirement_id"] == "DIM-001"][0]
-        self.assertEqual(dim1["status"], "NOT_VERIFIED")
+        # The part is now 150 mm long but the spec still says 120: the renderer must
+        # attach the dimension and flag the numeric mismatch instead of passing it.
+        self.assertEqual(dim1["status"], "MISMATCH")
+        self.assertAlmostEqual(dim1["measured_value"], 150.0, places=3)
         self.assertIn("implementation_reference", dim1)
         self.assertEqual(len(dim1["implementation_reference"]), 2)
 

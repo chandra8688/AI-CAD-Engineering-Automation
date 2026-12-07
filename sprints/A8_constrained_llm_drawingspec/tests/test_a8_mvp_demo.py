@@ -197,49 +197,56 @@ class TestA8MVPDemo(unittest.TestCase):
                 cur_dim[code_str] = val
 
         self.assertGreater(len(dim_entities), 0, "At least one DIMENSION entity must be present")
-        dim = dim_entities[0]
-        self.assertEqual(dim.get("1"), "120", "Dimension text must be 120 mm")
+        dims_120 = [d for d in dim_entities if d.get("1") == "120"]
+        self.assertEqual(len(dims_120), 1, "Exactly one overall-length dimension reading 120 must be present")
+        dim = dims_120[0]
 
-        # In A4 Landscape template:
-        # Drawing area left of title block: X in [15.0, 157.0]
-        # Inner sheet boundary: X in [15.0, 282.0], Y in [15.0, 195.0]
-        # Title block occupies: X in [157.0, 282.0], Y in [15.0, 50.0]
-        x1 = float(dim["13"])
-        x2 = float(dim["14"])
-        self.assertAlmostEqual(x2 - x1, 120.0, places=1, msg="Measured distance must be 120 mm")
+        # A4 landscape template (page mm, Y up):
+        #   inner frame  X in [15, 282], Y in [15, 195]
+        #   title block  X in [157, 282], Y in [15, 50]
+        # View placement is computed by the renderer layout engine, so the checks are
+        # layout-relative invariants instead of fixed coordinates.
+        FRAME = (15.0, 15.0, 282.0, 195.0)
+        TITLE = (157.0, 15.0, 282.0, 50.0)
 
-        # Verify extension line endpoint clearances
-        self.assertGreaterEqual(x1, 15.0, "Left dimension endpoint penetrates left sheet border")
-        self.assertLessEqual(x2, 157.0, "Right dimension endpoint penetrates title block")
-        self.assertGreaterEqual(x1 - 15.0, 10.0, "Left border clearance must be >= 10 mm")
-        self.assertGreaterEqual(157.0 - x2, 10.0, "Title block clearance must be >= 10 mm")
+        def inside_frame(x, y):
+            return FRAME[0] < x < FRAME[2] and FRAME[1] < y < FRAME[3]
 
-        # Regression check: verify actual dimension text placement (DXF Group 11/21)
-        # Prevents text label from being pushed outside sheet border or into title block
-        text_x = float(dim.get("11", 0.0))
-        text_y = float(dim.get("21", 0.0))
-        dim_line_x = float(dim.get("10", 0.0))
-        dim_line_y = float(dim.get("20", 0.0))
+        def in_title_block(x, y):
+            return TITLE[0] <= x <= TITLE[2] and TITLE[1] <= y <= TITLE[3]
 
-        # 1. Text label must be centered horizontally between extension lines (X=26..146, mid=86)
+        x1, y1 = float(dim["13"]), float(dim["23"])
+        x2, y2 = float(dim["14"]), float(dim["24"])
+        self.assertAlmostEqual(abs(x2 - x1), 120.0, places=1, msg="Measured distance must be 120 mm")
+        self.assertAlmostEqual(y1, y2, places=3, msg="Horizontal dimension extension points share Y")
+
+        text_x, text_y = float(dim["11"]), float(dim["21"])
+        dim_line_x, dim_line_y = float(dim["10"]), float(dim["20"])
+
+        # 1. Text and dimension line centred between the extension lines
         expected_mid_x = (x1 + x2) / 2.0
         self.assertAlmostEqual(text_x, expected_mid_x, places=0,
-                               msg=f"Dimension text X ({text_x}) must be centered between extension lines ({expected_mid_x})")
+                               msg=f"Dimension text X ({text_x}) must be centered ({expected_mid_x})")
         self.assertAlmostEqual(dim_line_x, expected_mid_x, places=0,
                                msg=f"Dimension line X ({dim_line_x}) must be centered ({expected_mid_x})")
 
-        # 2. Text label and dimension line must stay strictly inside sheet drawing area
-        self.assertGreater(text_x, 15.0, "Dimension text X must be inside left sheet border")
-        self.assertLess(text_x, 157.0, "Dimension text X must not extend into title block or beyond right sheet border")
-        self.assertGreater(dim_line_x, 15.0, "Dimension line defpoint X must be inside left sheet border")
-        self.assertLess(dim_line_x, 157.0, "Dimension line defpoint X must not extend beyond sheet or into title block")
+        # 2. Every point inside the frame and clear of the title block
+        for label, (px, py) in {"ext1": (x1, y1), "ext2": (x2, y2), "text": (text_x, text_y),
+                                "dim_line": (dim_line_x, dim_line_y)}.items():
+            self.assertTrue(inside_frame(px, py), f"{label} ({px}, {py}) must lie inside the sheet frame")
+            self.assertFalse(in_title_block(px, py), f"{label} ({px}, {py}) must not enter the title block")
+        self.assertGreaterEqual(min(x1, x2) - FRAME[0], 10.0, "Left border clearance must be >= 10 mm")
 
-        # 3. Vertical placement must stay clear of both part outline (bottom at Y=90) and title block (top at Y=50)
-        self.assertGreater(text_y, 50.0, "Dimension text Y must be above title block top edge")
-        self.assertLess(text_y, 90.0, "Dimension text Y must be below part bottom outline")
-        self.assertGreater(dim_line_y, 50.0, "Dimension line Y must be above title block top edge")
-        self.assertLess(dim_line_y, 90.0, "Dimension line Y must be below part bottom outline")
+        # 3. Dimension line is offset from the measured edge (not drawn on the outline)
+        self.assertGreaterEqual(abs(dim_line_y - y1), 5.0,
+                                "Dimension line must be offset at least 5 mm from the part outline")
 
+        # 4. The renderer's own layout QA must agree
+        with open(os.path.join(self.test_dir, "render_validation.json"), "r", encoding="utf-8") as f:
+            render = json.load(f)
+        layout = [r for r in render["render_validation"] if r["requirement_id"] == "LAYOUT_SHEET_CLEARANCE"]
+        self.assertEqual(len(layout), 1)
+        self.assertEqual(layout[0]["status"], "PASS", layout[0])
 
 if __name__ == "__main__":
     unittest.main()

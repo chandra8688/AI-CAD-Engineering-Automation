@@ -1,0 +1,112 @@
+{
+  "milestone": "A9 — Geometry Generalization Prototype",
+  "status": "COMPLETED",
+  "decision": "GO",
+  "timestamp": "2026-10-25T15:35:00",
+  "summary": {
+    "objective": "Determine whether the existing STEP-to-DrawingSpec-to-FreeCAD pipeline can process one genuinely different STEP geometry.",
+    "component_tested": "A9_Prototype_Stepped_Block (Stepped Block with D=10.0mm mounting through-hole)",
+    "overall_dimensions": {
+      "length_x": 100.0,
+      "width_y": 60.0,
+      "thickness_z": 40.0
+    },
+    "gross_volume_mm3": 180000.0,
+    "net_volume_mm3": 178429.2037,
+    "hole_count": 1,
+    "hole_diameter": 10.0
+  },
+  "supported_assumptions": [
+    {
+      "stage": "Stage 2: Deterministic Geometry Inspection",
+      "status": "SUPPORTED",
+      "finding": "BRep solid bounding box (X=100.0, Y=60.0, Z=40.0), net volume (178,429.2037 mm³), and circular edge count (2) were deterministically extracted from STEP without error."
+    },
+    {
+      "stage": "Stage 4: LLM DrawingSpec Generation",
+      "status": "SUPPORTED",
+      "finding": "RealLLMProvider (Gemini fallback to gemini-3.5-flash-lite) correctly interpreted the new engineering request and observed geometry, proposing accurate dimensions (100.0, 60.0, 40.0) and canonical feature ID (HOLE-H1) matching the stepped block."
+    },
+    {
+      "stage": "Stage 5: EvidenceValidator",
+      "status": "SUPPORTED",
+      "finding": "When provided the matching ground-truth specification, EvidenceValidator verified dimension consistency, unique feature identity, and passed with 'Evidence consistent'. When provided mismatched evidence, it strictly failed closed."
+    },
+    {
+      "stage": "Stage 6: Deterministic TechDraw Renderer",
+      "status": "SUPPORTED (Orthogonal Extrema & Drawing Generation)",
+      "finding": "Renderer safely resolved orthogonal BBox extrema pairs on the non-planar stepped block for OVERALL_BOUNDING_DIMENSION_X (Vertex1, Vertex13), OVERALL_BOUNDING_DIMENSION_Y (Vertex8, Vertex9), and OVERALL_BOUNDING_DIMENSION_Z (Vertex14, Vertex12). Generated native mechanical_drawing.FCStd (7,403 bytes) and mechanical_drawing.dxf (12,064 bytes)."
+    }
+  ],
+  "actual_limitations_and_assumptions": [
+    {
+      "component": "extract_step_geometry() (run_mvp_demo.py)",
+      "limitation": "ZMax Hole Center Assumption",
+      "evidence": "Filter requires c['center'][2] == round(float(bb.ZLength), 2). For holes on stepped features or lower flanges (Z=20 when ZMax=40), hole_sample_centers returns [] despite hole count being accurately detected.",
+      "severity": "MODERATE_FUNCTIONAL"
+    },
+    {
+      "component": "MockLLMProvider (llm_provider.py)",
+      "limitation": "Hardcoded A4 Plate Specification",
+      "evidence": "MockLLMProvider returns hardcoded part_name 'A4_Prototype_Reference_Plate' and X=120.0 regardless of input context, immediately failing Gate 3 of EvidenceValidator (120.0 != 100.0).",
+      "severity": "MOCK_ONLY_LIMITATION"
+    },
+    {
+      "component": "run_mvp_demo.py CLI & Signature",
+      "limitation": "Hardcoded Reference Spec Path",
+      "evidence": "evidence_path previously defaulted unconditionally to A4_EXAMPLES/reference_part_spec.json without CLI flag. Resolved by parameterizing evidence_path (with A4 default) to allow explicit fixture evidence.",
+      "severity": "RESOLVED_PARAMETERIZATION"
+    },
+    {
+      "component": "DeterministicRenderer (renderer.py)",
+      "limitation": "Through-Hole Circular Edge Ambiguity",
+      "evidence": "FreeCAD BRep through-hole creates 2 circular boundary edges. Renderer checks len(h1_candidates) == 1 for unique match; having 2 edges flags 'AMBIGUOUS' and marks CALL-001 UNRESOLVED in TechDraw (without failing pipeline).",
+      "severity": "RENDERER_CALLOUT_LIMITATION"
+    }
+  ],
+  "evaluation_runs": {
+    "run_01_as_is_unparameterized": {
+      "command": "python run_mvp_demo.py --step stepped_block.step",
+      "status": "DECEPTIVE_PASS_AGAINST_A4_EVIDENCE",
+      "finding": "Because request and evidence defaulted to A4, LLM proposed A4 dimensions (120x80x20) and attached them to stepped block vertices."
+    },
+    "run_02_stepped_req_a4_evidence": {
+      "command": "python run_mvp_demo.py --step stepped_block.step --request engineering_request_stepped_block.json",
+      "status": "FAIL_CLOSED_REJECTED",
+      "exit_code": 1,
+      "gate": "Gate 3 (Dimension consistency)",
+      "reason": "Wrong dimension OVERALL_BOUNDING_DIMENSION_X: 100.0 != 120.0",
+      "renderer_invoked": false
+    },
+    "run_03_mock_stepped_evidence": {
+      "command": "python run_mvp_demo.py --step stepped_block.step --provider mock --evidence stepped_block_spec.json",
+      "status": "FAIL_CLOSED_REJECTED",
+      "exit_code": 1,
+      "gate": "Gate 3 (Dimension consistency)",
+      "reason": "Wrong dimension OVERALL_BOUNDING_DIMENSION_X: 120.0 != 100.0",
+      "renderer_invoked": false
+    },
+    "run_04_live_real_evaluation": {
+      "case_id": "generalization_01",
+      "command": "python run_mvp_demo.py --step stepped_block.step --request engineering_request_stepped_block.json --evidence stepped_block_spec.json --provider real --outdir demo_outputs_a9_real",
+      "status": "SUCCESS",
+      "exit_code": 0,
+      "model_requested": "gemini-3.5-flash",
+      "model_succeeded": "gemini-3.5-flash-lite",
+      "total_latency_seconds": 9.6019,
+      "validation_status": "PASS",
+      "artifacts": {
+        "fcstd": "demo_outputs_a9_real/mechanical_drawing.FCStd (7,403 bytes)",
+        "dxf": "demo_outputs_a9_real/mechanical_drawing.dxf (12,064 bytes)",
+        "eval_case": "sprints/A9_generalization/reports/eval_case_generalization_01.json"
+      }
+    }
+  },
+  "test_suite_status": {
+    "total_tests": 173,
+    "passed": 173,
+    "skipped": 7,
+    "xfailed": 2,
+    "regressions": 0
+  }
+}

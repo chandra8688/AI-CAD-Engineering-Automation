@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "source_step_file": "feature_plate.step",
+    "step_sha256": "648b0b3ad231e19ab543bfc723ff1a370008df053eb7677004b5ae269e87b83a",
+    "timestamp": "2026-12-07T13:04:33.887976"
+  },
+  "engineering_request": {
+    "request_id": "REQ-A10-001",
+    "part_name": "A10_Prototype_Feature_Plate",
+    "intent": "Create a manufacturing drawing for the feature plate: orthographic views, overall dimensions, boss size/height/position, slot size and position, hole callout and positions, and the corner chamfer.",
+    "drawing_number": "DWG-A10-001",
+    "revision": "A"
+  },
+  "geometry_observations": {
+    "status": "SUCCESS",
+    "part_name": "feature_plate",
+    "bounding_box": {
+      "length_x": 100.0,
+      "width_y": 60.0,
+      "thickness_z": 20.0
+    },
+    "bounding_box_origin": [
+      -0.0,
+      -0.0,
+      0.0
+    ],
+    "volume_mm3": 61855.7519,
+    "total_circular_edges": 12,
+    "unique_diameters": [
+      6.0,
+      8.0,
+      24.0
+    ],
+    "holes": [
+      {
+        "diameter": 6.0,
+        "center": [
+          70.0,
+          10.0,
+          10.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          10.0
+        ],
+        "edges": [
+          "Edge12",
+          "Edge29"
+        ]
+      },
+      {
+        "diameter": 6.0,
+        "center": [
+          70.0,
+          50.0,
+          10.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          10.0
+        ],
+        "edges": [
+          "Edge19",
+          "Edge35"
+        ]
+      }
+    ],
+    "bosses": [
+      {
+        "diameter": 24.0,
+        "center": [
+          70.0,
+          30.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          10.0,
+          20.0
+        ],
+        "edges": [
+          "Edge45",
+          "Edge18"
+        ]
+      }
+    ],
+    "hole_count_by_diameter": {
+      "6.0": 2
+    },
+    "holes_d10_count": 0,
+    "hole_sample_centers": []
+  },
+  "trusted_reference_spec": {
+    "metadata": {
+      "part_name": "A10_Prototype_Feature_Plate",
+      "material_assumption": "Aluminum 6061-T6",
+      "process_assumption": "3-Axis CNC Milling",
+      "description": "Plate with corner chamfers, a cylindrical boss, a through slot and two holes (Sprint A10)."
+    },
+    "geometry": {
+      "overall": {
+        "length_x": 100.0,
+        "width_y": 60.0,
+        "thickness_z": 20.0
+      },
+      "features": {
+        "corner_chamfers": {
+          "type": "chamfer",
+          "size": 4.0,
+          "count": 4,
+          "edges": "4 outer vertical edges"
+        },
+        "bosses": [
+          {
+            "id": "B1",
+            "type": "cylindrical_boss",
+            "diameter": 24.0,
+            "height_z": 10.0,
+            "base_z": 10.0,
+            "center_x": 70.0,
+            "center_y": 30.0
+          }
+        ],
+        "slots": [
+          {
+            "id": "S1",
+            "type": "through_slot",
+            "axis": "X",
+            "width": 8.0,
+            "center_distance": 16.0,
+            "center_x": 26.0,
+            "center_y": 30.0,
+            "end_center_x": [
+              18.0,
+              34.0
+            ]
+          }
+        ],
+        "holes": [
+          {
+            "id": "H1",
+            "type": "through_hole",
+            "diameter": 6.0,
+            "center_x": 70.0,
+            "center_y": 10.0,
+            "depth_z": 10.0
+          },
+          {
+            "id": "H2",
+            "type": "through_hole",
+            "diameter": 6.0,
+            "center_x": 70.0,
+            "center_y": 50.0,
+            "depth_z": 10.0
+          }
+        ]
+      }
+    }
+  }
+}

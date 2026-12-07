@@ -1,0 +1,41 @@
+{
+  "provider_type": "REAL",
+  "provider_name": "RealLLMProvider (gemini)",
+  "requested_model": "gemini-3.5-flash",
+  "succeeded_model": "gemini-3.5-flash",
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "gemini-3.5-flash",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+      "http_status": 200,
+      "status": "SUCCESS",
+      "latency_seconds": 27.4825,
+      "error_message": null
+    }
+  ],
+  "total_latency_seconds": 27.4826,
+  "prompt_sha256": "cd3960d7119c0c9c1f5d5b28dc09bc2b74c1a34a113f1cf1d5e92207f85f5f50",
+  "request_sha256": "1c8c0c171d566b92974957c7562df9b0c92d4edd9df4de677ec3b657398a874c",
+  "response_metadata": {
+    "model_version": "gemini-3.6-flash",
+    "response_id": "30gWa-ufF5ya0PoPiou1qA0",
+    "finish_reason": "STOP",
+    "usage_metadata": {
+      "promptTokenCount": 3847,
+      "candidatesTokenCount": 1878,
+      "totalTokenCount": 10748,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3847
+        }
+      ],
+      "thoughtsTokenCount": 5023,
+      "serviceTier": "standard"
+    }
+  },
+  "raw_envelope_captured": true,
+  "unstripped_text_captured": true,
+  "reproducibility_disclaimer": "Saved trace and hashes provide execution provenance but do not guarantee bitwise reproducibility across API versions or non-deterministic sampling."
+}

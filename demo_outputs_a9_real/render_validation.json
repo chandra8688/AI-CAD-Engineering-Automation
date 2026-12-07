@@ -1,0 +1,72 @@
+{
+  "render_validation": [
+    {
+      "requirement_id": "VIEW_TOP",
+      "expected": "Direction (0.0, 0.0, 1.0)",
+      "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "DIM-001",
+      "expected": 100.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_X",
+      "implementation_reference": [
+        "Vertex1",
+        "Vertex13"
+      ]
+    },
+    {
+      "requirement_id": "DIM-002",
+      "expected": 60.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_Y",
+      "implementation_reference": [
+        "Vertex8",
+        "Vertex9"
+      ]
+    },
+    {
+      "requirement_id": "DIM-003",
+      "expected": 40.0,
+      "observed": "Attached successfully",
+      "status": "NOT_VERIFIED",
+      "source": "OVERALL_BOUNDING_DIMENSION_Z",
+      "implementation_reference": [
+        "Vertex14",
+        "Vertex12"
+      ]
+    },
+    {
+      "requirement_id": "CALL-001",
+      "expected": "1x \u00d810.0 THRU",
+      "observed": "Feature ref 'HOLE-H1' unresolved",
+      "status": "UNRESOLVED",
+      "source": "HOLE-H1"
+    },
+    {
+      "requirement_id": "TB_revision",
+      "expected": "Present",
+      "observed": "A",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_drawing_number",
+      "expected": "Present",
+      "observed": "DWG-A9-001",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_part_name",
+      "expected": "Present",
+      "observed": "A9_Prototype_Stepped_Block",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    }
+  ]
+}

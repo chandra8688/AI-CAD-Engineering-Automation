@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="https://www.freecad.org/wiki/index.php?title=Svg_Namespace" width="297.0mm" height="210.0mm" viewBox="0 0 297.0 210.0" version="1.1">
+<rect x="0" y="0" width="297.0" height="210.0" fill="#ffffff"/>
+
+  
+  <rect x="10" y="10" width="277" height="190" fill="none" stroke="#000000" stroke-width="0.7" />
+  <rect x="15" y="15" width="267" height="180" fill="none" stroke="#000000" stroke-width="0.35" />
+
+  
+  <rect x="157" y="160" width="125" height="35" fill="none" stroke="#000000" stroke-width="0.5" />
+  <line x1="157" y1="172" x2="282" y2="172" stroke="#000000" stroke-width="0.35" />
+  <line x1="157" y1="184" x2="282" y2="184" stroke="#000000" stroke-width="0.35" />
+  <line x1="235" y1="172" x2="235" y2="184" stroke="#000000" stroke-width="0.35" />
+  <line x1="205" y1="184" x2="205" y2="195" stroke="#000000" stroke-width="0.35" />
+  <line x1="245" y1="184" x2="245" y2="195" stroke="#000000" stroke-width="0.35" />
+
+  
+  <text x="159" y="164" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">PART NAME / TITLE</text>
+  <text x="159" y="175.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">DRAWING NUMBER</text>
+  <text x="237" y="175.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">REV</text>
+  <text x="159" y="187.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">UNITS</text>
+  <text x="207" y="187.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">SCALE</text>
+  <text x="247" y="187.5" font-family="Arial, sans-serif" font-size="2.2" fill="#555555">STATUS</text>
+
+  
+  <text x="159" y="170" font-family="Arial, sans-serif" font-size="4.2" font-weight="bold" fill="#000000" freecad:editable="part_name"><tspan>A10_Prototype_Feature_Plate</tspan></text>
+  <text x="159" y="181.5" font-family="Arial, sans-serif" font-size="3.6" font-weight="bold" fill="#000000" freecad:editable="drawing_number"><tspan>DWG-A10-001</tspan></text>
+  <text x="237" y="181.5" font-family="Arial, sans-serif" font-size="3.6" font-weight="bold" fill="#000000" freecad:editable="revision"><tspan>A</tspan></text>
+  <text x="159" y="193" font-family="Arial, sans-serif" font-size="3.2" fill="#000000" freecad:editable="units"><tspan>mm</tspan></text>
+  <text x="207" y="193" font-family="Arial, sans-serif" font-size="3.2" fill="#000000" freecad:editable="scale"><tspan>1:1</tspan></text>
+  <text x="247" y="193" font-family="Arial, sans-serif" font-size="3.0" fill="#000000" freecad:editable="status"><tspan>PROTOTYPE</tspan></text>
+
+<g id="drawing" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="53.000,91.667 53.000,39.667" stroke-width="0.35"/>
+<polyline points="53.000,91.667 57.000,95.667" stroke-width="0.35"/>
+<polyline points="57.000,95.667 149.000,95.667" stroke-width="0.35"/>
+<polyline points="153.000,91.667 149.000,95.667" stroke-width="0.35"/>
+<polyline points="153.000,91.667 153.000,39.667" stroke-width="0.35"/>
+<polyline points="153.000,39.667 149.000,35.667" stroke-width="0.35"/>
+<polyline points="57.000,35.667 149.000,35.667" stroke-width="0.35"/>
+<polyline points="53.000,39.667 57.000,35.667" stroke-width="0.35"/>
+<polygon points="126.000,85.667 125.925,84.999 125.703,84.365 125.345,83.796 124.870,83.321 124.302,82.964 123.668,82.742 123.000,82.667 122.332,82.742 121.698,82.964 121.130,83.321 120.655,83.796 120.297,84.365 120.075,84.999 120.000,85.667 120.075,86.334 120.297,86.968 120.655,87.537 121.130,88.012 121.698,88.370 122.332,88.591 123.000,88.667 123.668,88.591 124.302,88.370 124.870,88.012 125.345,87.537 125.703,86.968 125.925,86.334 126.000,85.667" stroke-width="0.35"/>
+<polyline points="71.000,61.667 70.220,61.744 69.469,61.971 68.778,62.341 68.172,62.838 67.674,63.444 67.304,64.136 67.077,64.886 67.000,65.667 67.077,66.447 67.304,67.197 67.674,67.889 68.172,68.495 68.778,68.993 69.469,69.362 70.220,69.590 71.000,69.667" stroke-width="0.35"/>
+<polyline points="87.000,61.667 71.000,61.667" stroke-width="0.35"/>
+<polyline points="91.000,65.667 90.923,64.886 90.696,64.136 90.326,63.444 89.828,62.838 89.222,62.341 88.531,61.971 87.780,61.744 87.000,61.667" stroke-width="0.35"/>
+<polyline points="87.000,69.667 87.780,69.590 88.531,69.362 89.222,68.993 89.828,68.495 90.326,67.889 90.696,67.197 90.923,66.447 91.000,65.667" stroke-width="0.35"/>
+<polyline points="87.000,69.667 71.000,69.667" stroke-width="0.35"/>
+<polygon points="126.000,45.667 125.925,44.999 125.703,44.365 125.345,43.796 124.870,43.321 124.302,42.964 123.668,42.742 123.000,42.667 122.332,42.742 121.698,42.964 121.130,43.321 120.655,43.796 120.297,44.365 120.075,44.999 120.000,45.667 120.075,46.334 120.297,46.968 120.655,47.537 121.130,48.012 121.698,48.370 122.332,48.591 123.000,48.667 123.668,48.591 124.302,48.370 124.870,48.012 125.345,47.537 125.703,46.968 125.925,46.334 126.000,45.667" stroke-width="0.35"/>
+<polygon points="135.000,65.667 134.922,64.299 134.688,62.949 134.302,61.634 133.769,60.372 133.095,59.179 132.290,58.071 131.363,57.061 130.328,56.164 129.197,55.390 127.985,54.751 126.708,54.254 125.383,53.906 124.027,53.711 122.657,53.672 121.292,53.789 119.949,54.061 118.646,54.484 117.400,55.053 116.227,55.761 115.142,56.598 114.159,57.553 113.292,58.613 112.551,59.766 111.947,60.995 111.486,62.286 111.176,63.620 111.020,64.982 111.020,66.352 111.176,67.713 111.486,69.047 111.947,70.338 112.551,71.567 113.292,72.720 114.159,73.781 115.142,74.736 116.227,75.572 117.400,76.280 118.646,76.849 119.949,77.272 121.292,77.545 122.657,77.662 124.027,77.623 125.383,77.428 126.708,77.079 127.985,76.582 129.197,75.943 130.328,75.169 131.363,74.272 132.290,73.263 133.095,72.154 133.769,70.961 134.302,69.699 134.688,68.385 134.922,67.035 135.000,65.667" stroke-width="0.35"/>
+<polyline points="53.000,176.333 53.000,166.333" stroke-width="0.35"/>
+<polyline points="53.000,166.333 57.000,166.333" stroke-width="0.35"/>
+<polyline points="57.000,166.333 149.000,166.333" stroke-width="0.35"/>
+<polyline points="153.000,166.333 149.000,166.333" stroke-width="0.35"/>
+<polyline points="53.000,176.333 57.000,176.333" stroke-width="0.35"/>
+<polyline points="57.000,176.333 57.000,166.333" stroke-width="0.35"/>
+<polyline points="57.000,176.333 149.000,176.333" stroke-width="0.35"/>
+<polyline points="153.000,176.333 149.000,176.333" stroke-width="0.35"/>
+<polyline points="149.000,176.333 149.000,166.333" stroke-width="0.35"/>
+<polyline points="153.000,176.333 153.000,166.333" stroke-width="0.35"/>
+<polyline points="111.000,156.333 111.075,156.333 111.150,156.333 111.226,156.333 111.301,156.333 111.523,156.333 111.745,156.333 111.966,156.333 112.188,156.333 112.546,156.333 112.903,156.333 113.261,156.333 113.618,156.333 114.093,156.333 114.568,156.333 115.043,156.333 115.518,156.333 116.087,156.333 116.656,156.333 117.225,156.333 117.793,156.333 118.427,156.333 119.062,156.333 119.696,156.333 120.330,156.333 120.997,156.333 121.665,156.333 122.332,156.333 123.000,156.333 123.668,156.333 124.335,156.333 125.003,156.333 125.670,156.333 126.304,156.333 126.938,156.333 127.573,156.333 128.207,156.333 128.775,156.333 129.344,156.333 129.913,156.333 130.482,156.333 130.957,156.333 131.432,156.333 131.907,156.333 132.382,156.333 132.739,156.333 133.097,156.333 133.454,156.333 133.812,156.333 134.034,156.333 134.255,156.333 134.477,156.333 134.699,156.333 134.774,156.333 134.850,156.333 134.925,156.333 135.000,156.333" stroke-width="0.35"/>
+<polyline points="135.000,166.333 135.000,156.333" stroke-width="0.35"/>
+<polyline points="111.000,166.333 111.000,156.333" stroke-width="0.35"/>
+<polyline points="153.000,91.667 153.000,105.667" stroke-width="0.18"/>
+<polyline points="53.000,91.667 53.000,105.667" stroke-width="0.18"/>
+<polyline points="53.000,105.667 153.000,105.667" stroke-width="0.18"/>
+<polygon points="48.000,106.083 48.000,105.250 53.000,105.667 53.000,105.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="158.000,106.083 158.000,105.250 153.000,105.667 153.000,105.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="57.000,35.667 163.000,35.667" stroke-width="0.18"/>
+<polyline points="57.000,95.667 163.000,95.667" stroke-width="0.18"/>
+<polyline points="163.000,95.667 163.000,35.667" stroke-width="0.18"/>
+<polygon points="163.417,100.667 162.583,100.667 163.000,95.667 163.000,95.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="163.417,30.667 162.583,30.667 163.000,35.667 163.000,35.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="135.000,156.333 43.000,156.333" stroke-width="0.18"/>
+<polyline points="53.000,176.333 43.000,176.333" stroke-width="0.18"/>
+<polyline points="43.000,176.333 43.000,156.333" stroke-width="0.18"/>
+<polygon points="42.583,181.333 43.417,181.333 43.000,176.333 43.000,176.333" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="42.583,151.333 43.417,151.333 43.000,156.333 43.000,156.333" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="87.000,61.667 99.000,61.667" stroke-width="0.18"/>
+<polyline points="87.000,69.667 99.000,69.667" stroke-width="0.18"/>
+<polyline points="99.000,69.667 99.000,61.667" stroke-width="0.18"/>
+<polygon points="99.417,74.667 98.583,74.667 99.000,69.667 99.000,69.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="99.417,56.667 98.583,56.667 99.000,61.667 99.000,61.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="87.000,65.667 87.000,53.667" stroke-width="0.18"/>
+<polyline points="71.000,65.667 71.000,53.667" stroke-width="0.18"/>
+<polyline points="71.000,53.667 87.000,53.667" stroke-width="0.18"/>
+<polygon points="66.000,53.250 66.000,54.083 71.000,53.667 71.000,53.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="92.000,53.250 92.000,54.083 87.000,53.667 87.000,53.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="71.000,65.667 71.000,25.667" stroke-width="0.18"/>
+<polyline points="53.000,91.667 53.000,25.667" stroke-width="0.18"/>
+<polyline points="53.000,25.667 71.000,25.667" stroke-width="0.18"/>
+<polygon points="48.000,25.250 48.000,26.083 53.000,25.667 53.000,25.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="76.000,25.250 76.000,26.083 71.000,25.667 71.000,25.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="71.000,65.667 33.000,65.667" stroke-width="0.18"/>
+<polyline points="57.000,95.667 33.000,95.667" stroke-width="0.18"/>
+<polyline points="33.000,95.667 33.000,65.667" stroke-width="0.18"/>
+<polygon points="32.583,100.667 33.417,100.667 33.000,95.667 33.000,95.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="32.583,60.667 33.417,60.667 33.000,65.667 33.000,65.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="135.000,156.333 135.000,146.333" stroke-width="0.18"/>
+<polyline points="111.000,156.333 111.000,146.333" stroke-width="0.18"/>
+<polyline points="111.000,146.333 135.000,146.333" stroke-width="0.18"/>
+<polygon points="106.000,145.917 106.000,146.750 111.000,146.333 111.000,146.333" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="140.000,145.917 140.000,146.750 135.000,146.333 135.000,146.333" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="135.000,156.333 143.000,156.333" stroke-width="0.18"/>
+<polyline points="135.000,166.333 143.000,166.333" stroke-width="0.18"/>
+<polyline points="143.000,166.333 143.000,156.333" stroke-width="0.18"/>
+<polygon points="143.417,171.333 142.583,171.333 143.000,166.333 143.000,166.333" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="143.417,151.333 142.583,151.333 143.000,156.333 143.000,156.333" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="153.000,39.667 153.000,25.667" stroke-width="0.18"/>
+<polyline points="123.000,45.667 123.000,25.667" stroke-width="0.18"/>
+<polyline points="123.000,25.667 153.000,25.667" stroke-width="0.18"/>
+<polygon points="118.000,25.250 118.000,26.083 123.000,25.667 123.000,25.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="158.000,25.250 158.000,26.083 153.000,25.667 153.000,25.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="123.000,85.667 43.000,85.667" stroke-width="0.18"/>
+<polyline points="149.000,95.667 43.000,95.667" stroke-width="0.18"/>
+<polyline points="43.000,95.667 43.000,85.667" stroke-width="0.18"/>
+<polygon points="42.583,100.667 43.417,100.667 43.000,95.667 43.000,95.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="42.583,80.667 43.417,80.667 43.000,85.667 43.000,85.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="149.000,35.667 43.000,35.667" stroke-width="0.18"/>
+<polyline points="123.000,45.667 43.000,45.667" stroke-width="0.18"/>
+<polyline points="43.000,45.667 43.000,35.667" stroke-width="0.18"/>
+<polygon points="42.583,50.667 43.417,50.667 43.000,45.667 43.000,45.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="42.583,30.667 43.417,30.667 43.000,35.667 43.000,35.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="123.000,45.667 23.000,45.667" stroke-width="0.18"/>
+<polyline points="123.000,85.667 23.000,85.667" stroke-width="0.18"/>
+<polyline points="23.000,85.667 23.000,45.667" stroke-width="0.18"/>
+<polygon points="22.583,90.667 23.417,90.667 23.000,85.667 23.000,85.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="22.583,40.667 23.417,40.667 23.000,45.667 23.000,45.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polygon points="124.083,88.464 125.632,91.082 124.700,91.443 124.700,91.443" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="125.166,91.262 135.000,116.667" stroke-width="0.18"/>
+<polyline points="135.000,116.667 150.600,116.667" stroke-width="0.18"/>
+</g>
+<g id="text" font-family="Arial, Helvetica, sans-serif" fill="#000000" stroke="none">
+<text x="103.000" y="104.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">100</text>
+<text x="162.000" y="65.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 162.000 65.667)">60</text>
+<text x="42.000" y="166.333" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 42.000 166.333)">20</text>
+<text x="98.000" y="65.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 98.000 65.667)">8</text>
+<text x="79.000" y="52.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">16</text>
+<text x="62.000" y="24.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">18</text>
+<text x="32.000" y="80.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 32.000 80.667)">30</text>
+<text x="123.000" y="145.333" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">Ø24</text>
+<text x="142.000" y="161.333" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 142.000 161.333)">10</text>
+<text x="138.000" y="24.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">30</text>
+<text x="42.000" y="90.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 42.000 90.667)">10</text>
+<text x="42.000" y="40.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 42.000 40.667)">10</text>
+<text x="22.000" y="65.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 22.000 65.667)">40</text>
+<text x="137.000" y="115.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">2x Ø6 THRU</text>
+<text x="103.000" y="125.667" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">TOP VIEW</text>
+<text x="103.000" y="183.333" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">FRONT VIEW</text>
+<text x="162.0" y="138.0" font-size="2.6" font-weight="bold">NOTES:</text>
+<text x="162.0" y="142.0" font-size="2.6">1. ALL DIMENSIONS IN mm.</text>
+<text x="162.0" y="146.0" font-size="2.6">2. THIRD ANGLE PROJECTION.</text>
+<text x="162.0" y="150.0" font-size="2.6">3. MATERIAL: Aluminum 6061-T6 (ASSUMED).</text>
+<text x="162.0" y="154.0" font-size="2.6">4. ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45°.</text>
+<text x="162.0" y="158.0" font-size="2.6">5. AI-PROPOSED: ENGINEER REVIEW REQUIRED.</text>
+</g></svg>

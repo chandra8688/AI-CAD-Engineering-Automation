@@ -1,0 +1,761 @@
+{
+  "execution_status": "SUCCESS",
+  "drawing_completeness": "COMPLETE_VERIFIED",
+  "timestamp": "2026-12-07T11:06:26.486580",
+  "step_input": {
+    "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A4_reference_drawing_workflow\\outputs\\reference_part.step",
+    "filename": "reference_part.step",
+    "size_bytes": 23134,
+    "sha256": "5c2983d12a84b6c2edbeab0e960bfde982cf6bdb65c1da8bcb35683b3aed3b1f"
+  },
+  "geometry_observations": {
+    "status": "SUCCESS",
+    "part_name": "reference_part",
+    "bounding_box": {
+      "length_x": 120.0,
+      "width_y": 80.0,
+      "thickness_z": 20.0
+    },
+    "bounding_box_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "volume_mm3": 160000.0,
+    "total_circular_edges": 16,
+    "unique_diameters": [
+      10.0,
+      20.0
+    ],
+    "holes": [
+      {
+        "diameter": 10.0,
+        "center": [
+          15.0,
+          15.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge14",
+          "Edge29"
+        ]
+      },
+      {
+        "diameter": 10.0,
+        "center": [
+          15.0,
+          65.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge16",
+          "Edge31"
+        ]
+      },
+      {
+        "diameter": 10.0,
+        "center": [
+          105.0,
+          15.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge15",
+          "Edge30"
+        ]
+      },
+      {
+        "diameter": 10.0,
+        "center": [
+          105.0,
+          65.0,
+          20.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axial_extent": [
+          0.0,
+          20.0
+        ],
+        "edges": [
+          "Edge21",
+          "Edge32"
+        ]
+      }
+    ],
+    "bosses": [],
+    "hole_count_by_diameter": {
+      "10.0": 4
+    },
+    "holes_d10_count": 4,
+    "hole_sample_centers": [
+      [
+        15.0,
+        15.0,
+        20.0
+      ],
+      [
+        15.0,
+        65.0,
+        20.0
+      ],
+      [
+        105.0,
+        15.0,
+        20.0
+      ],
+      [
+        105.0,
+        65.0,
+        20.0
+      ]
+    ]
+  },
+  "evidence_consistency": {
+    "status": "CONSISTENT",
+    "checks": [
+      {
+        "check": "overall.length_x",
+        "evidence": 120.0,
+        "step": 120.0,
+        "ok": true
+      },
+      {
+        "check": "overall.width_y",
+        "evidence": 80.0,
+        "step": 80.0,
+        "ok": true
+      },
+      {
+        "check": "overall.thickness_z",
+        "evidence": 20.0,
+        "step": 20.0,
+        "ok": true
+      },
+      {
+        "check": "hole HOLE-H1",
+        "evidence": [
+          10.0,
+          15.0,
+          15.0
+        ],
+        "step_matches": 1,
+        "ok": true
+      },
+      {
+        "check": "hole HOLE-H2",
+        "evidence": [
+          10.0,
+          105.0,
+          15.0
+        ],
+        "step_matches": 1,
+        "ok": true
+      },
+      {
+        "check": "hole HOLE-H3",
+        "evidence": [
+          10.0,
+          15.0,
+          65.0
+        ],
+        "step_matches": 1,
+        "ok": true
+      },
+      {
+        "check": "hole HOLE-H4",
+        "evidence": [
+          10.0,
+          105.0,
+          65.0
+        ],
+        "step_matches": 1,
+        "ok": true
+      },
+      {
+        "check": "hole count",
+        "evidence": 4,
+        "step": 4,
+        "ok": true
+      }
+    ],
+    "mismatches": []
+  },
+  "llm_provider": {
+    "type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "model_name": "gemini-3.5-flash",
+    "is_real_model": true,
+    "available": true,
+    "note": "Configured via GEMINI_API_KEY"
+  },
+  "llm_execution_trace": {
+    "provider_type": "REAL",
+    "provider_name": "RealLLMProvider (gemini)",
+    "requested_model": "gemini-3.5-flash",
+    "succeeded_model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "gemini-3.5-flash",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "http_status": null,
+        "status": "EXCEPTION",
+        "latency_seconds": 60.332,
+        "error_message": "HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
+      },
+      {
+        "attempt": 2,
+        "model": "gemini-3.6-flash",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+        "http_status": null,
+        "status": "EXCEPTION",
+        "latency_seconds": 60.3715,
+        "error_message": "HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
+      },
+      {
+        "attempt": 3,
+        "model": "gemini-3.5-flash-lite",
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "http_status": 200,
+        "status": "SUCCESS",
+        "latency_seconds": 4.0018,
+        "error_message": null
+      }
+    ],
+    "total_latency_seconds": 124.7066,
+    "prompt_sha256": "0192c72a1176dd23ddaa6576ea011ea12ccd06f8b68c3c5f942ab70687e3e3c2",
+    "request_sha256": "3c94b31995ad82c999a53a8e6a63be172fc8dee336f5eaa6ce76b6760237831e",
+    "response_metadata": {
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "T0cWa-z2OZemg8UP55_ugAQ",
+      "finish_reason": "STOP",
+      "usage_metadata": {
+        "promptTokenCount": 4936,
+        "candidatesTokenCount": 1516,
+        "totalTokenCount": 6452,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4936
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    "raw_envelope_captured": true,
+    "unstripped_text_captured": true,
+    "reproducibility_disclaimer": "Saved trace and hashes provide execution provenance but do not guarantee bitwise reproducibility across API versions or non-deterministic sampling."
+  },
+  "validation_attempts": [
+    {
+      "round": 0,
+      "status": "REJECT",
+      "reason": "POSITION_HINT_INVALID: position_hint for HOLE-H1 must provide numeric center_x and center_y",
+      "spec_sha256": "dc4b270c141fddd671deb47ca6d4647f0f65e31a38ff645a553343b85e0c8850",
+      "succeeded_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "round": 1,
+      "status": "REJECT",
+      "reason": "Wrong dimension OVERALL_BOUNDING_DIMENSION_X: 120.0 != 120.0",
+      "spec_sha256": "149f8edf1106728016d676d9ae40edb569c5d406938f684f9aa92e3bd5c2a470",
+      "succeeded_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "round": 2,
+      "status": "PASS",
+      "reason": "Evidence consistent",
+      "spec_sha256": "bb85faaea51a1188eb3a58dfd28efc289c2373f30c74d657022b9cad51254031",
+      "succeeded_model": "gemini-3.5-flash-lite"
+    }
+  ],
+  "evidence_validation": {
+    "status": "PASS",
+    "reason": "Evidence consistent",
+    "attempts": 3
+  },
+  "rendered_artifacts": {
+    "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_a4\\mechanical_drawing.FCStd",
+    "fcstd_size_bytes": 16573,
+    "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_a4\\mechanical_drawing.dxf",
+    "dxf_size_bytes": 51577,
+    "sheet_preview": {
+      "status": "GENERATED",
+      "svg": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_a4\\mechanical_drawing_sheet.svg",
+      "pdf": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_a4\\mechanical_drawing_sheet.pdf",
+      "png": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_a4\\mechanical_drawing_sheet.png",
+      "primitive_count": 171
+    },
+    "dxf_postprocess": {
+      "status": "REPAIRED",
+      "repaired": [
+        "CALL-001"
+      ],
+      "text_orientation": {
+        "status": "ORIENTED",
+        "dimensions": [
+          "120",
+          "80",
+          "20",
+          "60",
+          "40",
+          "10",
+          "15",
+          "15",
+          "15",
+          "15"
+        ]
+      }
+    },
+    "pdf_status": "Sheet PDF generated from DXF + template: C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_real_a4\\mechanical_drawing_sheet.pdf"
+  },
+  "drawing_summary": {
+    "sheet": "A4 landscape (297 x 210 mm)",
+    "scale": "1:1",
+    "views": [
+      {
+        "view_id": "TOP",
+        "title": "TOP VIEW",
+        "x": 93.0,
+        "y": 136.333,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "plan",
+        "page_box": [
+          33.0,
+          96.333,
+          153.0,
+          176.333
+        ],
+        "title_anchor": [
+          93.0,
+          66.333
+        ]
+      },
+      {
+        "view_id": "FRONT",
+        "title": "SECTION A-A",
+        "x": 93.0,
+        "y": 41.667,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "elevation",
+        "page_box": [
+          33.0,
+          31.667,
+          153.0,
+          51.667
+        ],
+        "title_anchor": [
+          93.0,
+          24.667
+        ]
+      }
+    ],
+    "annotation_status_counts": {
+      "VERIFIED": 12
+    },
+    "annotations_total": 12,
+    "annotations_verified": 12,
+    "all_annotations_verified": true,
+    "has_failures": false,
+    "section_lines": [
+      {
+        "symbol": "A",
+        "base_view": "TOP",
+        "section_view": "FRONT",
+        "points": [
+          [
+            29.0,
+            136.333
+          ],
+          [
+            157.0,
+            136.333
+          ]
+        ],
+        "view_direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "cut_polygons": [
+          [
+            [
+              63.0,
+              51.6667
+            ],
+            [
+              33.0,
+              51.6667
+            ],
+            [
+              33.0,
+              31.6667
+            ],
+            [
+              153.0,
+              31.6667
+            ],
+            [
+              153.0,
+              51.6667
+            ],
+            [
+              123.0,
+              51.6667
+            ],
+            [
+              123.0,
+              41.6667
+            ],
+            [
+              63.0,
+              41.6667
+            ],
+            [
+              63.0,
+              51.6667
+            ]
+          ]
+        ]
+      }
+    ],
+    "layout_issues": [],
+    "title_block": {
+      "part_name": "A4_Prototype_Reference_Plate",
+      "drawing_number": "DWG-A8-001",
+      "revision": "B",
+      "units": "mm",
+      "scale": "1:1",
+      "status": "PROTOTYPE"
+    },
+    "notes": [
+      "NOTES:",
+      "1. ALL DIMENSIONS IN mm.",
+      "2. THIRD ANGLE PROJECTION.",
+      "3. MATERIAL: Aluminum 6061-T6 (ASSUMED).",
+      "4. ALL 4 OUTER VERTICAL CORNERS R10.",
+      "5. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+    ],
+    "dxf_path": "demo_outputs_a10_real_a4\\mechanical_drawing.dxf"
+  },
+  "render_validation": [
+    {
+      "requirement_id": "VIEW_TOP",
+      "expected": "Direction (0.0, 0.0, 1.0)",
+      "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_FRONT",
+      "expected": "Direction (0.0, -1.0, 0.0)",
+      "observed": "View created with direction Vector (0.0, -1.0, 0.0) as SECTION A-A through (60.0, 40.0, 15.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "DIM-001",
+      "expected": 120.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_X",
+      "implementation_reference": [
+        "Vertex2",
+        "Vertex8"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex5"
+      ],
+      "rendered_text": "120.00 mm",
+      "measured_value": 120.0,
+      "observed": "Attached successfully; measured 120.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-002",
+      "expected": 80.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Y",
+      "implementation_reference": [
+        "Vertex5",
+        "Vertex11"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex2",
+        "Vertex10"
+      ],
+      "rendered_text": "80.00 mm",
+      "measured_value": 80.0,
+      "observed": "Attached successfully; measured 80.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-003",
+      "expected": 20.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Z",
+      "implementation_reference": [
+        "Vertex20",
+        "Vertex11"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex1",
+        "Vertex0"
+      ],
+      "rendered_text": "20.00 mm",
+      "measured_value": 20.0,
+      "observed": "Attached successfully; measured 20.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-004",
+      "expected": 60.0,
+      "source": "POCKET_BOUNDING_X",
+      "implementation_reference": [
+        "Vertex29",
+        "Vertex30"
+      ],
+      "resolution_method": "Pocket floor extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex21",
+        "Vertex22"
+      ],
+      "rendered_text": "60.00 mm",
+      "measured_value": 60.0,
+      "observed": "Attached successfully; measured 60.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-005",
+      "expected": 40.0,
+      "source": "POCKET_BOUNDING_Y",
+      "implementation_reference": [
+        "Vertex29",
+        "Vertex31"
+      ],
+      "resolution_method": "Pocket floor extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex21",
+        "Vertex23"
+      ],
+      "rendered_text": "40.00 mm",
+      "measured_value": 40.0,
+      "observed": "Attached successfully; measured 40.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-006",
+      "expected": 10.0,
+      "source": "POCKET_BOUNDING_Z",
+      "implementation_reference": [
+        "Vertex31",
+        "Vertex17"
+      ],
+      "resolution_method": "Pocket wall extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex3",
+        "Vertex2"
+      ],
+      "rendered_text": "10.00 mm",
+      "measured_value": 10.0,
+      "observed": "Attached successfully; measured 10.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-007",
+      "expected": 15.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMin",
+        "Edge16"
+      ],
+      "resolution_method": "Part MIN X edge (bounding box) to locating point of HOLE-H3",
+      "feature_id": "HOLE-H3",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex1",
+        "Vertex20"
+      ],
+      "rendered_text": "15.00 mm",
+      "measured_value": 15.0,
+      "observed": "Attached successfully; measured 15.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-008",
+      "expected": 15.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMax",
+        "Edge21"
+      ],
+      "resolution_method": "Part MAX X edge (bounding box) to locating point of HOLE-H4",
+      "feature_id": "HOLE-H4",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex27",
+        "Vertex7"
+      ],
+      "rendered_text": "15.00 mm",
+      "measured_value": 15.0,
+      "observed": "Attached successfully; measured 15.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-009",
+      "expected": 15.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMin",
+        "Edge14"
+      ],
+      "resolution_method": "Part MIN Y edge (bounding box) to locating point of HOLE-H1",
+      "feature_id": "HOLE-H1",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex2",
+        "Vertex14"
+      ],
+      "rendered_text": "15.00 mm",
+      "measured_value": 15.0,
+      "observed": "Attached successfully; measured 15.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-010",
+      "expected": 15.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMax",
+        "Edge16"
+      ],
+      "resolution_method": "Part MAX Y edge (bounding box) to locating point of HOLE-H3",
+      "feature_id": "HOLE-H3",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex20",
+        "Vertex10"
+      ],
+      "rendered_text": "15.00 mm",
+      "measured_value": 15.0,
+      "observed": "Attached successfully; measured 15.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-001",
+      "expected": "4x \u00d810.0 THRU",
+      "source": "HOLE-H1",
+      "implementation_reference": [
+        "Edge14"
+      ],
+      "resolution_method": "Full-circle D=10.0 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge8"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_001",
+        "center": [
+          48.0,
+          111.3333
+        ],
+        "radius": 5.0,
+        "text_anchor": [
+          34.0,
+          76.333
+        ]
+      },
+      "rendered_text": "4x \u230010.00 mm THRU",
+      "measured_value": 10.0,
+      "observed": "Attached successfully; measured 10.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "LAYOUT_SHEET_CLEARANCE",
+      "expected": "All views and annotation text inside frame, clear of title block",
+      "observed": "All clear",
+      "status": "PASS",
+      "source": "Renderer layout QA"
+    },
+    {
+      "requirement_id": "NOTE",
+      "expected": 10.0,
+      "source": "corner_fillet",
+      "feature_id": "corner_fillets",
+      "displayed_text": "ALL 4 OUTER VERTICAL CORNERS R10",
+      "measured_value": 10.0,
+      "measured_count": 4,
+      "resolution_method": "Corner faces touching two adjacent bounding-box sides",
+      "observed": "Measured 4 corner(s) of size 10 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "TB_revision",
+      "expected": "Present",
+      "observed": "B",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_drawing_number",
+      "expected": "Present",
+      "observed": "DWG-A8-001",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_part_name",
+      "expected": "Present",
+      "observed": "A4_Prototype_Reference_Plate",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    }
+  ],
+  "offline_rerender": {
+    "timestamp": "2026-12-07T11:22:14.285985",
+    "reason": "Re-rendered from the same validated Gemini proposal after the renderer notes fix (material from evidence, review label always shown). No new LLM call."
+  }
+}

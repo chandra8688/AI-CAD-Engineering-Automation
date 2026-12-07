@@ -1,0 +1,23 @@
+[
+  {
+    "round": 0,
+    "status": "REJECT",
+    "reason": "POSITION_HINT_INVALID: position_hint for HOLE-H1 must provide numeric center_x and center_y",
+    "spec_sha256": "685fb2825305d70e36c99ca2861401a4fb48d441bcbff157f9b489d4b3d0afaa",
+    "succeeded_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "round": 1,
+    "status": "REJECT",
+    "reason": "Wrong callout size HOLE-H1: nominal_size 6.0 != 6.0",
+    "spec_sha256": "fb4d53ce366d00e8ad04ad81554c93d63cea3993e7c6a737221e60a05521b5a2",
+    "succeeded_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "round": 2,
+    "status": "PASS",
+    "reason": "Evidence consistent",
+    "spec_sha256": "f769ac6f9495b5d13eec2a1235f2689e05ed1618fc6163bcace57758b2f4b70e",
+    "succeeded_model": "gemini-3.5-flash"
+  }
+]

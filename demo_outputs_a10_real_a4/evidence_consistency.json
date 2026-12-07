@@ -1,0 +1,70 @@
+{
+  "status": "CONSISTENT",
+  "checks": [
+    {
+      "check": "overall.length_x",
+      "evidence": 120.0,
+      "step": 120.0,
+      "ok": true
+    },
+    {
+      "check": "overall.width_y",
+      "evidence": 80.0,
+      "step": 80.0,
+      "ok": true
+    },
+    {
+      "check": "overall.thickness_z",
+      "evidence": 20.0,
+      "step": 20.0,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H1",
+      "evidence": [
+        10.0,
+        15.0,
+        15.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H2",
+      "evidence": [
+        10.0,
+        105.0,
+        15.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H3",
+      "evidence": [
+        10.0,
+        15.0,
+        65.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H4",
+      "evidence": [
+        10.0,
+        105.0,
+        65.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole count",
+      "evidence": 4,
+      "step": 4,
+      "ok": true
+    }
+  ],
+  "mismatches": []
+}
