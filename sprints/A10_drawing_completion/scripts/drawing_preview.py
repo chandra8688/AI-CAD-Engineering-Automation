@@ -328,6 +328,19 @@ def overlay_primitives(views=None, section_lines=None):
     return prims
 
 
+def _set_page_size(root):
+    """Take the page size (mm) from the template's viewBox, e.g. A4 or A3 landscape."""
+    global PAGE_W, PAGE_H
+    box = (root.get("viewBox") or "").replace(",", " ").split()
+    if len(box) == 4:
+        try:
+            PAGE_W, PAGE_H = float(box[2]), float(box[3])
+            return
+        except ValueError:
+            pass
+    PAGE_W, PAGE_H = 297.0, 210.0
+
+
 def render_sheet_preview(dxf_path, template_path, title_fields, notes, out_base, notes_anchor=(162.0, 136.0),
                          views=None, section_lines=None):
     """
@@ -344,9 +357,11 @@ def render_sheet_preview(dxf_path, template_path, title_fields, notes, out_base,
     notes = list(notes or [])
     prims = dxf_primitives(dxf_path, skip_texts=set(notes)) + overlay_primitives(views, section_lines)
     root = _filled_template_root(template_path, title_fields or {})
-    # Notes sit in the box above the title block (SVG y grows downward).
+    _set_page_size(root)
+    # Notes sit in the box above the title block, which is anchored to the
+    # sheet's bottom-right corner (SVG y grows downward).
     if notes:
-        notes_anchor = (notes_anchor[0], 158.0 - (len(notes) - 1) * 4.0)
+        notes_anchor = (PAGE_W - 135.0, PAGE_H - 52.0 - (len(notes) - 1) * 4.0)
 
     result["svg"] = write_svg(prims, root, notes, notes_anchor, out_base + "_sheet.svg")
     result["primitive_count"] = len(prims)

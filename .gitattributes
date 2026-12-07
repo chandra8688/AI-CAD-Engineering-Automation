@@ -1,0 +1,12 @@
+# Text files are stored with LF in the repository and checked out with the platform's line ending.
+* text=auto
+
+# Python and shell scripts keep LF everywhere (FreeCAD's bundled Python and Git Bash both accept it).
+*.py text eol=lf
+*.sh text eol=lf
+
+# FreeCAD documents are zip archives; previews and PDFs are binary.
+*.FCStd binary
+*.FCBak binary
+*.png binary
+*.pdf binary

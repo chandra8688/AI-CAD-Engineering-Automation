@@ -2,10 +2,48 @@
 
 AI-Assisted Process-Aware Mechanical CAD and Engineering Drawing Automation
 
-## Current Milestone: A10 Drawing Completion
+## Current Milestone: A11 Automatic Evidence
 
 Track A — deterministic FreeCAD/OCCT toolchain with constrained AI DrawingSpec generation,
-now producing a complete, numerically verified manufacturing drawing sheet.
+producing a complete, numerically verified manufacturing drawing sheet. Since A11 the trusted
+evidence can be extracted from the STEP solid itself, so a part nobody has described can go
+through the pipeline (`--auto-evidence`).
+
+A11 additions:
+- **Automatic evidence extraction** (`sprints/A11_automatic_evidence/scripts/extract_evidence.py`,
+  FreeCAD). Face-based BRep analysis of prismatic, axis-aligned parts: overall size, through and
+  blind holes with counterbores and countersinks, bolt circles, bosses, through slots, pockets,
+  steps and corner fillets/chamfers. Faces it cannot explain are listed in
+  `extraction.unexplained_faces`, and such a run is never called `COMPLETE_VERIFIED`. The extractor
+  reproduces every hand-written evidence file in the repo, and it found one error in them: the A4
+  pocket had a `corner_radius` the solid does not have (removed).
+- **Feature-level consistency gate** (`evidence_compare.py`). A supplied evidence file is now
+  checked against the extracted one feature by feature (holes with type/depth/cbore/csk, bosses,
+  slots, bolt circles, pockets, steps, corner treatments), not only bbox and holes. A wrong file
+  stops the run with `EVIDENCE_MISMATCH` before any LLM call.
+- **Hole callouts for real hole types** (`hole_callouts.py`, shared by mock, prompt and
+  validator). One callout per group of identical holes: `2x Ø6.6 THRU, CBORE Ø11.0 x 6.5 DEEP`,
+  `2x Ø4.5 THRU, CSK Ø9.0 x 90°`, `1x Ø8.0 x 6.0 DEEP`, `4x Ø5.5 THRU EQ SP ON Ø44.0 PCD`. The
+  validator rejects a callout that omits a counterbore/countersink/depth value, calls a blind
+  hole THRU, contains a number not in the evidence, or claims a PCD for a hole not on a bolt
+  circle. Holes of a bolt circle centred on another feature are located through that feature.
+- **A3 sheet fallback.** If a part fits A4 only below 1:1 and A3 gives a larger scale, the
+  renderer switches to the A3 template (`A3_Landscape_MVP.svg`); the sheet preview follows the
+  template's page size. The new **hole plate** fixture (bore, 4-hole PCD, counterbores,
+  countersinks, blind hole) renders 15/15 VERIFIED on A3 at 1:1, from supplied or extracted
+  evidence. The other three parts stay on A4 at 1:1.
+- **Callout placement.** Callouts share rows, keep their holes' left-to-right order, may move to
+  the other side of the view, and never put a leader through callout or dimension text, across
+  another leader, or straight up/down. The bottom-left view is kept clear of the title block.
+- **General tolerance note.** `GENERAL TOLERANCES: ISO 2768-m` from the evidence/request
+  (`general_tolerance`, ISO 2768 classes only), otherwise printed as `(ASSUMED)`.
+- **Evaluation harness** (`run_eval_harness.py`): N samples per part, aggregated pass rate,
+  first-round pass rate, repair rounds, verified ratio and latency. Mock by default; live runs
+  need `--provider real --confirm-live`.
+- Housekeeping: FreeCAD scripts no longer leave `.FCBak` backups, `.gitattributes` pins line
+  endings, `eval_outputs/` and `*.FCBak` are ignored.
+
+## Milestone A10: Drawing Completion
 
 `python run_mvp_demo.py` (A4 reference plate) produces an A4 landscape sheet at 1:1 with
 a plan view, **SECTION A-A** (hatched) showing the pocket depth, an isometric at 1:2,
@@ -119,6 +157,9 @@ This project implements a deterministic, evidence-constrained pipeline for autom
         |
         v
 [A10] Drawing completion: verified dimensions, section view, layout QA, sheet PDF/PNG
+        |
+        v
+[A11] Automatic evidence from STEP, feature-level consistency, cbore/csk/blind/PCD callouts, A3
 ```
 
 ---
@@ -138,7 +179,9 @@ Validates any LLM-proposed DrawingSpec JSON against trusted A4 CAD evidence befo
 4. Tolerance guard
 5. Topology reference guard (rejects raw EdgeN/FaceN references)
 6. Unsupported semantic reference (anything the evidence cannot verify) — A10
-7. Callout size / instance count (`nominal_size`, `Ø` text and `Nx` count vs evidence) — A10
+7. Callout size / instance count (`nominal_size`, `Ø` text and `Nx` count of identical holes
+   vs evidence) — A10/A11; callout text must state counterbore, countersink and blind-hole
+   values and contain no other numbers — A11
 8. View reference integrity (valid directions, `target_view` must be declared) — A10
 
 **Spatial-uniqueness rule:**
@@ -161,6 +204,13 @@ Resolves semantic IDs to geometry, plans and lays out views (adding a section vi
 pocket depth is requested), binds dimensions to projected 2D geometry, verifies every value
 numerically, populates the title block and notes, and exports FCStd + DXF. Features it
 cannot resolve uniquely are reported `AMBIGUOUS` / `UNRESOLVED`, never guessed.
+
+### Automatic evidence (A11 — `sprints/A11_automatic_evidence/scripts`)
+- `extract_evidence.py` — STEP → evidence JSON (FreeCAD interpreter); `--auto-evidence` in
+  `run_mvp_demo.py` uses it instead of an evidence file and writes `extracted_evidence.json`.
+- `evidence_compare.py` — feature-by-feature comparison used by the consistency gate.
+- `generate_hole_plate_fixture.py` — builds the hole plate STEP, evidence and request.
+- `run_eval_harness.py` — multi-sample evaluation (mock by default).
 
 ### Sheet output (A10 — `sprints/A10_drawing_completion/scripts`)
 - `dxf_postprocess.py` — hole-callout leader repair and ISO dimension-text orientation.
@@ -189,18 +239,19 @@ when FreeCAD is not importable in the current interpreter.
 
 ---
 
-## Test Suite Accounting (current — A10)
+## Test Suite Accounting (current — A11)
 
 ### System Python (`python -m pytest`)
 ```
-Passed    : 288
+Passed    : 345
 Failed    :   0
 Xfailed   :   2
 Skipped   :   7  (FreeCAD-marked tests, skipped by conftest.py)
 ```
 FreeCAD work (A0, A7 renderer, A8/A9/A10 end-to-end runs) is executed through the FreeCAD 1.1
 interpreter in a subprocess, so it is covered by this run when FreeCAD is installed.
-A10 regression tests: `sprints/A10_drawing_completion/tests/test_a10_drawing_completion.py` (114).
+A10 regression tests: `sprints/A10_drawing_completion/tests/test_a10_drawing_completion.py` (114);
+A11: `sprints/A11_automatic_evidence/tests/test_a11_automatic_evidence.py` (57).
 
 ---
 
@@ -208,13 +259,18 @@ A10 regression tests: `sprints/A10_drawing_completion/tests/test_a10_drawing_com
 
 - **Mock by default.** `RealLLMProvider` needs `GEMINI_API_KEY`; live runs cost quota and send
   the engineering context to the provider.
-- **Evidence-bound.** Only what the evidence file describes can be dimensioned: overall X/Y/Z,
-  a single pocket, through holes, steps, cylindrical bosses, straight through slots and
-  corner fillet/chamfer notes. Bolt circles, counterbores/countersinks, threads, angled
-  features and tolerances / GD&T are not generated yet.
-- **Real-LLM evaluation is two samples per part.** Live Gemini reached COMPLETE_VERIFIED on all
-  three parts in both runs (see `sprints/A10_drawing_completion/reports/real_llm_evaluation.md`).
-  This is not a statistical evaluation.
+- **Prismatic, axis-aligned parts only.** Extraction and dimensioning cover overall X/Y/Z, a
+  single pocket, through/blind holes with counterbores and countersinks, bolt circles, steps,
+  cylindrical bosses, straight through slots and corner fillet/chamfer notes. Threads, angled or
+  side features, multiple pockets and free-form faces are reported as unexplained, not drawn.
+- **No per-dimension tolerances or GD&T.** These encode design intent (fits, datums, function)
+  that the STEP solid does not carry, so they cannot be derived or verified from it; the
+  validator rejects unflagged tolerances. Only the general tolerance class is printed.
+- **No detail views** yet; the A3 fallback covers parts whose features are too small for A4.
+- **Real-LLM evaluation is two samples per part.** Live Gemini reached COMPLETE_VERIFIED on the
+  three A10 parts in both runs (see `sprints/A10_drawing_completion/reports/real_llm_evaluation.md`);
+  the hole plate and the new callouts have only been run with the mock. `run_eval_harness.py`
+  makes a larger live sample a single command.
 - **Native TechDraw PDF export needs the FreeCAD GUI**; the sheet PDF is rebuilt from the DXF.
 - **No production-ready deployment.** This is a controlled research prototype.
 
@@ -240,6 +296,14 @@ python run_mvp_demo.py --step sprints/A10_drawing_completion/fixtures/feature_pl
   --evidence sprints/A10_drawing_completion/fixtures/feature_plate_spec.json \
   --outdir demo_outputs_a10_feature_plate
 
+# A11 hole plate (bore, PCD, counterbores, countersinks, blind hole) on A3, evidence from the STEP
+python run_mvp_demo.py --step sprints/A11_automatic_evidence/fixtures/hole_plate.step \
+  --request sprints/A11_automatic_evidence/fixtures/engineering_request_hole_plate.json \
+  --auto-evidence --outdir demo_outputs_a11_hole_plate_auto
+
+# Multi-sample evaluation of all four parts (mock); add --provider real --confirm-live for Gemini
+python sprints/A11_automatic_evidence/scripts/run_eval_harness.py --samples 3
+
 # Live model (requires GEMINI_API_KEY), with up to 2 validator-feedback repair rounds
 python run_mvp_demo.py --provider real --max-repair-attempts 2
 
@@ -264,8 +328,8 @@ Outputs are automatically saved to `demo_outputs/`:
 
 ## Next Planned Milestone
 
-A multi-sample real-LLM evaluation (more parts, repeated runs), then bolt circles, counterbores
-and tolerances.
+A live multi-sample evaluation with the harness (all four parts, including the new callout
+types), then detail views, threads and side features.
 
 ---
 
@@ -277,6 +341,8 @@ demo_outputs/           — Generated drawing (.FCStd, .dxf, sheet .svg/.pdf/.pn
 demo_outputs_a10_stepped_block/ — Same outputs for the A9 stepped block
 demo_outputs_a10_feature_plate/ — Same outputs for the A10 feature plate
 demo_outputs_a10_real_*/       — Live Gemini runs on the three parts (A10 evaluation)
+demo_outputs_a11_hole_plate/   — A11 hole plate (A3, supplied evidence)
+demo_outputs_a11_hole_plate_auto/ — Same part, evidence extracted from the STEP file
 sprints/
   A0_toolchain/          — FreeCAD + OCP toolchain setup and validation
   A1_step_geometry_inspection/ — geometry inspection primitives
@@ -289,6 +355,7 @@ sprints/
   A8_constrained_llm_drawingspec/        — EvidenceValidator + LLM provider pipeline
   A9_generalization/                     — stepped-block fixture and generalisation tests
   A10_drawing_completion/                — sheet preview, DXF post-processing, A10 tests
+  A11_automatic_evidence/                — STEP evidence extraction, comparison, eval harness, A11 tests
 conftest.py             — pytest marker registration (freecad marker)
 mentor_meeting_project_overview.md  — mentor-facing project summary
 mentor_meeting_project_overview.pdf — PDF export of above

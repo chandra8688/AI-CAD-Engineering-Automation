@@ -114,8 +114,8 @@
     {
       "requirement_id": "LAYOUT_SHEET_CLEARANCE",
       "expected": "All views and annotation text inside frame, clear of title block",
-      "observed": "View BOTTOM overlaps the title block: [19.0, 39.667, 169.0, 59.667]; DIM-003 text at (14.0, 49.667) is off-sheet or in the title block",
-      "status": "FAIL",
+      "observed": "All clear",
+      "status": "PASS",
       "source": "Renderer layout QA"
     },
     {
@@ -150,64 +150,66 @@
     }
   ],
   "drawing_summary": {
-    "sheet": "A4 landscape (297 x 210 mm)",
+    "sheet": "A3 landscape (420 x 297 mm)",
+    "sheet_size": "A3",
+    "template": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A7_deterministic_renderer\\templates\\A3_Landscape_MVP.svg",
     "scale": "1:1",
     "views": [
       {
         "view_id": "FRONT",
         "title": "FRONT VIEW",
         "x": 94.0,
-        "y": 142.333,
+        "y": 200.333,
         "scale": "1:1",
         "scale_value": 1.0,
         "kind": "plan",
         "page_box": [
           19.0,
-          102.333,
+          160.333,
           169.0,
-          182.333
+          240.333
         ],
         "title_anchor": [
           94.0,
-          87.333
+          145.333
         ]
       },
       {
         "view_id": "BOTTOM",
         "title": "BOTTOM VIEW",
         "x": 94.0,
-        "y": 49.667,
+        "y": 78.667,
         "scale": "1:1",
         "scale_value": 1.0,
         "kind": "elevation",
         "page_box": [
           19.0,
-          39.667,
+          68.667,
           169.0,
-          59.667
+          88.667
         ],
         "title_anchor": [
           94.0,
-          32.667
+          61.667
         ]
       },
       {
         "view_id": "ISOMETRIC",
         "title": "ISOMETRIC VIEW",
-        "x": 234.5,
-        "y": 137.5,
-        "scale": "1:2",
-        "scale_value": 0.5,
+        "x": 296.0,
+        "y": 181.0,
+        "scale": "1:1",
+        "scale_value": 1.0,
         "kind": "pictorial",
         "page_box": [
-          195.235,
-          119.822,
-          273.765,
-          155.178
+          217.469,
+          145.645,
+          374.531,
+          216.355
         ],
         "title_anchor": [
-          234.5,
-          112.822
+          296.0,
+          138.645
         ]
       }
     ],
@@ -221,10 +223,7 @@
     "all_annotations_verified": false,
     "has_failures": true,
     "section_lines": [],
-    "layout_issues": [
-      "View BOTTOM overlaps the title block: [19.0, 39.667, 169.0, 59.667]",
-      "DIM-003 text at (14.0, 49.667) is off-sheet or in the title block"
-    ],
+    "layout_issues": [],
     "title_block": {
       "part_name": "A4_Prototype_Reference_Plate",
       "drawing_number": "DWG-A4-001",
@@ -237,7 +236,8 @@
       "NOTES:",
       "1. ALL DIMENSIONS IN mm.",
       "2. THIRD ANGLE PROJECTION.",
-      "3. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+      "3. GENERAL TOLERANCES: ISO 2768-m (ASSUMED).",
+      "4. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
     ],
     "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A7_deterministic_renderer\\tests\\..\\outputs\\a7_param_test.dxf"
   }

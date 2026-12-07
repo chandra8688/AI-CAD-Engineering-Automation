@@ -8,7 +8,7 @@
 
 **Project:** AI-Assisted Process-Aware Mechanical CAD and Engineering Drawing Automation  
 **Repository root:** `c:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation`  
-**Current completed milestone:** Sprint A9 — Geometry Generalization Prototype ✅  
+**Current completed milestone:** Sprint A11 — Automatic Evidence ✅ (see section 9b; A10 in section 9)  
 **Decision at A9:** **GO** — pipeline generalizes to new geometry beyond the baseline A4 reference plate.
 
 ### Core Philosophy
@@ -369,6 +369,39 @@ Runs only in **FreeCAD's bundled Python 3.11** (not system Python 3.12).
 
 ---
 
+## 9b. A11 — Automatic Evidence (current state)
+
+**Goal:** remove the hand-written evidence file as the bottleneck, and draw the hole types real
+parts have.
+
+- `sprints/A11_automatic_evidence/scripts/extract_evidence.py` (FreeCAD interpreter):
+  `EvidenceExtractor(shape).extract()` catalogues faces, groups Z-axis cylinders by
+  (cx, cy, r, concave) — concavity probed with `shape.isInside` just outside the radius — into
+  hole stacks (through/blind via a probe below the bottom; cone = countersink; wider coaxial
+  cylinder = counterbore) and bosses; paired concave half-cylinders = slots; convex quarter
+  cylinders / 45° planes at bbox corners = fillets / chamfers; an upward face off the boundary
+  with rising walls = pocket; boundary-touching upward faces at >= 2 heights = steps; >= 3 equal
+  holes equidistant and evenly spaced = bolt circle. Hole ids are ordered by (y, x).
+  `extraction.complete` is false when any face is unexplained.
+- `run_mvp_demo.py --auto-evidence`: the inspection subprocess also runs the extractor; its
+  evidence (with request `part_name`, `material_assumption`, `process_assumption`,
+  `general_tolerance`) replaces the evidence file and is written to `extracted_evidence.json`.
+- `evidence_compare.compare_evidence(extracted, provided)`: feature-level consistency gate;
+  attributes the provided file omits are not checked, counts must match.
+- `sprints/A8_constrained_llm_drawingspec/scripts/hole_callouts.py`: callout grouping
+  (`hole_signature`) and wording, used by the mock, the prompt (`callout_groups`, "REQUIRED
+  HOLE CALLOUTS") and the validator (`callout_text_problem`).
+- Renderer: `SHEETS` table + `_use_sheet`; A3 when A4's best scale is below 1:1 and A3 is
+  larger. Callout slots are chosen by cost (sideways shift + 12 mm per row) under hard rules:
+  no text overlap, same-row order = hole order, no leader through callout/dimension text,
+  no crossing or near-parallel leaders, no vertical leaders. `left_floor` lifts the left column
+  above the title block when the bottom-left view would reach it. General tolerance note from
+  evidence `general_tolerance` (ISO 2768 only) else `ISO 2768-m (ASSUMED)`.
+- Hole plate fixture (`generate_hole_plate_fixture.py`): 120×80×12, bore Ø20, 4x Ø5.5 on PCD 44,
+  2x CBORE, 2x CSK, blind Ø8×6. Renders 15/15 on A3 at 1:1 from supplied or extracted evidence.
+- `run_eval_harness.py`: multi-sample evaluation; `--provider real` requires `--confirm-live`.
+- Tests: `sprints/A11_automatic_evidence/tests/test_a11_automatic_evidence.py`.
+
 ## 10. Runtime Requirements
 
 | Context | Python | How to run |
@@ -385,11 +418,11 @@ Tests marked `@pytest.mark.freecad` are auto-skipped when FreeCAD is not importa
 
 ---
 
-## 11. Test Suite Status (after A10)
+## 11. Test Suite Status (after A11)
 
 ### System Python (`python -m pytest`)
 ```
-Passed    : 288  (A0–A10; includes FreeCAD runs via subprocess)
+Passed    : 345  (A0–A11; includes FreeCAD runs via subprocess)
 Skipped   :   7  (freecad-marked)
 Xfailed   :   2
 Failed    :   0
@@ -530,8 +563,13 @@ The following are open problems ordered by priority, based on where A9 ended:
 > 14/14 VERIFIED. A live Gemini evaluation on all three parts reached COMPLETE_VERIFIED
 > (`demo_outputs_a10_real_*`, `sprints/A10_drawing_completion/reports/real_llm_evaluation.md`).
 > After the prompt-skeleton fix, a second live run (`demo_outputs_a10_real_v2_*`) passed on the
-> first round for all three parts. New top item: **multi-sample evaluation, then bolt circles,
-> counterbores and tolerances.**
+> first round for all three parts.
+>
+> **A11 status:** evidence extraction from STEP, the feature-level consistency gate, bolt circles,
+> counterbores, countersinks, blind holes (items 5 and 6 below), the A3 fallback, a general
+> tolerance note and a multi-sample harness are done (section 9b). Open: a live multi-sample run
+> with the harness, detail views, threads, side/angled features. Per-dimension tolerances and
+> GD&T (item 7) stay with the engineer: they are design intent the solid does not carry.
 
 ### Immediate / High Priority
 

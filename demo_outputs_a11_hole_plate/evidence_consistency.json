@@ -1,0 +1,435 @@
+{
+  "status": "CONSISTENT",
+  "checks": [
+    {
+      "check": "overall.length_x",
+      "evidence": 120.0,
+      "step": 120.0,
+      "ok": true
+    },
+    {
+      "check": "overall.width_y",
+      "evidence": 80.0,
+      "step": 80.0,
+      "ok": true
+    },
+    {
+      "check": "overall.thickness_z",
+      "evidence": 12.0,
+      "step": 12.0,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H1",
+      "evidence": [
+        6.6,
+        85.0,
+        15.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H2",
+      "evidence": [
+        4.5,
+        105.0,
+        15.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H3",
+      "evidence": [
+        5.5,
+        40.0,
+        18.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H4",
+      "evidence": [
+        5.5,
+        18.0,
+        40.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H5",
+      "evidence": [
+        20.0,
+        40.0,
+        40.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H6",
+      "evidence": [
+        5.5,
+        62.0,
+        40.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H7",
+      "evidence": [
+        8.0,
+        100.0,
+        40.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H8",
+      "evidence": [
+        5.5,
+        40.0,
+        62.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H9",
+      "evidence": [
+        6.6,
+        85.0,
+        65.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole HOLE-H10",
+      "evidence": [
+        4.5,
+        105.0,
+        65.0
+      ],
+      "step_matches": 1,
+      "ok": true
+    },
+    {
+      "check": "hole count",
+      "evidence": 10,
+      "step": 10,
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H1 present",
+      "evidence": [
+        6.6,
+        85.0,
+        15.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H1.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H1.counterbore_diameter",
+      "evidence": 11.0,
+      "step": 11.0,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H1.counterbore_depth",
+      "evidence": 6.5,
+      "step": 6.5,
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H2 present",
+      "evidence": [
+        4.5,
+        105.0,
+        15.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H2.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H2.countersink_diameter",
+      "evidence": 9.0,
+      "step": 9.0,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H2.countersink_angle",
+      "evidence": 90.0,
+      "step": 90.0,
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H3 present",
+      "evidence": [
+        5.5,
+        40.0,
+        18.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H3.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H4 present",
+      "evidence": [
+        5.5,
+        18.0,
+        40.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H4.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H5 present",
+      "evidence": [
+        20.0,
+        40.0,
+        40.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H5.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H6 present",
+      "evidence": [
+        5.5,
+        62.0,
+        40.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H6.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H7 present",
+      "evidence": [
+        8.0,
+        100.0,
+        40.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H7.type",
+      "evidence": "blind_hole",
+      "step": "blind_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H7.depth_z",
+      "evidence": 6.0,
+      "step": 6.0,
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H8 present",
+      "evidence": [
+        5.5,
+        40.0,
+        62.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H8.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H9 present",
+      "evidence": [
+        6.6,
+        85.0,
+        65.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H9.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H9.counterbore_diameter",
+      "evidence": 11.0,
+      "step": 11.0,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H9.counterbore_depth",
+      "evidence": 6.5,
+      "step": 6.5,
+      "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H10 present",
+      "evidence": [
+        4.5,
+        105.0,
+        65.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H10.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H10.countersink_diameter",
+      "evidence": 9.0,
+      "step": 9.0,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H10.countersink_angle",
+      "evidence": 90.0,
+      "step": 90.0,
+      "ok": true
+    },
+    {
+      "check": "feature: hole count",
+      "evidence": 10,
+      "step": 10,
+      "ok": true
+    },
+    {
+      "check": "feature: bosses count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: slots count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: bolt circle BC1 present",
+      "evidence": [
+        40.0,
+        40.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: bolt circle BC1.diameter",
+      "evidence": 44.0,
+      "step": 44.0,
+      "ok": true
+    },
+    {
+      "check": "feature: bolt circle BC1.count",
+      "evidence": 4,
+      "step": 4,
+      "ok": true
+    },
+    {
+      "check": "feature: bolt circle BC1.hole_diameter",
+      "evidence": 5.5,
+      "step": 5.5,
+      "ok": true
+    },
+    {
+      "check": "feature: bolt circle BC1.hole_ids",
+      "evidence": [
+        "H3",
+        "H4",
+        "H6",
+        "H8"
+      ],
+      "step": [
+        "H3",
+        "H4",
+        "H6",
+        "H8"
+      ],
+      "ok": true
+    },
+    {
+      "check": "feature: bolt circle count",
+      "evidence": 1,
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: pocket count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: step count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: corner fillets present",
+      "evidence": null,
+      "step": null,
+      "ok": true
+    },
+    {
+      "check": "feature: corner chamfers present",
+      "evidence": null,
+      "step": null,
+      "ok": true
+    }
+  ],
+  "mismatches": []
+}

@@ -168,6 +168,8 @@ def build_part_and_drawing():
     
     # Save FCStd
     fcstd_path = os.path.join(outputs_dir, "reference_drawing.FCStd")
+    if os.path.exists(fcstd_path):
+        os.remove(fcstd_path)  # overwriting makes FreeCAD leave a timestamped .FCBak backup
     doc.saveAs(fcstd_path)
     print(f"SUCCESS: Created {fcstd_path}")
     

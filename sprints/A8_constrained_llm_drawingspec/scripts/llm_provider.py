@@ -2,6 +2,9 @@ import os
 import sys
 import json
 import re
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hole_callouts import bolt_circle_for, callout_text, hole_groups  # noqa: E402
 import time
 import hashlib
 
@@ -242,6 +245,12 @@ def _legacy_a4_plate_spec():
         }
 
 
+def _hole_sort_key(h):
+    d = h.get("diameter")
+    return (d is None, d if d is not None else 0.0, str(h.get("type")), h.get("counterbore_diameter") or 0.0,
+            h.get("countersink_diameter") or 0.0)
+
+
 def _fmt_mm(value):
     """Format a millimetre value the way callouts display it (10 -> '10.0')."""
     return f"{float(value):.1f}"
@@ -292,10 +301,21 @@ def evidence_vocabulary(reference_spec):
         })
         by_diameter.setdefault(h.get("diameter"), []).append(fid)
 
+    hole_specs = {f"HOLE-{h['id']}": h for h in features.get("holes", []) or []}
+    callout_groups = []
+    for fids in sorted(hole_groups(features.get("holes", []) or []).values(), key=lambda f: _hole_sort_key(hole_specs[f[0]])):
+        anchor = hole_specs[fids[0]]
+        callout_groups.append({
+            "feature_ids": fids, "anchor": fids[0], "diameter": anchor.get("diameter"),
+            "type": anchor.get("type"), "center_x": anchor.get("center_x"), "center_y": anchor.get("center_y"),
+            "displayed_text": callout_text(anchor, len(fids), bolt_circle_for(fids[0], features)),
+        })
+
     return {
         "semantic_dimensions": semantics,
         "holes": holes,
         "holes_by_diameter": by_diameter,
+        "callout_groups": callout_groups,
         "positions": position_plan(overall, _located_features(features)),
         "step_dimensions": step_dimension_plan(overall, features),
         "feature_dimensions": feature_dimension_plan(features),
@@ -327,10 +347,32 @@ def hole_position_plan(overall, holes):
     return position_plan(overall, [dict(h, prefix="HOLE") for h in holes])
 
 
+def _centred_bolt_circle_holes(features):
+    """Ids of bolt-circle holes whose pattern centre is itself a hole or boss centre.
+
+    Such a pattern is fully defined by its centre feature (located normally) and the
+    PCD in the callout, so its holes need no position dimensions of their own.
+    """
+    centres = [(h.get("center_x"), h.get("center_y")) for h in features.get("holes", []) or []]
+    centres += [(b.get("center_x"), b.get("center_y")) for b in features.get("bosses", []) or []]
+    skip = set()
+    for bc in features.get("bolt_circles", []) or []:
+        cx, cy = bc.get("center_x"), bc.get("center_y")
+        if cx is None or cy is None:
+            continue
+        if any(x is not None and y is not None and abs(float(x) - float(cx)) < 1e-6 and abs(float(y) - float(cy)) < 1e-6
+               for x, y in centres):
+            skip.update(bc.get("hole_ids") or [])
+    return skip
+
+
 def _located_features(features):
     """Holes, bosses and slots as locatable items for position_plan."""
     items = []
+    on_centred_pcd = _centred_bolt_circle_holes(features)
     for h in features.get("holes", []) or []:
+        if h.get("id") in on_centred_pcd:
+            continue
         items.append({"feature_id": f"HOLE-{h['id']}", "prefix": "HOLE",
                       "center_x": h.get("center_x"), "center_y": h.get("center_y")})
     for b in features.get("bosses", []) or []:
@@ -522,23 +564,20 @@ def build_drawingspec_from_evidence(reference_spec, request=None, generated_by="
         })
 
     callouts = []
-    holes_by_id = {h["feature_id"]: h for h in vocab["holes"]}
-    for diameter, fids in sorted(vocab["holes_by_diameter"].items(), key=lambda kv: (kv[0] is None, kv[0])):
-        if diameter is None:
+    for group in vocab["callout_groups"]:
+        if group["diameter"] is None:
             continue
-        anchor = holes_by_id[sorted(fids)[0]]
-        thru = " THRU" if anchor.get("type") == "through_hole" else ""
         callout = {
             "callout_id": f"CALL-{len(callouts) + 1:03d}",
-            "feature_id": anchor["feature_id"],
+            "feature_id": group["anchor"],
             "callout_type": "hole_diameter",
             "target_view": "TOP",
-            "nominal_size": float(diameter),
-            "displayed_text": f"{len(fids)}x Ø{_fmt_mm(diameter)}{thru}",
-            "applies_to": sorted(fids),
+            "nominal_size": float(group["diameter"]),
+            "displayed_text": group["displayed_text"],
+            "applies_to": list(group["feature_ids"]),
         }
-        if anchor.get("center_x") is not None and anchor.get("center_y") is not None:
-            callout["position_hint"] = {"center_x": anchor["center_x"], "center_y": anchor["center_y"]}
+        if group.get("center_x") is not None and group.get("center_y") is not None:
+            callout["position_hint"] = {"center_x": group["center_x"], "center_y": group["center_y"]}
         callouts.append(callout)
 
     return {
@@ -918,6 +957,14 @@ def build_real_llm_prompt(system_rules, context, request):
                 f"- {h['feature_id']}: diameter {h['diameter']} mm, type {h['type']}, "
                 f"center ({h['center_x']}, {h['center_y']})"
             )
+        lines.append("")
+        lines.append("## REQUIRED HOLE CALLOUTS (one callout per group of identical holes; feature_id = the first "
+                     "hole of the group, nominal_size = its diameter, position_hint = that hole's centre; every "
+                     "number in displayed_text must be a trusted value, and depth / counterbore / countersink / "
+                     "PCD values must be stated):")
+        for g in vocab["callout_groups"]:
+            lines.append(f"- feature_id={g['anchor']} covers {', '.join(g['feature_ids'])}: "
+                         f"displayed_text='{g['displayed_text']}'")
     else:
         lines.append("- (none: emit no callouts)")
 

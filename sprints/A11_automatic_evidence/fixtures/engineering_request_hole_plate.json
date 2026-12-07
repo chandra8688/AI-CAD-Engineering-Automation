@@ -1,0 +1,9 @@
+{
+  "request_id": "REQ-A11-001",
+  "part_name": "A11_Prototype_Hole_Plate",
+  "intent": "Create a manufacturing drawing for the hole plate: views, overall dimensions, hole callouts including counterbores, countersinks, the blind hole and the bolt circle, and hole locations.",
+  "drawing_number": "DWG-A11-001",
+  "revision": "A",
+  "material_assumption": "Steel S235",
+  "general_tolerance": "ISO 2768-m"
+}

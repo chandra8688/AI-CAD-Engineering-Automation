@@ -27,6 +27,7 @@ CLI:
 import os
 import sys
 import json
+import re
 import math
 
 FREECAD_BIN_CANDIDATES = [
@@ -39,10 +40,24 @@ FREECAD_BIN_CANDIDATES = [
     r"C:\Users\Chandra Shekar\AppData\Local\Programs\FreeCAD\bin",
 ]
 
-# --- Sheet geometry: A4 landscape template, TechDraw page coordinates (mm, Y up) ---
-SHEET_INNER = (15.0, 15.0, 282.0, 195.0)       # xmin, ymin, xmax, ymax of inner frame
-TITLE_BLOCK = (157.0, 15.0, 282.0, 50.0)       # xmin, ymin, xmax, ymax
-NOTES_BOX = (160.0, 54.0, 282.0, 80.0)         # region above the title block for notes
+# --- Sheet geometry: landscape templates, TechDraw page coordinates (mm, Y up) ---
+# A4 is the default; a part that only fits A4 below 1:1 moves to A3 when that gives a larger scale.
+SHEETS = {
+    "A4": {"size": (297.0, 210.0), "inner": (15.0, 15.0, 282.0, 195.0), "title": (157.0, 15.0, 282.0, 50.0),
+           "notes": (160.0, 54.0, 282.0, 80.0), "template": "A4_Landscape_MVP.svg"},
+    "A3": {"size": (420.0, 297.0), "inner": (15.0, 15.0, 405.0, 282.0), "title": (280.0, 15.0, 405.0, 50.0),
+           "notes": (283.0, 54.0, 405.0, 80.0), "template": "A3_Landscape_MVP.svg"},
+}
+SHEET_INNER = SHEETS["A4"]["inner"]            # xmin, ymin, xmax, ymax of inner frame
+TITLE_BLOCK = SHEETS["A4"]["title"]            # xmin, ymin, xmax, ymax
+NOTES_BOX = SHEETS["A4"]["notes"]              # region above the title block for notes
+
+
+def _use_sheet(name):
+    """Switch the module sheet geometry (one drawing per renderer process)."""
+    global SHEET_INNER, TITLE_BLOCK, NOTES_BOX
+    sheet = SHEETS[name]
+    SHEET_INNER, TITLE_BLOCK, NOTES_BOX = sheet["inner"], sheet["title"], sheet["notes"]
 
 # Space reserved around each orthographic view for dimensions (page mm).
 # View padding is computed per view from the dimension rows it needs (layout_views).
@@ -107,6 +122,8 @@ FEATURE_SEMANTICS = HOLE_POSITION_SEMANTICS + PITCH_SEMANTICS + STEP_SEMANTICS +
 DATUM_SEMANTICS = HOLE_POSITION_SEMANTICS + ("STEP_HEIGHT_Z",)
 INSIDE_ROOM = 14.0      # free page mm needed beside a feature to dimension it in open space
 STEP_DIM_GAP = 8.0      # step-length dimension line height above the step face (page mm)
+DEFAULT_GENERAL_TOLERANCE = "ISO 2768-m"
+ROW_COST = 12.0         # callout placement: one extra row out costs as much as 12 mm of sideways shift
 ARROW_CLEAR = 6.0       # page mm kept free beyond each end of a dimension sharing a row
 
 
@@ -245,6 +262,8 @@ class DeterministicRenderer:
         self.hole_groups = []
 
         self.scale = (1, 1)
+        self.sheet = "A4"
+        _use_sheet("A4")
         self.layout = {}                    # view_id -> layout record
         self._annotations = []              # pending dimension objects to place + verify
         self.validation_results = []
@@ -673,6 +692,18 @@ class DeterministicRenderer:
     # Page, views and layout
     # ------------------------------------------------------------------
 
+    def _template_path(self, sheet):
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        return os.path.abspath(os.path.join(script_dir, "..", "templates", SHEETS[sheet]["template"]))
+
+    def _set_template(self, sheet):
+        """Point the page template at the chosen sheet size (repo templates only)."""
+        path = self._template_path(sheet)
+        self.template_path = path if os.path.exists(path) else getattr(self, "template_path", None)
+        tmpl = getattr(self.page, "Template", None) if self.page is not None else None
+        if tmpl is not None and os.path.exists(path) and getattr(tmpl, "Template", None) != path:
+            tmpl.Template = path
+
     def create_page(self):
         self.page = self.doc.addObject('TechDraw::DrawPage', 'Page')
         template = self.doc.addObject('TechDraw::DrawSVGTemplate', 'Template')
@@ -695,6 +726,7 @@ class DeterministicRenderer:
 
         if template_path:
             template.Template = template_path
+        self.template_path = template_path or None
         self.page.Template = template
 
     @staticmethod
@@ -872,20 +904,48 @@ class DeterministicRenderer:
             p = pad[vid]
             return w * s + p["left"] + p["right"], h * s + p["top"] + p["bottom"]
 
-        x0, y0, x1, y1 = SHEET_INNER
-        chosen = None
-        for num, den in STANDARD_SCALES:
-            s = num / den
-            pad = pads(s)
-            lw = max((cell(v, s, pad)[0] for v in left_col), default=0.0)
-            lh = sum(cell(v, s, pad)[1] for v in left_col)
-            rw = max((cell(v, s, pad)[0] for v in right_col), default=0.0)
-            rh = sum(cell(v, s, pad)[1] for v in right_col)
-            if lw + rw <= (x1 - x0) and lh <= (y1 - y0) and rh <= (y1 - NOTES_BOX[3]):
-                chosen = (num, den)
-                break
+        def left_floor(sheet, s, pad):
+            """
+            Lowest y the left column may use. The bottom-left view sits in the
+            title-block band unless the view itself reaches past the title
+            block's left edge; then the column starts above the title block.
+            (Its right-hand dimensions are mostly drawn at internal walls, so
+            they are left to the layout check, which fails visibly.)
+            """
+            sx0, sy0 = SHEETS[sheet]["inner"][:2]
+            title = SHEETS[sheet]["title"]
+            if not left_col:
+                return sy0
+            b = left_col[-1]
+            right_edge = sx0 + pad[b]["left"] + size[b][0] * s
+            return sy0 if right_edge <= title[0] - 2.0 else title[3] + 2.0
+
+        def best_scale(sheet):
+            sx0, sy0, sx1, sy1 = SHEETS[sheet]["inner"]
+            notes_top = SHEETS[sheet]["notes"][3]
+            for num, den in STANDARD_SCALES:
+                s = num / den
+                pad = pads(s)
+                lw = max((cell(v, s, pad)[0] for v in left_col), default=0.0)
+                lh = sum(cell(v, s, pad)[1] for v in left_col)
+                rw = max((cell(v, s, pad)[0] for v in right_col), default=0.0)
+                rh = sum(cell(v, s, pad)[1] for v in right_col)
+                if lw + rw <= (sx1 - sx0) and lh <= (sy1 - left_floor(sheet, s, pad)) and rh <= (sy1 - notes_top):
+                    return (num, den)
+            return None
+
+        chosen, sheet = best_scale("A4"), "A4"
+        if chosen is None or chosen[0] < chosen[1]:
+            # Below 1:1 on A4: use A3 if it gives a larger scale.
+            a3 = best_scale("A3")
+            if a3 is not None and (chosen is None or a3[0] / a3[1] > chosen[0] / chosen[1]):
+                chosen, sheet = a3, "A3"
         if chosen is None:
             chosen = STANDARD_SCALES[-1]
+        self.sheet = sheet
+        _use_sheet(sheet)
+        self._set_template(sheet)
+        x0, y0, x1, y1 = SHEET_INNER
         self.scale = chosen
         s = chosen[0] / chosen[1]
         pad = pads(s)
@@ -909,8 +969,9 @@ class DeterministicRenderer:
 
         label = _scale_label(*chosen)
         lw = max((cell(v, s, pad)[0] for v in left_col), default=0.0)
-        # Spread spare height evenly between the left-column views.
-        spare = max(0.0, (y1 - y0) - sum(cell(v, s, pad)[1] for v in left_col))
+        # Spread spare height evenly between the left-column views (above the title block if needed).
+        floor = left_floor(sheet, s, pad)
+        spare = max(0.0, (y1 - floor) - sum(cell(v, s, pad)[1] for v in left_col))
         gap = spare / (len(left_col) + 1) if left_col else 0.0
         cursor = y1 - gap
         for vid in left_col:
@@ -1250,7 +1311,7 @@ class DeterministicRenderer:
     @staticmethod
     def _free_row(rows, key, span):
         for n, occ in enumerate(rows.get(key, [])):
-            if all(span[1] <= a or span[0] >= b for a, b in occ):
+            if all(span[1] <= o[0] or span[0] >= o[1] for o in occ):
                 return n
         return len(rows.get(key, []))
 
@@ -1273,6 +1334,159 @@ class DeterministicRenderer:
         tw = 2.2 * (len(label) + (1 if ann.get("semantic") == "BOSS_DIAMETER" else 0))
         mid = (a + b) / 2.0
         return (min(a, mid - tw / 2.0) - ARROW_CLEAR, max(b, mid + tw / 2.0) + ARROW_CLEAR)
+
+    @staticmethod
+    def _callout_width(ann):
+        """Page-mm width of a hole callout's text (3.5 mm text, ~0.6 em per character)."""
+        text = str((ann.get("record") or {}).get("expected") or "")
+        return 2.1 * max(len(text), 6) + 4.0
+
+    @staticmethod
+    def _callout_preferred(ann, extent, s):
+        hx = ann["center"][0]
+        xmin, _, xmax, _ = extent
+        return hx * s + (-14.0 if hx <= (xmin + xmax) / 2.0 else 14.0)
+
+    @staticmethod
+    def _row_y(side, n, extent, s):
+        """View-relative page y of the text anchor of row n on the top/bottom side."""
+        gap = DIM_GAP + n * DIM_STACK
+        return extent[1] * s - gap if side == "bottom" else extent[3] * s + gap
+
+    def _callout_geometry(self, ann, side, n, c, extent, s):
+        """Text box and leader (view-relative page mm) of a callout at row n, text centre c."""
+        w = self._callout_width(ann)
+        ty = self._row_y(side, n, extent, s)
+        box = (c - w / 2.0 - 1.0, ty - 1.5, c + w / 2.0 + 1.0, ty + 4.0)
+        hx, hy = ann["center"][0] * s, ann["center"][1] * s
+        # Same landing rule as the DXF leader repair: the end of the text nearer the hole.
+        land = (c + w / 2.0 if hx > c else c - w / 2.0, ty - 1.0)
+        d = math.hypot(land[0] - hx, land[1] - hy) or 1.0
+        r = ann["radius"] * s
+        tip = (hx + (land[0] - hx) / d * r, hy + (land[1] - hy) / d * r)
+        return box, (tip, land)
+
+    @staticmethod
+    def _segment_hits_box(seg, box):
+        """True if the segment passes through the open box (Liang-Barsky clipping)."""
+        (x1, y1), (x2, y2) = seg
+        dx, dy = x2 - x1, y2 - y1
+        t0, t1 = 0.0, 1.0
+        for p, q in ((-dx, x1 - box[0]), (dx, box[2] - x1), (-dy, y1 - box[1]), (dy, box[3] - y1)):
+            if p == 0:
+                if q <= 0:
+                    return False
+                continue
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+            if t0 >= t1:
+                return False
+        return True
+
+    @staticmethod
+    def _point_segment_distance(p, seg):
+        (x1, y1), (x2, y2) = seg
+        dx, dy = x2 - x1, y2 - y1
+        L = dx * dx + dy * dy
+        t = 0.0 if L == 0 else max(0.0, min(1.0, ((p[0] - x1) * dx + (p[1] - y1) * dy) / L))
+        return math.hypot(p[0] - (x1 + t * dx), p[1] - (y1 + t * dy))
+
+    @staticmethod
+    def _segments_cross(a, b):
+        (p1, p2), (q1, q2) = a, b
+
+        def orient(o, p, q):
+            return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+        d1, d2 = orient(q1, q2, p1), orient(q1, q2, p2)
+        d3, d4 = orient(p1, p2, q1), orient(p1, p2, q2)
+        return d1 * d2 < 0 and d3 * d4 < 0
+
+    def _callout_slot(self, rows, key, ann, extent, s, accept=None):
+        """
+        Row and text centre (view-relative page mm along the row) for a hole callout.
+        Callouts share a row when their text does not overlap; the text may slide
+        along the row away from its hole (its leader is drawn at an angle anyway).
+        A position is rejected if its leader would cross another callout's text or
+        leader, or its text would sit on another leader. Row entries of callouts
+        are (a, b, hole_x); text boxes and leaders are kept under ("_geo",) + key.
+        """
+        w = self._callout_width(ann)
+        pref = self._callout_preferred(ann, extent, s)
+        xmin, _, xmax, _ = extent
+        lo, hi = xmin * s - 40.0, xmax * s + 40.0
+        geo = rows.get(("_geo",) + key, [])
+        existing = rows.get(key, [])
+        hx = ann["center"][0] * s
+
+        def in_order(c, o):
+            # Callout texts in one row keep the left-to-right order of their holes.
+            if len(o) < 3:
+                return True
+            return hx <= o[2] if c < (o[0] + o[1]) / 2.0 else hx >= o[2]
+
+        def too_close(a, b):
+            # Leaders closer than 2.5 mm read as one line.
+            return min(self._point_segment_distance(p, b) for p in a) < 2.5 or                 min(self._point_segment_distance(p, a) for p in b) < 2.5
+        best = None  # (cost, row, centre): a far slot in a near row can lose to a near slot one row out
+        for n in range(len(existing) + 3):
+            occ = existing[n] if n < len(existing) else []
+            cands = [pref] + [o[1] + w / 2.0 + 1.0 for o in occ] + [o[0] - w / 2.0 - 1.0 for o in occ]
+            cands += [pref + k * 8.0 for k in range(-12, 13) if k]
+            ok = []
+            for c in cands:
+                if not (lo <= c - w / 2.0 and c + w / 2.0 <= hi):
+                    continue
+                if not all((c + w / 2.0 <= o[0] or c - w / 2.0 >= o[1]) and in_order(c, o) for o in occ):
+                    continue
+                box, leader = self._callout_geometry(ann, key[1], n, c, extent, s)
+                (lx1, ly1), (lx2, ly2) = leader
+                if abs(lx2 - lx1) < 0.27 * abs(ly2 - ly1):
+                    continue  # drafting practice: leaders are inclined (here 15-75 deg), never vertical
+                if any(self._segment_hits_box(leader, g_box) or (g_lead is not None and (
+                       self._segment_hits_box(g_lead, box) or self._segments_cross(leader, g_lead)
+                       or too_close(leader, g_lead)))
+                       for g_box, g_lead in geo):
+                    continue
+                if accept is not None and not accept(key[1], n, c):
+                    continue
+                ok.append(c)
+            if ok:
+                c = min(ok, key=lambda c: abs(c - pref))
+                cost = abs(c - pref) + ROW_COST * n
+                if best is None or cost < best[0]:
+                    best = (cost, n, c)
+        return best[1:] if best else None
+
+    def _choose_callout(self, rows, view, side, ann, extent, s, blocked=None):
+        """
+        (side, row, text centre) for a hole callout: the nearer side first, the
+        other side if the nearer one has no clean slot (`blocked` rejects positions
+        on sheet furniture), else the next new row on the nearer side.
+        """
+        other = "top" if side == "bottom" else "bottom"
+        accept = (lambda sd, n, c: not blocked(sd, n, c)) if blocked else None
+        for sd in (side, other):
+            slot = self._callout_slot(rows, (view, sd), ann, extent, s, accept)
+            if slot is not None:
+                return (sd,) + slot
+        return side, len(rows.get((view, side), [])), self._callout_preferred(ann, extent, s)
+
+    def _take_linear(self, rows, key, n, span, ann, extent, s):
+        """Take a row for a linear dimension; on top/bottom rows its text becomes a leader obstacle."""
+        self._take_row(rows, key, n, span)
+        if key[1] in ("top", "bottom") and ann.get("axis2d") == "x":
+            a, b = sorted(p[0] * s for p in ann["points"])
+            mid, tw = (a + b) / 2.0, 2.2 * 4
+            ty = self._row_y(key[1], n, extent, s)
+            rows.setdefault(("_geo",) + key, []).append(((mid - tw / 2.0 - 1.0, ty - 0.5, mid + tw / 2.0 + 1.0, ty + 5.0), None))
+
+    def _take_callout(self, rows, key, n, c, ann, extent, s):
+        w = self._callout_width(ann)
+        self._take_row(rows, key, n, (c - w / 2.0, c + w / 2.0, ann["center"][0] * s))
+        rows.setdefault(("_geo",) + key, []).append(self._callout_geometry(ann, key[1], n, c, extent, s))
 
     @staticmethod
     def _order_key(ann, s):
@@ -1348,9 +1562,13 @@ class DeterministicRenderer:
                 continue
             side, _ = self._row_side(ann, ext)
             key = (ann["view"], side)
+            if ann["kind"] != "linear":
+                side, n, c = self._choose_callout(rows, ann["view"], side, ann, ext, s)
+                self._take_callout(rows, (ann["view"], side), n, c, ann, ext, s)
+                continue
             span = self._span(ann, s)
-            self._take_row(rows, key, self._free_row(rows, key, span), span)
-        return {k: len(v) for k, v in rows.items()}
+            self._take_linear(rows, key, self._free_row(rows, key, span), span, ann, ext, s)
+        return {k: len(v) for k, v in rows.items() if k[0] != "_geo"}
 
     def _avoid_overall_height(self, ann, lay, s):
         """Move a boss-height dimension to the other boss wall if the overall height sits on its side."""
@@ -1436,7 +1654,7 @@ class DeterministicRenderer:
                     side = opposite[side]
                     key = (ann["view"], side)
                     n = self._free_row(rows, key, span)
-                self._take_row(rows, key, n, span)
+                self._take_linear(rows, key, n, span, ann, lay["extent"], s)
                 px, py = offset(side, n, along)
                 obj.X, obj.Y = px + sx, py + sy
                 ann["side"] = side
@@ -1444,17 +1662,21 @@ class DeterministicRenderer:
                 # Hole callout: text on the next free row of the side nearest the
                 # hole (bottom/top), offset sideways so the leader runs at an angle.
                 (hx, hy), r = ann["center"], ann["radius"]
+                w = self._callout_width(ann)
                 key = (ann["view"], side)
-                n = self._free_row(rows, key, full)
-                tx, ty = offset(side, n, hx)
-                tx -= 14.0 if hx <= (xmin + xmax) / 2.0 else -14.0
-                tx = min(max(tx, SHEET_INNER[0] + 18.0 - vx), SHEET_INNER[2] - 18.0 - vx)
-                if self._blocked(vx + tx, vy + ty):
-                    side = opposite[side]
-                    key = (ann["view"], side)
-                    n = self._free_row(rows, key, full)
-                    _, ty = offset(side, n, hx)
-                self._take_row(rows, key, n, full)
+                def clamp(c):
+                    return min(max(c, SHEET_INNER[0] + w / 2.0 + 2.0 - vx), SHEET_INNER[2] - w / 2.0 - 2.0 - vx)
+
+                def blocked(sd, n, c):
+                    _, ty = offset(sd, n, hx)
+                    tx = clamp(c)
+                    return any(self._blocked(vx + tx + dx, vy + ty) for dx in (0.0, w / 2.0, -w / 2.0))
+
+                side, n, c = self._choose_callout(rows, ann["view"], side, ann, lay["extent"], s, blocked)
+                key = (ann["view"], side)
+                _, ty = offset(side, n, hx)
+                tx = clamp(c)
+                self._take_callout(rows, key, n, tx, ann, lay["extent"], s)
                 obj.X, obj.Y = tx, ty
                 ann["side"] = side
             ann["page_text"] = (round(vx + obj.X.Value, 3), round(vy + obj.Y.Value, 3))
@@ -1660,6 +1882,20 @@ class DeterministicRenderer:
                 self.verified_note_texts.append(str(note.get("displayed_text")))
             self.validation_results.append(rec)
 
+    def _general_tolerance(self):
+        """
+        (class, stated) for the general-tolerance note. Only the trusted evidence
+        (or the engineering request merged into it) can state the class, and only
+        as an ISO 2768 class; otherwise ISO 2768-m is printed as an assumption.
+        Per-dimension tolerances stay out of scope: they encode design intent the
+        STEP solid does not carry (see the validator's tolerance gate).
+        """
+        raw = str(((self.evidence or {}).get("metadata") or {}).get("general_tolerance") or "").strip().upper()
+        m = re.fullmatch(r"(?:ISO\s*)?2768-?([FMCV])([HKL])?", raw)
+        if m:
+            return f"ISO 2768-{m.group(1).lower()}{m.group(2) or ''}", True
+        return DEFAULT_GENERAL_TOLERANCE, False
+
     def add_notes(self):
         meta = self.spec.get("metadata", {})
         notes = ["NOTES:", "1. ALL DIMENSIONS IN mm.", "2. THIRD ANGLE PROJECTION."]
@@ -1668,6 +1904,8 @@ class DeterministicRenderer:
                     or meta.get("material_assumption"))
         if material:
             notes.append(f"{len(notes)}. MATERIAL: {material} (ASSUMED).")
+        tol, stated = self._general_tolerance()
+        notes.append(f"{len(notes)}. GENERAL TOLERANCES: {tol}{'' if stated else ' (ASSUMED)'}.")
         for text in getattr(self, "verified_note_texts", []):
             notes.append(f"{len(notes)}. {text}.")
         # Every sheet from this pipeline is an AI proposal: the model cannot switch the review label off.
@@ -1717,7 +1955,9 @@ class DeterministicRenderer:
             counts[r["status"]] = counts.get(r["status"], 0) + 1
         failed = [r for r in self.validation_results if r["status"] in ("FAIL", "MISMATCH")]
         return {
-            "sheet": "A4 landscape (297 x 210 mm)",
+            "sheet": f"{self.sheet} landscape ({SHEETS[self.sheet]['size'][0]:g} x {SHEETS[self.sheet]['size'][1]:g} mm)",
+            "sheet_size": self.sheet,
+            "template": getattr(self, "template_path", None),
             "scale": _scale_label(*self.scale),
             "views": [{"view_id": vid, **{k: v for k, v in lay.items() if k != "extent"}} for vid, lay in self.layout.items()],
             "annotation_status_counts": counts,

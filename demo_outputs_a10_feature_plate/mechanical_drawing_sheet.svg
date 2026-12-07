@@ -157,9 +157,9 @@
 <polyline points="33.000,45.667 33.000,35.667" stroke-width="0.18"/>
 <polygon points="32.583,50.667 33.417,50.667 33.000,45.667 33.000,45.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
 <polygon points="32.583,30.667 33.417,30.667 33.000,35.667 33.000,35.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
-<polygon points="114.083,88.464 115.632,91.082 114.700,91.443 114.700,91.443" fill="#000000" stroke="#000000" stroke-width="0.05"/>
-<polyline points="115.166,91.262 125.000,116.667" stroke-width="0.18"/>
-<polyline points="125.000,116.667 140.600,116.667" stroke-width="0.18"/>
+<polygon points="112.286,88.580 112.057,91.613 111.086,91.375 111.086,91.375" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="111.571,91.494 105.400,116.667" stroke-width="0.18"/>
+<polyline points="105.400,116.667 132.600,116.667" stroke-width="0.18"/>
 </g>
 <g id="text" font-family="Arial, Helvetica, sans-serif" fill="#000000" stroke="none">
 <text x="93.000" y="104.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">100</text>
@@ -174,14 +174,15 @@
 <text x="32.000" y="90.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 32.000 90.667)">10</text>
 <text x="22.000" y="80.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 22.000 80.667)">30</text>
 <text x="32.000" y="40.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 32.000 40.667)">10</text>
-<text x="127.000" y="115.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">2x Ø6 THRU</text>
+<text x="119.000" y="115.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">2x Ø6 THRU</text>
 <text x="93.000" y="125.667" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">TOP VIEW</text>
 <text x="93.000" y="183.333" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">FRONT VIEW</text>
 <text x="221.500" y="104.249" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">ISOMETRIC VIEW (SCALE 1:1)</text>
-<text x="162.0" y="138.0" font-size="2.6" font-weight="bold">NOTES:</text>
-<text x="162.0" y="142.0" font-size="2.6">1. ALL DIMENSIONS IN mm.</text>
-<text x="162.0" y="146.0" font-size="2.6">2. THIRD ANGLE PROJECTION.</text>
-<text x="162.0" y="150.0" font-size="2.6">3. MATERIAL: Aluminum 6061-T6 (ASSUMED).</text>
-<text x="162.0" y="154.0" font-size="2.6">4. ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45°.</text>
-<text x="162.0" y="158.0" font-size="2.6">5. AI-PROPOSED: ENGINEER REVIEW REQUIRED.</text>
+<text x="162.0" y="134.0" font-size="2.6" font-weight="bold">NOTES:</text>
+<text x="162.0" y="138.0" font-size="2.6">1. ALL DIMENSIONS IN mm.</text>
+<text x="162.0" y="142.0" font-size="2.6">2. THIRD ANGLE PROJECTION.</text>
+<text x="162.0" y="146.0" font-size="2.6">3. MATERIAL: Aluminum 6061-T6 (ASSUMED).</text>
+<text x="162.0" y="150.0" font-size="2.6">4. GENERAL TOLERANCES: ISO 2768-m (ASSUMED).</text>
+<text x="162.0" y="154.0" font-size="2.6">5. ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45°.</text>
+<text x="162.0" y="158.0" font-size="2.6">6. AI-PROPOSED: ENGINEER REVIEW REQUIRED.</text>
 </g></svg>

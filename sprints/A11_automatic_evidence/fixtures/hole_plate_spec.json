@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "part_name": "A11_Prototype_Hole_Plate",
+    "material_assumption": "Steel S235",
+    "general_tolerance": "ISO 2768-m",
+    "process_assumption": "3-Axis CNC Milling",
+    "description": "Plate with a bore, a bolt circle, counterbored, countersunk and blind holes (Sprint A11)."
+  },
+  "geometry": {
+    "overall": {
+      "length_x": 120.0,
+      "width_y": 80.0,
+      "thickness_z": 12.0
+    },
+    "features": {
+      "holes": [
+        {
+          "id": "H1",
+          "type": "through_hole",
+          "diameter": 6.6,
+          "center_x": 85.0,
+          "center_y": 15.0,
+          "depth_z": 12.0,
+          "counterbore_diameter": 11.0,
+          "counterbore_depth": 6.5
+        },
+        {
+          "id": "H2",
+          "type": "through_hole",
+          "diameter": 4.5,
+          "center_x": 105.0,
+          "center_y": 15.0,
+          "depth_z": 12.0,
+          "countersink_diameter": 9.0,
+          "countersink_angle": 90.0
+        },
+        {
+          "id": "H3",
+          "type": "through_hole",
+          "diameter": 5.5,
+          "center_x": 40.0,
+          "center_y": 18.0,
+          "depth_z": 12.0
+        },
+        {
+          "id": "H4",
+          "type": "through_hole",
+          "diameter": 5.5,
+          "center_x": 18.0,
+          "center_y": 40.0,
+          "depth_z": 12.0
+        },
+        {
+          "id": "H5",
+          "type": "through_hole",
+          "diameter": 20.0,
+          "center_x": 40.0,
+          "center_y": 40.0,
+          "depth_z": 12.0
+        },
+        {
+          "id": "H6",
+          "type": "through_hole",
+          "diameter": 5.5,
+          "center_x": 62.0,
+          "center_y": 40.0,
+          "depth_z": 12.0
+        },
+        {
+          "id": "H7",
+          "type": "blind_hole",
+          "diameter": 8.0,
+          "center_x": 100.0,
+          "center_y": 40.0,
+          "depth_z": 6.0
+        },
+        {
+          "id": "H8",
+          "type": "through_hole",
+          "diameter": 5.5,
+          "center_x": 40.0,
+          "center_y": 62.0,
+          "depth_z": 12.0
+        },
+        {
+          "id": "H9",
+          "type": "through_hole",
+          "diameter": 6.6,
+          "center_x": 85.0,
+          "center_y": 65.0,
+          "depth_z": 12.0,
+          "counterbore_diameter": 11.0,
+          "counterbore_depth": 6.5
+        },
+        {
+          "id": "H10",
+          "type": "through_hole",
+          "diameter": 4.5,
+          "center_x": 105.0,
+          "center_y": 65.0,
+          "depth_z": 12.0,
+          "countersink_diameter": 9.0,
+          "countersink_angle": 90.0
+        }
+      ],
+      "bolt_circles": [
+        {
+          "id": "BC1",
+          "type": "bolt_circle",
+          "diameter": 44.0,
+          "center_x": 40.0,
+          "center_y": 40.0,
+          "count": 4,
+          "hole_diameter": 5.5,
+          "hole_ids": [
+            "H3",
+            "H4",
+            "H6",
+            "H8"
+          ]
+        }
+      ]
+    }
+  }
+}

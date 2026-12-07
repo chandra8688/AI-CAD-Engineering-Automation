@@ -129,5 +129,80 @@
       65.0,
       20.0
     ]
-  ]
+  ],
+  "extracted_evidence": {
+    "metadata": {
+      "part_name": "reference_part",
+      "description": "Evidence extracted automatically from reference_part.step (Sprint A11)."
+    },
+    "geometry": {
+      "overall": {
+        "length_x": 120.0,
+        "width_y": 80.0,
+        "thickness_z": 20.0
+      },
+      "features": {
+        "corner_fillets": {
+          "type": "fillet",
+          "radius": 10.0,
+          "count": 4,
+          "edges": "4 outer vertical edges"
+        },
+        "pocket_1": {
+          "type": "blind_pocket",
+          "length_x": 60.0,
+          "width_y": 40.0,
+          "depth_z": 10.0,
+          "center_x": 60.0,
+          "center_y": 40.0
+        },
+        "holes": [
+          {
+            "id": "H1",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 15.0,
+            "center_y": 15.0,
+            "depth_z": 20.0,
+            "top_z": 20.0
+          },
+          {
+            "id": "H2",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 105.0,
+            "center_y": 15.0,
+            "depth_z": 20.0,
+            "top_z": 20.0
+          },
+          {
+            "id": "H3",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 15.0,
+            "center_y": 65.0,
+            "depth_z": 20.0,
+            "top_z": 20.0
+          },
+          {
+            "id": "H4",
+            "type": "through_hole",
+            "diameter": 10.0,
+            "center_x": 105.0,
+            "center_y": 65.0,
+            "depth_z": 20.0,
+            "top_z": 20.0
+          }
+        ]
+      }
+    },
+    "extraction": {
+      "method": "automatic_brep_analysis",
+      "source_step_sha256": "5c2983d12a84b6c2edbeab0e960bfde982cf6bdb65c1da8bcb35683b3aed3b1f",
+      "volume_mm3": 160000.0,
+      "complete": true,
+      "unexplained_faces": [],
+      "notes": []
+    }
+  }
 }

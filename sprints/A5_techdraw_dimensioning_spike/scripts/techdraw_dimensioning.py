@@ -186,6 +186,8 @@ def run_tests():
     
     dim_res1 = apply_dimensions(doc1, part1, page1, view_f1, view_s1, 120, 80)
     doc1.recompute()
+    if os.path.exists(os.path.join(outputs_dir, "a5_dimensioned_base.FCStd")):
+        os.remove(os.path.join(outputs_dir, "a5_dimensioned_base.FCStd"))  # overwriting makes FreeCAD leave a timestamped .FCBak backup
     doc1.saveAs(os.path.join(outputs_dir, "a5_dimensioned_base.FCStd"))
     
     results.append({
@@ -210,6 +212,8 @@ def run_tests():
     
     dim_res2 = apply_dimensions(doc2, part2, page2, view_f2, view_s2, 120, 80)
     doc2.recompute()
+    if os.path.exists(os.path.join(outputs_dir, "a5_dimensioned_translated.FCStd")):
+        os.remove(os.path.join(outputs_dir, "a5_dimensioned_translated.FCStd"))  # overwriting makes FreeCAD leave a timestamped .FCBak backup
     doc2.saveAs(os.path.join(outputs_dir, "a5_dimensioned_translated.FCStd"))
     
     results.append({
@@ -234,6 +238,8 @@ def run_tests():
     
     dim_res3 = apply_dimensions(doc3, part3, page3, view_f3, view_s3, 150, 80)
     doc3.recompute()
+    if os.path.exists(os.path.join(outputs_dir, "a5_dimensioned_param.FCStd")):
+        os.remove(os.path.join(outputs_dir, "a5_dimensioned_param.FCStd"))  # overwriting makes FreeCAD leave a timestamped .FCBak backup
     doc3.saveAs(os.path.join(outputs_dir, "a5_dimensioned_param.FCStd"))
     
     results.append({

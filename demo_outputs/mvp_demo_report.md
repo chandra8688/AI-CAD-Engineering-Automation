@@ -2,7 +2,7 @@
 
 **Execution Status:** `SUCCESS`  
 **Drawing Completeness:** `COMPLETE_VERIFIED`  
-**Timestamp:** `2026-12-07T10:59:31.620361`  
+**Timestamp:** `2026-12-07T20:41:16.967295`  
 **LLM Provider Status:** `MOCK` (MockLLMProvider)
 
 ---
@@ -20,7 +20,7 @@ Geometry was extracted directly from the STEP BRep model via FreeCAD OpenCASCADE
 - **Volume:** `160,000.00 mm³`
 - **Circular Edges Count:** `16`
 - **Holes (full-circle groups):** `4x D=10.0 mm`
-- **Evidence ↔ STEP consistency:** `CONSISTENT` (8 checks)
+- **Evidence ↔ STEP consistency:** `CONSISTENT` (29 checks)
 
 ---
 
@@ -65,8 +65,8 @@ All proposals are verified against CAD ground truth before rendering:
 ---
 
 ## 5. Rendered Drawing Artifacts
-- **Native FreeCAD Drawing:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.FCStd`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.FCStd) (`16,790 bytes`)
-- **DXF Vector Export:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.dxf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.dxf) (`59,776 bytes`)
+- **Native FreeCAD Drawing:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.FCStd`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.FCStd) (`16,807 bytes`)
+- **DXF Vector Export:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing.dxf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing.dxf) (`58,737 bytes`)
 - **Sheet Preview SVG:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing_sheet.svg`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing_sheet.svg)
 - **Sheet PDF:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing_sheet.pdf`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing_sheet.pdf)
 - **Sheet PNG:** [`C:\Users\Chandra Shekar\Downloads\AI-CAD-Engineering-Automation\demo_outputs\mechanical_drawing_sheet.png`](file:///C:/Users/Chandra Shekar/Downloads/AI-CAD-Engineering-Automation/demo_outputs/mechanical_drawing_sheet.png)

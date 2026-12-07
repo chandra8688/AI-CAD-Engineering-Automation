@@ -23,8 +23,7 @@
         "width_y": 40.0,
         "depth_z": 10.0,
         "center_x": 60.0,
-        "center_y": 40.0,
-        "corner_radius": 5.0
+        "center_y": 40.0
       },
       "holes": [
         { "id": "H1", "type": "through_hole", "diameter": 10.0, "center_x": 15.0, "center_y": 15.0 },

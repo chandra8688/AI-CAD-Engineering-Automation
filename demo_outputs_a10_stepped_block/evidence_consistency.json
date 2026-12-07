@@ -34,6 +34,112 @@
       "evidence": 1,
       "step": 1,
       "ok": true
+    },
+    {
+      "check": "feature: hole HOLE-H1 present",
+      "evidence": [
+        10.0,
+        25.0,
+        30.0
+      ],
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: HOLE-H1.type",
+      "evidence": "through_hole",
+      "step": "through_hole",
+      "ok": true
+    },
+    {
+      "check": "feature: hole count",
+      "evidence": 1,
+      "step": 1,
+      "ok": true
+    },
+    {
+      "check": "feature: bosses count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: slots count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: bolt circle count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: pocket count",
+      "evidence": 0,
+      "step": 0,
+      "ok": true
+    },
+    {
+      "check": "feature: STEP-1 present",
+      "evidence": 20.0,
+      "step": [
+        20.0,
+        40.0
+      ],
+      "ok": true
+    },
+    {
+      "check": "feature: STEP-1.length_x",
+      "evidence": 50.0,
+      "step": 50.0,
+      "ok": true
+    },
+    {
+      "check": "feature: STEP-1.width_y",
+      "evidence": 60.0,
+      "step": 60.0,
+      "ok": true
+    },
+    {
+      "check": "feature: STEP-2 present",
+      "evidence": 40.0,
+      "step": [
+        20.0,
+        40.0
+      ],
+      "ok": true
+    },
+    {
+      "check": "feature: STEP-2.length_x",
+      "evidence": 50.0,
+      "step": 50.0,
+      "ok": true
+    },
+    {
+      "check": "feature: STEP-2.width_y",
+      "evidence": 60.0,
+      "step": 60.0,
+      "ok": true
+    },
+    {
+      "check": "feature: step count",
+      "evidence": 2,
+      "step": 2,
+      "ok": true
+    },
+    {
+      "check": "feature: corner fillets present",
+      "evidence": null,
+      "step": null,
+      "ok": true
+    },
+    {
+      "check": "feature: corner chamfers present",
+      "evidence": null,
+      "step": null,
+      "ok": true
     }
   ],
   "mismatches": []

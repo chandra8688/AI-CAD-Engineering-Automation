@@ -60,9 +60,10 @@ def repair_diameter_leaders(dxf_path, render_items, arrow_len=3.0, arrow_half_wi
         texts = [e for e in block if e.dxftype() in ("TEXT", "MTEXT")]
         height = texts[0].dxf.get("height", 3.5) if texts and texts[0].dxftype() == "TEXT" else 3.5
 
-        # Landing: a short horizontal line under the text, on the side facing the hole.
+        # Landing: a horizontal line under the whole text; the leader meets its end nearer the hole.
         landing_y = ty - 1.0
-        land_x = tx + 2.0 if cx > tx else tx - 2.0
+        text_len = 0.6 * height * len(texts[0].dxf.text) if texts and texts[0].dxftype() == "TEXT" else 20.0
+        land_x = tx + text_len / 2.0 + 1.0 if cx > tx else tx - text_len / 2.0 - 1.0
         dx, dy = land_x - cx, landing_y - cy
         d = math.hypot(dx, dy) or 1.0
         ux, uy = dx / d, dy / d
@@ -79,7 +80,6 @@ def repair_diameter_leaders(dxf_path, render_items, arrow_len=3.0, arrow_half_wi
             (base[0] - nx * arrow_half_width, base[1] - ny * arrow_half_width),
         ])
         block.add_line(base, (land_x, landing_y))
-        text_len = 0.6 * height * len(texts[0].dxf.text) if texts and texts[0].dxftype() == "TEXT" else 20.0
         far_x = tx - text_len / 2.0 - 1.0 if cx > tx else tx + text_len / 2.0 + 1.0
         block.add_line((land_x, landing_y), (far_x, landing_y))
         repaired.append(item.get("requirement_id"))

@@ -1,0 +1,493 @@
+{
+  "render_validation": [
+    {
+      "requirement_id": "VIEW_TOP",
+      "expected": "Direction (0.0, 0.0, 1.0)",
+      "observed": "View created with direction Vector (0.0, 0.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_FRONT",
+      "expected": "Direction (0.0, -1.0, 0.0)",
+      "observed": "View created with direction Vector (0.0, -1.0, 0.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "VIEW_ISO",
+      "expected": "Direction (1.0, -1.0, 1.0)",
+      "observed": "View created with direction Vector (1.0, -1.0, 1.0)",
+      "status": "PASS",
+      "source": "A6 DrawingSpec"
+    },
+    {
+      "requirement_id": "DIM-001",
+      "expected": 120.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_X",
+      "implementation_reference": [
+        "Vertex2",
+        "Vertex6"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex2"
+      ],
+      "rendered_text": "120.00 mm",
+      "measured_value": 120.0,
+      "observed": "Attached successfully; measured 120.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-002",
+      "expected": 80.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Y",
+      "implementation_reference": [
+        "Vertex2",
+        "Vertex4"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex1"
+      ],
+      "rendered_text": "80.00 mm",
+      "measured_value": 80.0,
+      "observed": "Attached successfully; measured 80.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-003",
+      "expected": 12.0,
+      "source": "OVERALL_BOUNDING_DIMENSION_Z",
+      "implementation_reference": [
+        "Vertex3",
+        "Vertex4"
+      ],
+      "resolution_method": "Orthogonal BoundingBox extrema pair (matched orthogonal coordinates)",
+      "rendered_in_view": "FRONT",
+      "view_reference": [
+        "Vertex0",
+        "Vertex1"
+      ],
+      "rendered_text": "12.00 mm",
+      "measured_value": 12.0,
+      "observed": "Attached successfully; measured 12.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-004",
+      "expected": 40.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMin",
+        "Edge14"
+      ],
+      "resolution_method": "Part MIN X edge (bounding box) to locating point of HOLE-H5",
+      "feature_id": "HOLE-H5",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex18"
+      ],
+      "rendered_text": "40.00 mm",
+      "measured_value": 40.0,
+      "observed": "Attached successfully; measured 40.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-005",
+      "expected": 35.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMax",
+        "Edge50"
+      ],
+      "resolution_method": "Part MAX X edge (bounding box) to locating point of HOLE-H9",
+      "feature_id": "HOLE-H9",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex30",
+        "Vertex3"
+      ],
+      "rendered_text": "35.00 mm",
+      "measured_value": 35.0,
+      "observed": "Attached successfully; measured 35.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-006",
+      "expected": 20.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMax",
+        "Edge17"
+      ],
+      "resolution_method": "Part MAX X edge (bounding box) to locating point of HOLE-H7",
+      "feature_id": "HOLE-H7",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex27",
+        "Vertex2"
+      ],
+      "rendered_text": "20.00 mm",
+      "measured_value": 20.0,
+      "observed": "Attached successfully; measured 20.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-007",
+      "expected": 15.0,
+      "source": "HOLE_POSITION_X",
+      "implementation_reference": [
+        "BoundBox.XMax",
+        "Edge46"
+      ],
+      "resolution_method": "Part MAX X edge (bounding box) to locating point of HOLE-H10",
+      "feature_id": "HOLE-H10",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex33",
+        "Vertex3"
+      ],
+      "rendered_text": "15.00 mm",
+      "measured_value": 15.0,
+      "observed": "Attached successfully; measured 15.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-008",
+      "expected": 15.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMin",
+        "Edge47"
+      ],
+      "resolution_method": "Part MIN Y edge (bounding box) to locating point of HOLE-H1",
+      "feature_id": "HOLE-H1",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex2",
+        "Vertex9"
+      ],
+      "rendered_text": "15.00 mm",
+      "measured_value": 15.0,
+      "observed": "Attached successfully; measured 15.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-009",
+      "expected": 40.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMin",
+        "Edge14"
+      ],
+      "resolution_method": "Part MIN Y edge (bounding box) to locating point of HOLE-H5",
+      "feature_id": "HOLE-H5",
+      "datum": "MIN",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex0",
+        "Vertex18"
+      ],
+      "rendered_text": "40.00 mm",
+      "measured_value": 40.0,
+      "observed": "Attached successfully; measured 40.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "DIM-010",
+      "expected": 15.0,
+      "source": "HOLE_POSITION_Y",
+      "implementation_reference": [
+        "BoundBox.YMax",
+        "Edge50"
+      ],
+      "resolution_method": "Part MAX Y edge (bounding box) to locating point of HOLE-H9",
+      "feature_id": "HOLE-H9",
+      "datum": "MAX",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Vertex30",
+        "Vertex3"
+      ],
+      "rendered_text": "15.00 mm",
+      "measured_value": 15.0,
+      "observed": "Attached successfully; measured 15.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-001",
+      "expected": "2x \u00d84.5 THRU, CSK \u00d89.0 x 90\u00b0",
+      "source": "HOLE-H2",
+      "implementation_reference": [
+        "Edge36"
+      ],
+      "resolution_method": "Full-circle D=4.5 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge14"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_001",
+        "center": [
+          148.0,
+          156.6667
+        ],
+        "radius": 2.25,
+        "text_anchor": [
+          162.0,
+          121.667
+        ]
+      },
+      "rendered_text": "2x \u23004.50 mm THRU, CSK \u00d89.0 x 90\u00b0",
+      "measured_value": 4.5,
+      "observed": "Attached successfully; measured 4.500 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-002",
+      "expected": "4x \u00d85.5 THRU EQ SP ON \u00d844.0 PCD",
+      "source": "HOLE-H3",
+      "implementation_reference": [
+        "Edge10"
+      ],
+      "resolution_method": "Full-circle D=5.5 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge4"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_002",
+        "center": [
+          83.0,
+          159.6667
+        ],
+        "radius": 2.75,
+        "text_anchor": [
+          61.0,
+          121.667
+        ]
+      },
+      "rendered_text": "4x \u23005.50 mm THRU EQ SP ON \u00d844.0 PCD",
+      "measured_value": 5.5,
+      "observed": "Attached successfully; measured 5.500 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-003",
+      "expected": "2x \u00d86.6 THRU, CBORE \u00d811.0 x 6.5 DEEP",
+      "source": "HOLE-H1",
+      "implementation_reference": [
+        "Edge47"
+      ],
+      "resolution_method": "Full-circle D=6.6 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge16"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_003",
+        "center": [
+          128.0,
+          156.6667
+        ],
+        "radius": 3.3,
+        "text_anchor": [
+          142.0,
+          111.667
+        ]
+      },
+      "rendered_text": "2x \u23006.60 mm THRU, CBORE \u00d811.0 x 6.5 DEEP",
+      "measured_value": 6.6,
+      "observed": "Attached successfully; measured 6.600 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-004",
+      "expected": "1x \u00d88.0 x 6.0 DEEP",
+      "source": "HOLE-H7",
+      "implementation_reference": [
+        "Edge17"
+      ],
+      "resolution_method": "Full-circle D=8.0 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge11"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_004",
+        "center": [
+          143.0,
+          181.6667
+        ],
+        "radius": 4.0,
+        "text_anchor": [
+          101.0,
+          241.667
+        ]
+      },
+      "rendered_text": "1x \u23008.00 mm x 6.0 DEEP",
+      "measured_value": 8.0,
+      "observed": "Attached successfully; measured 8.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "CALL-005",
+      "expected": "1x \u00d820.0 THRU",
+      "source": "HOLE-H5",
+      "implementation_reference": [
+        "Edge14"
+      ],
+      "resolution_method": "Full-circle D=20.0 hole matched to position_hint",
+      "rendered_in_view": "TOP",
+      "view_reference": [
+        "Edge8"
+      ],
+      "page_geometry": {
+        "dxf_block": "CALL_005",
+        "center": [
+          83.0,
+          181.6667
+        ],
+        "radius": 10.0,
+        "text_anchor": [
+          37.0,
+          241.667
+        ]
+      },
+      "rendered_text": "1x \u230020.00 mm THRU",
+      "measured_value": 20.0,
+      "observed": "Attached successfully; measured 20.000 mm",
+      "status": "VERIFIED"
+    },
+    {
+      "requirement_id": "LAYOUT_SHEET_CLEARANCE",
+      "expected": "All views and annotation text inside frame, clear of title block",
+      "observed": "All clear",
+      "status": "PASS",
+      "source": "Renderer layout QA"
+    },
+    {
+      "requirement_id": "TB_revision",
+      "expected": "Present",
+      "observed": "A",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_drawing_number",
+      "expected": "Present",
+      "observed": "DWG-A11-001",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    },
+    {
+      "requirement_id": "TB_part_name",
+      "expected": "Present",
+      "observed": "A11_Prototype_Hole_Plate",
+      "status": "PASS",
+      "source": "DrawingSpec"
+    }
+  ],
+  "drawing_summary": {
+    "sheet": "A3 landscape (420 x 297 mm)",
+    "sheet_size": "A3",
+    "template": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A7_deterministic_renderer\\templates\\A3_Landscape_MVP.svg",
+    "scale": "1:1",
+    "views": [
+      {
+        "view_id": "TOP",
+        "title": "TOP VIEW",
+        "x": 103.0,
+        "y": 181.667,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "plan",
+        "page_box": [
+          43.0,
+          141.667,
+          163.0,
+          221.667
+        ],
+        "title_anchor": [
+          103.0,
+          101.667
+        ]
+      },
+      {
+        "view_id": "FRONT",
+        "title": "FRONT VIEW",
+        "x": 103.0,
+        "y": 59.333,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "elevation",
+        "page_box": [
+          43.0,
+          53.333,
+          163.0,
+          65.333
+        ],
+        "title_anchor": [
+          103.0,
+          46.333
+        ]
+      },
+      {
+        "view_id": "ISO",
+        "title": "ISOMETRIC VIEW",
+        "x": 293.0,
+        "y": 181.0,
+        "scale": "1:1",
+        "scale_value": 1.0,
+        "kind": "pictorial",
+        "page_box": [
+          225.231,
+          148.473,
+          360.769,
+          213.527
+        ],
+        "title_anchor": [
+          293.0,
+          141.473
+        ]
+      }
+    ],
+    "annotation_status_counts": {
+      "VERIFIED": 15
+    },
+    "annotations_total": 15,
+    "annotations_verified": 15,
+    "all_annotations_verified": true,
+    "has_failures": false,
+    "section_lines": [],
+    "layout_issues": [],
+    "title_block": {
+      "part_name": "A11_Prototype_Hole_Plate",
+      "drawing_number": "DWG-A11-001",
+      "revision": "A",
+      "units": "mm",
+      "scale": "1:1",
+      "status": "PROTOTYPE"
+    },
+    "notes": [
+      "NOTES:",
+      "1. ALL DIMENSIONS IN mm.",
+      "2. THIRD ANGLE PROJECTION.",
+      "3. MATERIAL: Steel S235 (ASSUMED).",
+      "4. GENERAL TOLERANCES: ISO 2768-m.",
+      "5. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+    ],
+    "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a11_hole_plate_auto\\mechanical_drawing.dxf"
+  }
+}

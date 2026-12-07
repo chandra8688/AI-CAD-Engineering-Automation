@@ -155,6 +155,8 @@ def test_dimensions():
     print("dim4 value:", getattr(doc.getObject("DIM_004_Diameter"), "Measure", None))
     
     out_fcstd = os.path.join(base, "..", "outputs", "a5_dimensioned_reference_test.FCStd")
+    if os.path.exists(out_fcstd):
+        os.remove(out_fcstd)  # overwriting makes FreeCAD leave a timestamped .FCBak backup
     doc.saveAs(out_fcstd)
     print("SUCCESS: Test dimensions script finished.")
 

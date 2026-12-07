@@ -1,7 +1,9 @@
 {
   "execution_status": "SUCCESS",
+  "evidence_source": "supplied_file",
+  "evidence_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A10_drawing_completion\\fixtures\\feature_plate_spec.json",
   "drawing_completeness": "COMPLETE_VERIFIED",
-  "timestamp": "2026-12-07T10:58:09.730216",
+  "timestamp": "2026-12-07T20:41:33.124837",
   "step_input": {
     "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A10_drawing_completion\\fixtures\\feature_plate.step",
     "filename": "feature_plate.step",
@@ -99,7 +101,82 @@
       "6.0": 2
     },
     "holes_d10_count": 0,
-    "hole_sample_centers": []
+    "hole_sample_centers": [],
+    "extracted_evidence": {
+      "metadata": {
+        "part_name": "feature_plate",
+        "description": "Evidence extracted automatically from feature_plate.step (Sprint A11)."
+      },
+      "geometry": {
+        "overall": {
+          "length_x": 100.0,
+          "width_y": 60.0,
+          "thickness_z": 20.0
+        },
+        "features": {
+          "corner_chamfers": {
+            "type": "chamfer",
+            "size": 4.0,
+            "count": 4,
+            "edges": "4 outer vertical edges"
+          },
+          "bosses": [
+            {
+              "id": "B1",
+              "type": "cylindrical_boss",
+              "diameter": 24.0,
+              "height_z": 10.0,
+              "base_z": 10.0,
+              "center_x": 70.0,
+              "center_y": 30.0
+            }
+          ],
+          "slots": [
+            {
+              "id": "S1",
+              "type": "through_slot",
+              "axis": "X",
+              "width": 8.0,
+              "center_distance": 16.0,
+              "center_x": 26.0,
+              "center_y": 30.0,
+              "end_center_x": [
+                18.0,
+                34.0
+              ]
+            }
+          ],
+          "holes": [
+            {
+              "id": "H1",
+              "type": "through_hole",
+              "diameter": 6.0,
+              "center_x": 70.0,
+              "center_y": 10.0,
+              "depth_z": 10.0,
+              "top_z": 10.0
+            },
+            {
+              "id": "H2",
+              "type": "through_hole",
+              "diameter": 6.0,
+              "center_x": 70.0,
+              "center_y": 50.0,
+              "depth_z": 10.0,
+              "top_z": 10.0
+            }
+          ]
+        }
+      },
+      "extraction": {
+        "method": "automatic_brep_analysis",
+        "source_step_sha256": "648b0b3ad231e19ab543bfc723ff1a370008df053eb7677004b5ae269e87b83a",
+        "volume_mm3": 61855.752,
+        "complete": true,
+        "unexplained_faces": [],
+        "notes": []
+      }
+    }
   },
   "evidence_consistency": {
     "status": "CONSISTENT",
@@ -163,6 +240,158 @@
         "evidence": 1,
         "step": 1,
         "ok": true
+      },
+      {
+        "check": "feature: hole HOLE-H1 present",
+        "evidence": [
+          6.0,
+          70.0,
+          10.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: HOLE-H1.type",
+        "evidence": "through_hole",
+        "step": "through_hole",
+        "ok": true
+      },
+      {
+        "check": "feature: hole HOLE-H2 present",
+        "evidence": [
+          6.0,
+          70.0,
+          50.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: HOLE-H2.type",
+        "evidence": "through_hole",
+        "step": "through_hole",
+        "ok": true
+      },
+      {
+        "check": "feature: hole count",
+        "evidence": 2,
+        "step": 2,
+        "ok": true
+      },
+      {
+        "check": "feature: BOSS-B1 present",
+        "evidence": [
+          70.0,
+          30.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: BOSS-B1.diameter",
+        "evidence": 24.0,
+        "step": 24.0,
+        "ok": true
+      },
+      {
+        "check": "feature: BOSS-B1.height_z",
+        "evidence": 10.0,
+        "step": 10.0,
+        "ok": true
+      },
+      {
+        "check": "feature: BOSS-B1.base_z",
+        "evidence": 10.0,
+        "step": 10.0,
+        "ok": true
+      },
+      {
+        "check": "feature: bosses count",
+        "evidence": 1,
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: SLOT-S1 present",
+        "evidence": [
+          26.0,
+          30.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: SLOT-S1.width",
+        "evidence": 8.0,
+        "step": 8.0,
+        "ok": true
+      },
+      {
+        "check": "feature: SLOT-S1.center_distance",
+        "evidence": 16.0,
+        "step": 16.0,
+        "ok": true
+      },
+      {
+        "check": "feature: SLOT-S1.axis",
+        "evidence": "X",
+        "step": "X",
+        "ok": true
+      },
+      {
+        "check": "feature: SLOT-S1.type",
+        "evidence": "through_slot",
+        "step": "through_slot",
+        "ok": true
+      },
+      {
+        "check": "feature: slots count",
+        "evidence": 1,
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: bolt circle count",
+        "evidence": 0,
+        "step": 0,
+        "ok": true
+      },
+      {
+        "check": "feature: pocket count",
+        "evidence": 0,
+        "step": 0,
+        "ok": true
+      },
+      {
+        "check": "feature: step count",
+        "evidence": 0,
+        "step": 0,
+        "ok": true
+      },
+      {
+        "check": "feature: corner fillets present",
+        "evidence": null,
+        "step": null,
+        "ok": true
+      },
+      {
+        "check": "feature: corner chamfers present",
+        "evidence": 4.0,
+        "step": 4.0,
+        "ok": true
+      },
+      {
+        "check": "feature: corner_chamfers.size",
+        "evidence": 4.0,
+        "step": 4.0,
+        "ok": true
+      },
+      {
+        "check": "feature: corner_chamfers.count",
+        "evidence": 4,
+        "step": 4,
+        "ok": true
       }
     ],
     "mismatches": []
@@ -208,9 +437,9 @@
   },
   "rendered_artifacts": {
     "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_feature_plate\\mechanical_drawing.FCStd",
-    "fcstd_size_bytes": 17375,
+    "fcstd_size_bytes": 17405,
     "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_feature_plate\\mechanical_drawing.dxf",
-    "dxf_size_bytes": 64660,
+    "dxf_size_bytes": 64657,
     "sheet_preview": {
       "status": "GENERATED",
       "svg": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_feature_plate\\mechanical_drawing_sheet.svg",
@@ -245,6 +474,8 @@
   },
   "drawing_summary": {
     "sheet": "A4 landscape (297 x 210 mm)",
+    "sheet_size": "A4",
+    "template": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A7_deterministic_renderer\\templates\\A4_Landscape_MVP.svg",
     "scale": "1:1",
     "views": [
       {
@@ -327,8 +558,9 @@
       "1. ALL DIMENSIONS IN mm.",
       "2. THIRD ANGLE PROJECTION.",
       "3. MATERIAL: Aluminum 6061-T6 (ASSUMED).",
-      "4. ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45\u00b0.",
-      "5. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+      "4. GENERAL TOLERANCES: ISO 2768-m (ASSUMED).",
+      "5. ALL 4 OUTER VERTICAL CORNERS CHAMFER 4 x 45\u00b0.",
+      "6. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
     ],
     "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_feature_plate\\mechanical_drawing.dxf"
   },
@@ -615,7 +847,7 @@
         ],
         "radius": 3.0,
         "text_anchor": [
-          127.0,
+          119.0,
           94.333
         ]
       },

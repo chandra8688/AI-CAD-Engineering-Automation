@@ -198,6 +198,8 @@ def main():
     # ── Final recompute & save ────────────────────────────────────
     doc.recompute()
     print(f"\nSaving: {fcstd_out}")
+    if os.path.exists(fcstd_out):
+        os.remove(fcstd_out)  # overwriting makes FreeCAD leave a timestamped .FCBak backup
     doc.saveAs(fcstd_out)
     fcstd_size = os.path.getsize(fcstd_out)
     print(f"  Saved: {fcstd_size:,} bytes")

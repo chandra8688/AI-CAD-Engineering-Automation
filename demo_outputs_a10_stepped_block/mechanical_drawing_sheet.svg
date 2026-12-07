@@ -96,9 +96,9 @@
 <polyline points="23.000,93.667 23.000,63.667" stroke-width="0.18"/>
 <polygon points="22.583,98.667 23.417,98.667 23.000,93.667 23.000,93.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
 <polygon points="22.583,58.667 23.417,58.667 23.000,63.667 23.000,63.667" fill="#000000" stroke="#000000" stroke-width="0.05"/>
-<polygon points="56.855,68.534 56.654,71.569 55.681,71.340 55.681,71.340" fill="#000000" stroke="#000000" stroke-width="0.05"/>
-<polyline points="56.168,71.454 46.000,114.667" stroke-width="0.18"/>
-<polyline points="46.000,114.667 29.350,114.667" stroke-width="0.18"/>
+<polygon points="59.774,68.342 61.305,70.969 60.370,71.324 60.370,71.324" fill="#000000" stroke="#000000" stroke-width="0.05"/>
+<polyline points="60.838,71.146 77.350,114.667" stroke-width="0.18"/>
+<polyline points="77.350,114.667 106.650,114.667" stroke-width="0.18"/>
 </g>
 <g id="text" font-family="Arial, Helvetica, sans-serif" fill="#000000" stroke="none">
 <text x="83.000" y="102.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">100</text>
@@ -108,13 +108,14 @@
 <text x="58.000" y="149.333" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">50</text>
 <text x="45.500" y="22.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">25</text>
 <text x="22.000" y="78.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic" transform="rotate(-90.00 22.000 78.667)">30</text>
-<text x="44.000" y="113.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">1x Ø10 THRU</text>
+<text x="92.000" y="113.667" font-size="3.50" text-anchor="middle" dominant-baseline="alphabetic">1x Ø10 THRU</text>
 <text x="83.000" y="123.667" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">TOP VIEW</text>
 <text x="83.000" y="185.333" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">FRONT VIEW</text>
 <text x="216.500" y="114.855" font-size="3.20" text-anchor="middle" dominant-baseline="alphabetic">ISOMETRIC VIEW (SCALE 1:1)</text>
-<text x="162.0" y="142.0" font-size="2.6" font-weight="bold">NOTES:</text>
-<text x="162.0" y="146.0" font-size="2.6">1. ALL DIMENSIONS IN mm.</text>
-<text x="162.0" y="150.0" font-size="2.6">2. THIRD ANGLE PROJECTION.</text>
-<text x="162.0" y="154.0" font-size="2.6">3. MATERIAL: Aluminum 6061-T6 (ASSUMED).</text>
-<text x="162.0" y="158.0" font-size="2.6">4. AI-PROPOSED: ENGINEER REVIEW REQUIRED.</text>
+<text x="162.0" y="138.0" font-size="2.6" font-weight="bold">NOTES:</text>
+<text x="162.0" y="142.0" font-size="2.6">1. ALL DIMENSIONS IN mm.</text>
+<text x="162.0" y="146.0" font-size="2.6">2. THIRD ANGLE PROJECTION.</text>
+<text x="162.0" y="150.0" font-size="2.6">3. MATERIAL: Aluminum 6061-T6 (ASSUMED).</text>
+<text x="162.0" y="154.0" font-size="2.6">4. GENERAL TOLERANCES: ISO 2768-m (ASSUMED).</text>
+<text x="162.0" y="158.0" font-size="2.6">5. AI-PROPOSED: ENGINEER REVIEW REQUIRED.</text>
 </g></svg>

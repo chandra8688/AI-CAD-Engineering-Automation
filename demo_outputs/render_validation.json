@@ -235,12 +235,12 @@
         "dxf_block": "CALL_001",
         "center": [
           48.0,
-          111.3333
+          108.0
         ],
         "radius": 5.0,
         "text_anchor": [
-          34.0,
-          76.333
+          50.0,
+          73.0
         ]
       },
       "rendered_text": "4x \u230010.00 mm THRU",
@@ -291,44 +291,46 @@
   ],
   "drawing_summary": {
     "sheet": "A4 landscape (297 x 210 mm)",
+    "sheet_size": "A4",
+    "template": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A7_deterministic_renderer\\templates\\A4_Landscape_MVP.svg",
     "scale": "1:1",
     "views": [
       {
         "view_id": "TOP",
         "title": "TOP VIEW",
         "x": 93.0,
-        "y": 136.333,
+        "y": 133.0,
         "scale": "1:1",
         "scale_value": 1.0,
         "kind": "plan",
         "page_box": [
           33.0,
-          96.333,
+          93.0,
           153.0,
-          176.333
+          173.0
         ],
         "title_anchor": [
           93.0,
-          66.333
+          63.0
         ]
       },
       {
         "view_id": "FRONT",
         "title": "SECTION A-A",
         "x": 93.0,
-        "y": 41.667,
+        "y": 45.0,
         "scale": "1:1",
         "scale_value": 1.0,
         "kind": "elevation",
         "page_box": [
           33.0,
-          31.667,
+          35.0,
           153.0,
-          51.667
+          55.0
         ],
         "title_anchor": [
           93.0,
-          24.667
+          28.0
         ]
       },
       {
@@ -366,11 +368,11 @@
         "points": [
           [
             29.0,
-            136.333
+            133.0
           ],
           [
             157.0,
-            136.333
+            133.0
           ]
         ],
         "view_direction": [
@@ -382,39 +384,39 @@
           [
             [
               63.0,
-              51.6667
+              55.0
             ],
             [
               33.0,
-              51.6667
+              55.0
             ],
             [
               33.0,
-              31.6667
+              35.0
             ],
             [
               153.0,
-              31.6667
+              35.0
             ],
             [
               153.0,
-              51.6667
+              55.0
             ],
             [
               123.0,
-              51.6667
+              55.0
             ],
             [
               123.0,
-              41.6667
+              45.0
             ],
             [
               63.0,
-              41.6667
+              45.0
             ],
             [
               63.0,
-              51.6667
+              55.0
             ]
           ]
         ]
@@ -434,8 +436,9 @@
       "1. ALL DIMENSIONS IN mm.",
       "2. THIRD ANGLE PROJECTION.",
       "3. MATERIAL: Aluminum 6061-T6 (ASSUMED).",
-      "4. ALL 4 OUTER VERTICAL CORNERS R10.",
-      "5. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+      "4. GENERAL TOLERANCES: ISO 2768-m (ASSUMED).",
+      "5. ALL 4 OUTER VERTICAL CORNERS R10.",
+      "6. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
     ],
     "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs\\mechanical_drawing.dxf"
   }

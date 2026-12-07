@@ -44,9 +44,10 @@ A7_SCRIPTS = os.path.join(WORKSPACE_ROOT, "sprints", "A7_deterministic_renderer"
 A8_SCRIPTS = os.path.join(WORKSPACE_ROOT, "sprints", "A8_constrained_llm_drawingspec", "scripts")
 A8_EXAMPLES = os.path.join(WORKSPACE_ROOT, "sprints", "A8_constrained_llm_drawingspec", "examples")
 A10_SCRIPTS = os.path.join(WORKSPACE_ROOT, "sprints", "A10_drawing_completion", "scripts")
+A11_SCRIPTS = os.path.join(WORKSPACE_ROOT, "sprints", "A11_automatic_evidence", "scripts")
 
 # Add sprint directories to sys.path
-for p in [A7_SCRIPTS, A8_SCRIPTS, A3_SCRIPTS, A10_SCRIPTS]:
+for p in [A7_SCRIPTS, A8_SCRIPTS, A3_SCRIPTS, A10_SCRIPTS, A11_SCRIPTS]:
     if p not in sys.path:
         sys.path.insert(0, p)
 
@@ -104,7 +105,9 @@ def extract_step_geometry(step_path, freecad_python):
     inspection_code = f"""
 import sys, os, json, FreeCAD, Part
 sys.path.insert(0, r"{A7_SCRIPTS}")
+sys.path.insert(0, r"{A11_SCRIPTS}")
 from renderer import collect_round_groups
+from extract_evidence import extract_evidence
 step_path = r"{step_abs}"
 doc = FreeCAD.newDocument("InspectStep")
 Part.insert(step_path, doc.Name)
@@ -139,7 +142,13 @@ def _round(g):
         "axial_extent": [round(float(t), 3) for t in g["axial_range"]],
         "edges": g["edges"],
     }}
-holes = [_round(g) for g in groups if g["kind"] == "hole"]
+# A counterbore or countersink is a wider circle on the same axis as a narrower hole:
+# it belongs to that hole, it is not a hole of its own.
+def _coaxial_narrower(g):
+    return any(o is not g and o["kind"] == "hole" and o["diameter"] < g["diameter"] - 1e-6
+               and abs(o["center"][0] - g["center"][0]) < 1e-3 and abs(o["center"][1] - g["center"][1]) < 1e-3
+               for o in groups)
+holes = [_round(g) for g in groups if g["kind"] == "hole" and not _coaxial_narrower(g)]
 bosses = [_round(g) for g in groups if g["kind"] == "boss"]
 
 result = {{
@@ -161,6 +170,12 @@ result = {{
     # Top end of every D=10 hole, at whatever height it sits (not only Z max).
     "hole_sample_centers": [[round(c, 2) for c in h["center"]] for h in holes if abs(h["diameter"] - 10.0) < 1e-3]
 }}
+# Full feature-level evidence derived from the solid (Sprint A11).
+try:
+    result["extracted_evidence"] = extract_evidence(step_path)
+except Exception as exc:
+    result["extracted_evidence"] = None
+    result["extraction_error"] = str(exc)
 print(json.dumps(result))
 """
 
@@ -173,7 +188,7 @@ print(json.dumps(result))
         [freecad_python, "-c", inspection_code],
         capture_output=True,
         text=True,
-        timeout=30
+        timeout=120
     )
     if res.returncode != 0:
         raise RuntimeError(f"STEP inspection failed (code {res.returncode}):\n{res.stderr}\n{res.stdout}")
@@ -252,6 +267,16 @@ def check_evidence_consistency(geo_obs, reference_spec, tol=0.05):
         if not ok:
             mismatches.append(f"boss count: evidence {len(ev_bosses)} != STEP {len(step_bosses)}")
 
+    # Feature-level comparison against the evidence extracted from the solid (Sprint A11):
+    # pockets, steps, slots, hole types and corner treatments, not only bbox/holes/bosses.
+    extracted = geo_obs.get("extracted_evidence")
+    if extracted:
+        from evidence_compare import compare_evidence
+        f_checks, f_mismatches = compare_evidence(extracted, reference_spec, tol)
+        known = set(mismatches)
+        checks.extend(dict(c, check="feature: " + c["check"]) for c in f_checks)
+        mismatches.extend(m for m in f_mismatches if m not in known)
+
     return {"status": "MISMATCH" if mismatches else "CONSISTENT", "checks": checks, "mismatches": mismatches}
 
 
@@ -279,7 +304,8 @@ def run_pipeline(
     output_dir=None,
     request_path=None,
     evidence_path=None,
-    max_repair_attempts=None
+    max_repair_attempts=None,
+    auto_evidence=False
 ):
     """
     Main orchestration function for the end-to-end MVP.
@@ -303,9 +329,12 @@ def run_pipeline(
         request_path = os.path.join(A8_EXAMPLES, "engineering_request.json")
     request_path = os.path.abspath(request_path)
 
-    if evidence_path is None:
+    if auto_evidence and evidence_path is not None:
+        return 2, {"status": "ERROR", "message": "Use either --evidence or --auto-evidence, not both."}
+    if evidence_path is None and not auto_evidence:
         evidence_path = os.path.join(A4_EXAMPLES, "reference_part_spec.json")
-    evidence_path = os.path.abspath(evidence_path)
+    if evidence_path is not None:
+        evidence_path = os.path.abspath(evidence_path)
 
     print(f"[Phase 1] Input STEP:     {step_path}")
     print(f"[Phase 1] Output dir:     {output_dir}")
@@ -342,8 +371,30 @@ def run_pipeline(
     print("\n[Phase 3] Assembling engineering context...")
     with open(request_path, "r", encoding="utf-8") as f:
         engineering_request = json.load(f)
-    with open(evidence_path, "r", encoding="utf-8") as f:
-        reference_spec = json.load(f)
+    if auto_evidence:
+        # Sprint A11: the trusted evidence is derived from the STEP solid itself.
+        reference_spec = geo_obs.get("extracted_evidence")
+        if not reference_spec:
+            reason = geo_obs.get("extraction_error") or "extraction returned nothing"
+            print(f"ERROR: automatic evidence extraction failed: {reason}")
+            return 2, {"status": "ERROR", "message": f"Automatic evidence extraction failed: {reason}"}
+        meta = reference_spec.setdefault("metadata", {})
+        meta["part_name"] = engineering_request.get("part_name") or meta.get("part_name")
+        for key in ("material_assumption", "process_assumption", "general_tolerance"):
+            if engineering_request.get(key):
+                meta[key] = engineering_request[key]
+        evidence_path = os.path.join(output_dir, "extracted_evidence.json")
+        with open(evidence_path, "w", encoding="utf-8") as f:
+            json.dump(reference_spec, f, indent=2)
+        ext = reference_spec.get("extraction") or {}
+        print(f"          Evidence extracted from STEP -> {evidence_path}")
+        print(f"          Features: {sorted((reference_spec.get('geometry') or {}).get('features', {}))}")
+        if not ext.get("complete", True):
+            print(f"          [WARNING] Extraction incomplete: {len(ext.get('unexplained_faces') or [])} unexplained "
+                  f"face(s); notes: {ext.get('notes')}")
+    else:
+        with open(evidence_path, "r", encoding="utf-8") as f:
+            reference_spec = json.load(f)
 
     engineering_context = {
         "metadata": {
@@ -631,7 +682,8 @@ def run_pipeline(
             from drawing_preview import render_sheet_preview
             preview = render_sheet_preview(
                 output_dxf,
-                os.path.join(WORKSPACE_ROOT, "sprints", "A7_deterministic_renderer", "templates", "A4_Landscape_MVP.svg"),
+                drawing_summary.get("template") or os.path.join(
+                    WORKSPACE_ROOT, "sprints", "A7_deterministic_renderer", "templates", "A4_Landscape_MVP.svg"),
                 drawing_summary.get("title_block", {}),
                 drawing_summary.get("notes", []),
                 os.path.join(output_dir, "mechanical_drawing"),
@@ -649,8 +701,14 @@ def run_pipeline(
     print("\n[Phase 7] Compiling demonstration reports...")
     statuses = drawing_summary.get("annotation_status_counts", {})
     complete = bool(drawing_summary.get("all_annotations_verified")) and not drawing_summary.get("has_failures")
+    extraction = (reference_spec.get("extraction") or {}) if auto_evidence else {}
+    if auto_evidence and not extraction.get("complete", False):
+        # Geometry the extractor could not explain is not on the drawing: never call it complete.
+        complete = False
     run_data = {
         "execution_status": "SUCCESS",
+        "evidence_source": "extracted_from_step" if auto_evidence else "supplied_file",
+        "evidence_path": evidence_path,
         "drawing_completeness": "COMPLETE_VERIFIED" if complete else "PARTIAL_REQUIRES_ENGINEER_REVIEW",
         "timestamp": start_time.isoformat(),
         "step_input": step_input,
@@ -896,6 +954,8 @@ def main():
     parser.add_argument("--outdir", type=str, default=None, help="Output directory for generated drawing artifacts")
     parser.add_argument("--request", type=str, default=None, help="Path to engineering request JSON")
     parser.add_argument("--evidence", type=str, default=None, help="Path to reference CAD evidence JSON")
+    parser.add_argument("--auto-evidence", action="store_true",
+                        help="Derive the trusted evidence from the STEP solid itself (Sprint A11) instead of a file")
     parser.add_argument("--max-repair-attempts", type=int, default=None,
                         help="Validator-feedback repair rounds (default: 1 for real models, 0 for mock)")
 
@@ -907,7 +967,8 @@ def main():
         output_dir=args.outdir,
         request_path=args.request,
         evidence_path=args.evidence,
-        max_repair_attempts=args.max_repair_attempts
+        max_repair_attempts=args.max_repair_attempts,
+        auto_evidence=args.auto_evidence
     )
     sys.exit(code)
 

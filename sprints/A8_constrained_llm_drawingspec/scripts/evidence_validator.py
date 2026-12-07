@@ -86,6 +86,13 @@ _DIAMETER_RE = re.compile(r"(?:Ø|⌀|Ã˜|\bDIA\.?)\s*(\d+(?:\.\d+)?)", re.IGNO
 _COUNT_RE = re.compile(r"^\s*(\d+)\s*[xX×]")
 
 
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+if _os.path.dirname(_os.path.abspath(__file__)) not in _sys.path:
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from hole_callouts import bolt_circle_for, callout_text_problem, hole_groups  # noqa: E402
+
+
 def _is_number(val):
     return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val)
 
@@ -111,12 +118,17 @@ class EvidenceValidator:
         # Map: feature_id -> hole spec dict
         self._hole_by_id = {f"HOLE-{h['id']}": h for h in holes}
 
-        # Map: diameter -> list of feature_ids sharing that diameter
+        # Map: diameter -> list of feature_ids sharing that diameter (ambiguity on the drawing)
         self._holes_by_diameter = {}
         for h in holes:
             d = h.get("diameter")
             fid = f"HOLE-{h['id']}"
             self._holes_by_diameter.setdefault(d, []).append(fid)
+        # Map: feature_id -> ids of identical holes (same diameter, type, depth, cbore, csk): one callout
+        self._identical_holes = {}
+        for fids in hole_groups(holes).values():
+            for fid in fids:
+                self._identical_holes[fid] = fids
 
         # Map: semantic id -> trusted evidence value
         self._semantic_values = {}
@@ -488,15 +500,20 @@ class EvidenceValidator:
             m = _DIAMETER_RE.search(text)
             if m and abs(float(m.group(1)) - float(diameter)) > VALUE_TOL:
                 return f"Wrong callout size {fid}: displayed_text '{text}' != diameter {diameter}"
+            actual = len(self._identical_holes.get(fid, [fid]))
             c = _COUNT_RE.match(text)
             if c:
                 claimed = int(c.group(1))
-                actual = len(self._holes_by_diameter.get(diameter, []))
                 if claimed != actual:
                     return (
                         f"Wrong callout count {fid}: displayed_text '{text}' claims {claimed} "
-                        f"instance(s) but evidence has {actual} hole(s) of diameter {diameter}"
+                        f"instance(s) but evidence has {actual} identical hole(s) of diameter {diameter}"
                     )
+            # Depth, counterbore, countersink and bolt-circle values must all be the trusted ones (A11).
+            problem = callout_text_problem(fid, self._hole_by_id[fid], c and int(c.group(1)) or actual, text,
+                                           bolt_circle_for(fid, self._features))
+            if problem:
+                return problem
         return None
 
     @staticmethod

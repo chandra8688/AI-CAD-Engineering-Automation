@@ -1,7 +1,9 @@
 {
   "execution_status": "SUCCESS",
+  "evidence_source": "supplied_file",
+  "evidence_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A4_reference_drawing_workflow\\examples\\reference_part_spec.json",
   "drawing_completeness": "COMPLETE_VERIFIED",
-  "timestamp": "2026-12-07T10:59:31.620361",
+  "timestamp": "2026-12-07T20:41:16.967295",
   "step_input": {
     "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A4_reference_drawing_workflow\\outputs\\reference_part.step",
     "filename": "reference_part.step",
@@ -139,7 +141,82 @@
         65.0,
         20.0
       ]
-    ]
+    ],
+    "extracted_evidence": {
+      "metadata": {
+        "part_name": "reference_part",
+        "description": "Evidence extracted automatically from reference_part.step (Sprint A11)."
+      },
+      "geometry": {
+        "overall": {
+          "length_x": 120.0,
+          "width_y": 80.0,
+          "thickness_z": 20.0
+        },
+        "features": {
+          "corner_fillets": {
+            "type": "fillet",
+            "radius": 10.0,
+            "count": 4,
+            "edges": "4 outer vertical edges"
+          },
+          "pocket_1": {
+            "type": "blind_pocket",
+            "length_x": 60.0,
+            "width_y": 40.0,
+            "depth_z": 10.0,
+            "center_x": 60.0,
+            "center_y": 40.0
+          },
+          "holes": [
+            {
+              "id": "H1",
+              "type": "through_hole",
+              "diameter": 10.0,
+              "center_x": 15.0,
+              "center_y": 15.0,
+              "depth_z": 20.0,
+              "top_z": 20.0
+            },
+            {
+              "id": "H2",
+              "type": "through_hole",
+              "diameter": 10.0,
+              "center_x": 105.0,
+              "center_y": 15.0,
+              "depth_z": 20.0,
+              "top_z": 20.0
+            },
+            {
+              "id": "H3",
+              "type": "through_hole",
+              "diameter": 10.0,
+              "center_x": 15.0,
+              "center_y": 65.0,
+              "depth_z": 20.0,
+              "top_z": 20.0
+            },
+            {
+              "id": "H4",
+              "type": "through_hole",
+              "diameter": 10.0,
+              "center_x": 105.0,
+              "center_y": 65.0,
+              "depth_z": 20.0,
+              "top_z": 20.0
+            }
+          ]
+        }
+      },
+      "extraction": {
+        "method": "automatic_brep_analysis",
+        "source_step_sha256": "5c2983d12a84b6c2edbeab0e960bfde982cf6bdb65c1da8bcb35683b3aed3b1f",
+        "volume_mm3": 160000.0,
+        "complete": true,
+        "unexplained_faces": [],
+        "notes": []
+      }
+    }
   },
   "evidence_consistency": {
     "status": "CONSISTENT",
@@ -207,6 +284,151 @@
         "evidence": 4,
         "step": 4,
         "ok": true
+      },
+      {
+        "check": "feature: hole HOLE-H1 present",
+        "evidence": [
+          10.0,
+          15.0,
+          15.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: HOLE-H1.type",
+        "evidence": "through_hole",
+        "step": "through_hole",
+        "ok": true
+      },
+      {
+        "check": "feature: hole HOLE-H2 present",
+        "evidence": [
+          10.0,
+          105.0,
+          15.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: HOLE-H2.type",
+        "evidence": "through_hole",
+        "step": "through_hole",
+        "ok": true
+      },
+      {
+        "check": "feature: hole HOLE-H3 present",
+        "evidence": [
+          10.0,
+          15.0,
+          65.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: HOLE-H3.type",
+        "evidence": "through_hole",
+        "step": "through_hole",
+        "ok": true
+      },
+      {
+        "check": "feature: hole HOLE-H4 present",
+        "evidence": [
+          10.0,
+          105.0,
+          65.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: HOLE-H4.type",
+        "evidence": "through_hole",
+        "step": "through_hole",
+        "ok": true
+      },
+      {
+        "check": "feature: hole count",
+        "evidence": 4,
+        "step": 4,
+        "ok": true
+      },
+      {
+        "check": "feature: bosses count",
+        "evidence": 0,
+        "step": 0,
+        "ok": true
+      },
+      {
+        "check": "feature: slots count",
+        "evidence": 0,
+        "step": 0,
+        "ok": true
+      },
+      {
+        "check": "feature: bolt circle count",
+        "evidence": 0,
+        "step": 0,
+        "ok": true
+      },
+      {
+        "check": "feature: pocket_1 present",
+        "evidence": [
+          60.0,
+          40.0
+        ],
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: pocket_1.length_x",
+        "evidence": 60.0,
+        "step": 60.0,
+        "ok": true
+      },
+      {
+        "check": "feature: pocket_1.width_y",
+        "evidence": 40.0,
+        "step": 40.0,
+        "ok": true
+      },
+      {
+        "check": "feature: pocket_1.depth_z",
+        "evidence": 10.0,
+        "step": 10.0,
+        "ok": true
+      },
+      {
+        "check": "feature: pocket count",
+        "evidence": 1,
+        "step": 1,
+        "ok": true
+      },
+      {
+        "check": "feature: step count",
+        "evidence": 0,
+        "step": 0,
+        "ok": true
+      },
+      {
+        "check": "feature: corner fillets present",
+        "evidence": 10.0,
+        "step": 10.0,
+        "ok": true
+      },
+      {
+        "check": "feature: corner_fillets.radius",
+        "evidence": 10.0,
+        "step": 10.0,
+        "ok": true
+      },
+      {
+        "check": "feature: corner chamfers present",
+        "evidence": null,
+        "step": null,
+        "ok": true
       }
     ],
     "mismatches": []
@@ -252,9 +474,9 @@
   },
   "rendered_artifacts": {
     "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs\\mechanical_drawing.FCStd",
-    "fcstd_size_bytes": 16790,
+    "fcstd_size_bytes": 16807,
     "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs\\mechanical_drawing.dxf",
-    "dxf_size_bytes": 59776,
+    "dxf_size_bytes": 58737,
     "sheet_preview": {
       "status": "GENERATED",
       "svg": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs\\mechanical_drawing_sheet.svg",
@@ -287,44 +509,46 @@
   },
   "drawing_summary": {
     "sheet": "A4 landscape (297 x 210 mm)",
+    "sheet_size": "A4",
+    "template": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A7_deterministic_renderer\\templates\\A4_Landscape_MVP.svg",
     "scale": "1:1",
     "views": [
       {
         "view_id": "TOP",
         "title": "TOP VIEW",
         "x": 93.0,
-        "y": 136.333,
+        "y": 133.0,
         "scale": "1:1",
         "scale_value": 1.0,
         "kind": "plan",
         "page_box": [
           33.0,
-          96.333,
+          93.0,
           153.0,
-          176.333
+          173.0
         ],
         "title_anchor": [
           93.0,
-          66.333
+          63.0
         ]
       },
       {
         "view_id": "FRONT",
         "title": "SECTION A-A",
         "x": 93.0,
-        "y": 41.667,
+        "y": 45.0,
         "scale": "1:1",
         "scale_value": 1.0,
         "kind": "elevation",
         "page_box": [
           33.0,
-          31.667,
+          35.0,
           153.0,
-          51.667
+          55.0
         ],
         "title_anchor": [
           93.0,
-          24.667
+          28.0
         ]
       },
       {
@@ -362,11 +586,11 @@
         "points": [
           [
             29.0,
-            136.333
+            133.0
           ],
           [
             157.0,
-            136.333
+            133.0
           ]
         ],
         "view_direction": [
@@ -378,39 +602,39 @@
           [
             [
               63.0,
-              51.6667
+              55.0
             ],
             [
               33.0,
-              51.6667
+              55.0
             ],
             [
               33.0,
-              31.6667
+              35.0
             ],
             [
               153.0,
-              31.6667
+              35.0
             ],
             [
               153.0,
-              51.6667
+              55.0
             ],
             [
               123.0,
-              51.6667
+              55.0
             ],
             [
               123.0,
-              41.6667
+              45.0
             ],
             [
               63.0,
-              41.6667
+              45.0
             ],
             [
               63.0,
-              51.6667
+              55.0
             ]
           ]
         ]
@@ -430,8 +654,9 @@
       "1. ALL DIMENSIONS IN mm.",
       "2. THIRD ANGLE PROJECTION.",
       "3. MATERIAL: Aluminum 6061-T6 (ASSUMED).",
-      "4. ALL 4 OUTER VERTICAL CORNERS R10.",
-      "5. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
+      "4. GENERAL TOLERANCES: ISO 2768-m (ASSUMED).",
+      "5. ALL 4 OUTER VERTICAL CORNERS R10.",
+      "6. AI-PROPOSED: ENGINEER REVIEW REQUIRED."
     ],
     "dxf_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs\\mechanical_drawing.dxf"
   },
@@ -671,12 +896,12 @@
         "dxf_block": "CALL_001",
         "center": [
           48.0,
-          111.3333
+          108.0
         ],
         "radius": 5.0,
         "text_anchor": [
-          34.0,
-          76.333
+          50.0,
+          73.0
         ]
       },
       "rendered_text": "4x \u230010.00 mm THRU",

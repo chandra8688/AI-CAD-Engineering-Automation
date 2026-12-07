@@ -11,7 +11,6 @@ venv.bak/
 
 # Project-specific output formats to ALLOW
 !*.FCStd
-!*.FCBak
 !*.step
 !*.stp
 !*.dxf
@@ -19,3 +18,7 @@ venv.bak/
 !*.svg
 !*.json
 !*.md
+
+# FreeCAD backups of overwritten documents, and evaluation-harness runs
+*.FCBak
+eval_outputs/
