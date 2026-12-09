@@ -393,6 +393,31 @@ class TestEndToEndHolePlate:
         assert root.get("viewBox") == "0 0 420.0 297.0"
 
 
+RENDERER = os.path.join(SPRINTS, "A7_deterministic_renderer", "scripts", "renderer.py")
+
+
+def _render_callout_anchors(spec, tmp_path, name):
+    spec_path = tmp_path / f"{name}.json"
+    spec_path.write_text(json.dumps(spec), encoding="utf-8")
+    report = tmp_path / f"{name}_report.json"
+    proc = subprocess.run([FREECAD_PY, RENDERER, str(spec_path), HP_STEP, str(tmp_path / f"{name}.FCStd"),
+                           str(report), HP_EVIDENCE], capture_output=True, text=True, timeout=180)
+    assert proc.returncode == 0, proc.stderr[-2000:] + proc.stdout[-2000:]
+    data = _load(report)
+    assert data["drawing_summary"]["all_annotations_verified"]
+    return {r["source"]: tuple(r["page_geometry"]["text_anchor"]) for r in data["render_validation"]
+            if r["requirement_id"].startswith("CALL-")}
+
+
+@needs_freecad
+def test_callout_placement_independent_of_proposal_order(tmp_path):
+    """Live Gemini listed the callouts in another order than the mock; the sheet must not change."""
+    spec = _hp_spec()
+    reordered = copy.deepcopy(spec)
+    reordered["callouts"] = list(reversed(reordered["callouts"]))
+    assert _render_callout_anchors(spec, tmp_path, "a") == _render_callout_anchors(reordered, tmp_path, "b")
+
+
 @needs_freecad
 def test_wrong_hand_evidence_rejected_before_llm(tmp_path):
     step, evidence = PARTS["reference_plate"]

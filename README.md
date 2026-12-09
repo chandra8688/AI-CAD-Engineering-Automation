@@ -34,7 +34,9 @@ A11 additions:
   evidence. The other three parts stay on A4 at 1:1.
 - **Callout placement.** Callouts share rows, keep their holes' left-to-right order, may move to
   the other side of the view, and never put a leader through callout or dimension text, across
-  another leader, or straight up/down. The bottom-left view is kept clear of the title block.
+  another leader, or straight up/down. Multiple canonical callout orders are evaluated by total
+  cost (sideways shift, extra rows, and leader length) so placement is independent of the order
+  in the LLM proposal. The bottom-left view is kept clear of the title block.
 - **General tolerance note.** `GENERAL TOLERANCES: ISO 2768-m` from the evidence/request
   (`general_tolerance`, ISO 2768 classes only), otherwise printed as `(ASSUMED)`.
 - **Evaluation harness** (`run_eval_harness.py`): N samples per part, aggregated pass rate,
@@ -243,7 +245,7 @@ when FreeCAD is not importable in the current interpreter.
 
 ### System Python (`python -m pytest`)
 ```
-Passed    : 345
+Passed    : 346
 Failed    :   0
 Xfailed   :   2
 Skipped   :   7  (FreeCAD-marked tests, skipped by conftest.py)
@@ -251,7 +253,7 @@ Skipped   :   7  (FreeCAD-marked tests, skipped by conftest.py)
 FreeCAD work (A0, A7 renderer, A8/A9/A10 end-to-end runs) is executed through the FreeCAD 1.1
 interpreter in a subprocess, so it is covered by this run when FreeCAD is installed.
 A10 regression tests: `sprints/A10_drawing_completion/tests/test_a10_drawing_completion.py` (114);
-A11: `sprints/A11_automatic_evidence/tests/test_a11_automatic_evidence.py` (57).
+A11: `sprints/A11_automatic_evidence/tests/test_a11_automatic_evidence.py` (58).
 
 ---
 
@@ -357,6 +359,7 @@ sprints/
   A10_drawing_completion/                — sheet preview, DXF post-processing, A10 tests
   A11_automatic_evidence/                — STEP evidence extraction, comparison, eval harness, A11 tests
 conftest.py             — pytest marker registration (freecad marker)
+context.md              — Full end-to-end project handoff context (A0–A11)
 mentor_meeting_project_overview.md  — mentor-facing project summary
 mentor_meeting_project_overview.pdf — PDF export of above
 ```

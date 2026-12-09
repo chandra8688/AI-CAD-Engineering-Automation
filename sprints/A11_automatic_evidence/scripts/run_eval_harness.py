@@ -92,7 +92,7 @@ def _p95(values):
     if not values:
         return None
     v = sorted(values)
-    return v[min(len(v) - 1, int(round(0.95 * (len(v) - 1))))]
+    return round(v[min(len(v) - 1, int(round(0.95 * (len(v) - 1))))], 1)
 
 
 def aggregate(samples):

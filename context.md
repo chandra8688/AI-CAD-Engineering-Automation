@@ -392,7 +392,8 @@ parts have.
   (`hole_signature`) and wording, used by the mock, the prompt (`callout_groups`, "REQUIRED
   HOLE CALLOUTS") and the validator (`callout_text_problem`).
 - Renderer: `SHEETS` table + `_use_sheet`; A3 when A4's best scale is below 1:1 and A3 is
-  larger. Callout slots are chosen by cost (sideways shift + 12 mm per row) under hard rules:
+  larger. Callout slots are chosen by cost (sideways shift + 12 mm per row + 0.5/mm leader length)
+  across canonical placement orders under hard rules (so layout is independent of proposal order):
   no text overlap, same-row order = hole order, no leader through callout/dimension text,
   no crossing or near-parallel leaders, no vertical leaders. `left_floor` lifts the left column
   above the title block when the bottom-left view would reach it. General tolerance note from
@@ -422,7 +423,7 @@ Tests marked `@pytest.mark.freecad` are auto-skipped when FreeCAD is not importa
 
 ### System Python (`python -m pytest`)
 ```
-Passed    : 345  (A0–A11; includes FreeCAD runs via subprocess)
+Passed    : 346  (A0–A11; includes FreeCAD runs via subprocess)
 Skipped   :   7  (freecad-marked)
 Xfailed   :   2
 Failed    :   0

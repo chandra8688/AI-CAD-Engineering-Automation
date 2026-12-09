@@ -3,7 +3,7 @@
   "evidence_source": "supplied_file",
   "evidence_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A11_automatic_evidence\\fixtures\\hole_plate_spec.json",
   "drawing_completeness": "COMPLETE_VERIFIED",
-  "timestamp": "2026-12-07T20:41:40.899330",
+  "timestamp": "2026-12-07T21:08:38.357268",
   "step_input": {
     "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A11_automatic_evidence\\fixtures\\hole_plate.step",
     "filename": "hole_plate.step",
@@ -873,7 +873,7 @@
   },
   "rendered_artifacts": {
     "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a11_hole_plate\\mechanical_drawing.FCStd",
-    "fcstd_size_bytes": 18391,
+    "fcstd_size_bytes": 18389,
     "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a11_hole_plate\\mechanical_drawing.dxf",
     "dxf_size_bytes": 67705,
     "sheet_preview": {

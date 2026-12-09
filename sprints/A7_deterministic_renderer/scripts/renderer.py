@@ -123,6 +123,8 @@ DATUM_SEMANTICS = HOLE_POSITION_SEMANTICS + ("STEP_HEIGHT_Z",)
 INSIDE_ROOM = 14.0      # free page mm needed beside a feature to dimension it in open space
 STEP_DIM_GAP = 8.0      # step-length dimension line height above the step face (page mm)
 DEFAULT_GENERAL_TOLERANCE = "ISO 2768-m"
+LEADER_COST = 0.5       # callout placement: per mm of leader length
+FALLBACK_COST = 1000.0  # callout with no clean slot anywhere
 ROW_COST = 12.0         # callout placement: one extra row out costs as much as 12 mm of sideways shift
 ARROW_CLEAR = 6.0       # page mm kept free beyond each end of a dimension sharing a row
 
@@ -1404,7 +1406,7 @@ class DeterministicRenderer:
         d3, d4 = orient(p1, p2, q1), orient(p1, p2, q2)
         return d1 * d2 < 0 and d3 * d4 < 0
 
-    def _callout_slot(self, rows, key, ann, extent, s, accept=None):
+    def _callout_slot(self, rows, key, ann, extent, s, accept=None, fix=None):
         """
         Row and text centre (view-relative page mm along the row) for a hole callout.
         Callouts share a row when their text does not overlap; the text may slide
@@ -1435,6 +1437,9 @@ class DeterministicRenderer:
             occ = existing[n] if n < len(existing) else []
             cands = [pref] + [o[1] + w / 2.0 + 1.0 for o in occ] + [o[0] - w / 2.0 - 1.0 for o in occ]
             cands += [pref + k * 8.0 for k in range(-12, 13) if k]
+            if fix is not None:
+                # Positions are checked where they will really be drawn (e.g. clamped to the sheet).
+                cands = list(dict.fromkeys(fix(c) for c in cands))
             ok = []
             for c in cands:
                 if not (lo <= c - w / 2.0 and c + w / 2.0 <= hi):
@@ -1452,27 +1457,31 @@ class DeterministicRenderer:
                     continue
                 if accept is not None and not accept(key[1], n, c):
                     continue
-                ok.append(c)
+                ok.append((abs(c - pref) + ROW_COST * n + LEADER_COST * math.hypot(lx2 - lx1, ly2 - ly1), c))
             if ok:
-                c = min(ok, key=lambda c: abs(c - pref))
-                cost = abs(c - pref) + ROW_COST * n
+                cost, c = min(ok)
                 if best is None or cost < best[0]:
                     best = (cost, n, c)
-        return best[1:] if best else None
+        return (best[1], best[2], best[0]) if best else None
 
-    def _choose_callout(self, rows, view, side, ann, extent, s, blocked=None):
+    def _choose_callout(self, rows, view, side, ann, extent, s, blocked=None, fix=None):
         """
-        (side, row, text centre) for a hole callout: the nearer side first, the
-        other side if the nearer one has no clean slot (`blocked` rejects positions
-        on sheet furniture), else the next new row on the nearer side.
+        (side, row, text centre, cost) for a hole callout: the cheaper clean slot
+        of the two sides (`blocked` rejects positions on sheet furniture, `fix`
+        maps a position to where it will be drawn), else the next new row on the
+        nearer side at a prohibitive cost.
         """
         other = "top" if side == "bottom" else "bottom"
         accept = (lambda sd, n, c: not blocked(sd, n, c)) if blocked else None
+        best = None
         for sd in (side, other):
-            slot = self._callout_slot(rows, (view, sd), ann, extent, s, accept)
-            if slot is not None:
-                return (sd,) + slot
-        return side, len(rows.get((view, side), [])), self._callout_preferred(ann, extent, s)
+            slot = self._callout_slot(rows, (view, sd), ann, extent, s, accept, fix)
+            if slot is not None and (best is None or slot[2] < best[3]):
+                best = (sd,) + slot
+        if best is not None:
+            return best
+        c = self._callout_preferred(ann, extent, s)
+        return side, len(rows.get((view, side), [])), fix(c) if fix else c, FALLBACK_COST
 
     def _take_linear(self, rows, key, n, span, ann, extent, s):
         """Take a row for a linear dimension; on top/bottom rows its text becomes a leader obstacle."""
@@ -1552,22 +1561,60 @@ class DeterministicRenderer:
                 return x1 * s + d * STEP_DIM_GAP + sx, (y1 + y2) / 2.0 * s + sy
         return None
 
+    def _callout_orders(self, callouts):
+        """
+        Candidate placement orders for the hole callouts. Placement is greedy, so
+        the order matters; trying a few canonical orders (and keeping the cheapest
+        plan) makes the drawing independent of the order the proposal lists them in.
+        """
+        def edge_dist(a):
+            ext = self._extents.get(a["view"]) or (0, 0, 0, 0)
+            return min(a["center"][1] - ext[1], ext[3] - a["center"][1])
+        orders = [list(callouts),
+                  sorted(callouts, key=lambda a: a["center"][0]),
+                  sorted(callouts, key=lambda a: -a["center"][0]),
+                  sorted(callouts, key=lambda a: (edge_dist(a), a["center"][0])),
+                  sorted(callouts, key=lambda a: (edge_dist(a), -a["center"][0])),
+                  sorted(callouts, key=lambda a: -self._callout_width(a))]
+        unique, seen = [], set()
+        for o in orders:
+            sig = tuple(id(a) for a in o)
+            if sig not in seen:
+                seen.add(sig)
+                unique.append(o)
+        return unique
+
     def _plan_rows(self, s):
         """Number of outside dimension rows each (view, side) needs at scale s."""
         rows = {}
         anns = [a for a in self._annotations if a["view"] in self._extents]
+        callouts = []
         for ann in sorted(anns, key=lambda a: self._order_key(a, s)):
             ext = self._extents[ann["view"]]
             if self._inside_anchor(ann, ext, s) is not None:
                 continue
+            if ann["kind"] != "linear":
+                callouts.append(ann)
+                continue
             side, _ = self._row_side(ann, ext)
             key = (ann["view"], side)
-            if ann["kind"] != "linear":
-                side, n, c = self._choose_callout(rows, ann["view"], side, ann, ext, s)
-                self._take_callout(rows, (ann["view"], side), n, c, ann, ext, s)
-                continue
             span = self._span(ann, s)
             self._take_linear(rows, key, self._free_row(rows, key, span), span, ann, ext, s)
+        best = None
+        for order in self._callout_orders(callouts):
+            trial = {k: [list(r) for r in v] for k, v in rows.items()}
+            total = 0.0
+            for ann in order:
+                ext = self._extents[ann["view"]]
+                side, _ = self._row_side(ann, ext)
+                side, n, c, cost = self._choose_callout(trial, ann["view"], side, ann, ext, s)
+                self._take_callout(trial, (ann["view"], side), n, c, ann, ext, s)
+                total += cost
+            if best is None or total < best[0]:
+                best = (total, trial, order)
+        if best is not None:
+            rows = best[1]
+            self._callout_rank = {id(a): i for i, a in enumerate(best[2])}
         return {k: len(v) for k, v in rows.items() if k[0] != "_geo"}
 
     def _avoid_overall_height(self, ann, lay, s):
@@ -1604,9 +1651,13 @@ class DeterministicRenderer:
         full = (-math.inf, math.inf)
         cut_lines = self.section_lines()
         anns = [a for a in self._annotations if a["view"] in self.layout]
+        # Callouts follow the order the row plan found cheapest at this scale.
+        self._plan_rows(self.scale[0] / self.scale[1])
+        rank = getattr(self, "_callout_rank", {})
         ordered = sorted(anns, key=lambda a: (
             self._inside_anchor(a, self.layout[a["view"]]["extent"], self.layout[a["view"]]["scale_value"]) is not None,
-            self._order_key(a, self.layout[a["view"]]["scale_value"])))
+            self._order_key(a, self.layout[a["view"]]["scale_value"]),
+            rank.get(id(a), 0)))
         for ann in ordered:
             lay = self.layout[ann["view"]]
             s = lay["scale_value"]
@@ -1672,7 +1723,7 @@ class DeterministicRenderer:
                     tx = clamp(c)
                     return any(self._blocked(vx + tx + dx, vy + ty) for dx in (0.0, w / 2.0, -w / 2.0))
 
-                side, n, c = self._choose_callout(rows, ann["view"], side, ann, lay["extent"], s, blocked)
+                side, n, c, _ = self._choose_callout(rows, ann["view"], side, ann, lay["extent"], s, blocked, clamp)
                 key = (ann["view"], side)
                 _, ty = offset(side, n, hx)
                 tx = clamp(c)

@@ -19,5 +19,5 @@
   },
   "pdf_classification": "FAILS HEADLESS \u2014 requires FreeCAD GUI",
   "note": "FreeCAD TechDraw PDF export requires Qt display (FreeCAD GUI). Headless PDF is available via the separate ReportLab/OCP path. DXF export via TechDraw.writeDXFPage() was tested.",
-  "timestamp": "2026-12-07T05:53:08.103240Z"
+  "timestamp": "2026-12-09T19:54:49.647249Z"
 }

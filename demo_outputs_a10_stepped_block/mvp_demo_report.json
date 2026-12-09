@@ -3,7 +3,7 @@
   "evidence_source": "supplied_file",
   "evidence_path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A9_generalization\\fixtures\\stepped_block_spec.json",
   "drawing_completeness": "COMPLETE_VERIFIED",
-  "timestamp": "2026-12-07T20:41:25.652183",
+  "timestamp": "2026-12-07T21:08:22.110242",
   "step_input": {
     "path": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\sprints\\A9_generalization\\fixtures\\stepped_block.step",
     "filename": "stepped_block.step",
@@ -301,9 +301,9 @@
   },
   "rendered_artifacts": {
     "fcstd_drawing": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_stepped_block\\mechanical_drawing.FCStd",
-    "fcstd_size_bytes": 11918,
+    "fcstd_size_bytes": 11916,
     "dxf_export": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_stepped_block\\mechanical_drawing.dxf",
-    "dxf_size_bytes": 46966,
+    "dxf_size_bytes": 46971,
     "sheet_preview": {
       "status": "GENERATED",
       "svg": "C:\\Users\\Chandra Shekar\\Downloads\\AI-CAD-Engineering-Automation\\demo_outputs_a10_stepped_block\\mechanical_drawing_sheet.svg",
@@ -353,7 +353,7 @@
         ],
         "title_anchor": [
           83.0,
-          86.333
+          101.333
         ]
       },
       {
@@ -602,7 +602,7 @@
         "radius": 5.0,
         "text_anchor": [
           92.0,
-          96.333
+          186.333
         ]
       },
       "rendered_text": "1x \u230010.00 mm THRU",

@@ -104,7 +104,7 @@
     },
     {
       "requirement_id": "CALL-001",
-      "expected": "4x \u00c3\u02dc10.0 THRU",
+      "expected": "4x \u00d810.0 THRU",
       "observed": "Feature ref 'HOLE-H1' unresolved",
       "status": "UNRESOLVED",
       "source": "HOLE-H1",
